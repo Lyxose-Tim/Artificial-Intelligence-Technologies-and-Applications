@@ -43,8 +43,8 @@ def test_resume_equals_continuous(proj):
     m2.load_trainable(init)
     t2 = Trainer(dict(cfg, train_episodes=10), proj / "runs/b", torch.device("cpu"), model=m2, train_ds=tr, val_ds=va, corpus=corpus)
     t2.train()
-    m3 = model(seed=123)  # fresh instance, different random init: everything must come from resume_state
-    m3.load_trainable(init)
+    m3 = model()  # fresh instance with wrong trainable values: everything must come from resume_state
+    m3.load_trainable({k: torch.zeros_like(v) for k, v in init.items()})
     t3 = Trainer(dict(cfg, train_episodes=20), proj / "runs/b", torch.device("cpu"), model=m3, train_ds=tr, val_ds=va, corpus=corpus)
     r = t3.train()
     assert r["resumed"] and r["episodes_done"] == 20
