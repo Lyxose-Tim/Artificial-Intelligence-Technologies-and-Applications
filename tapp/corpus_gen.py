@@ -1,0 +1,144 @@
+"""Shared logic of the corpus tools (env doc §5; plan §5.3).
+
+prompt_v1 (LLM-1: decide n_stages and write stages) and the LLM-2 paraphrase prompt are fixed here;
+raw replies are stored per batch as ``raw/{ds}_{llm}_{batch}.json`` with metadata.
+"""
+from __future__ import annotations
+
+import json
+import re
+from typing import Optional
+
+from .classnames import CLASSNAMES, canonical_dataset
+from .corpus import load_corpus
+
+PROMPT_ID = "prompt_v1"
+
+LLM1_PROMPT = """You decompose an action class into temporally ordered, visually observable stages,
+for matching short video clips (2-6 seconds) against text.
+
+For each class below you get its key, label and an existing 3-stage description.
+Rules:
+1. Choose n_stages in {{2, 3, 4}}:
+   - 2 if the clip shows one continuous motion or a static state with a single change;
+   - 3 for a typical start / main action / end structure;
+   - 4 only if four clearly distinct visible phases exist. Never invent steps to reach 4.
+2. Build stages by merging or splitting elements of the existing description. Do not add new objects or events.
+3. Keep negations, failure/pretending states, directions and object names exactly as in the label.
+4. One sentence per stage, 5-18 words, describing what is visible (body, hand, object state). Keep temporal order.
+5. Output JSON only: {{"<key exactly as given>": {{"n_stages": k, "stages": ["...", "..."]}}, ...}}
+
+Classes:
+{classes}"""
+
+LLM2_PROMPT = """Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.
+Keep negations, failure/pretending states, directions and object names.
+Do not add or remove objects, actions or details. 5-18 words per sentence.
+Output JSON only: {{"<key>": {{"stages": ["...", ...]}}, ...}}
+
+{classes}"""
+
+
+def batches(keys: list[str], size: int = 12) -> list[list[str]]:
+    return [keys[i: i + size] for i in range(0, len(keys), size)]
+
+
+def llm1_prompt(dataset: str, keys: list[str]) -> str:
+    t0 = load_corpus(dataset, "T0")
+    raw_labels = _labels(dataset)
+    lines = []
+    for k in keys:
+        ex = json.dumps(t0.stages[k], ensure_ascii=False)
+        lines.append(f'- key: "{k}" | label: "{raw_labels.get(k, k)}" | existing: {ex}')
+    return LLM1_PROMPT.format(classes="\n".join(lines))
+
+
+def llm2_prompt(stages: dict[str, list[str]], keys: list[str]) -> str:
+    lines = [f'- key: "{k}" | stages: {json.dumps(stages[k], ensure_ascii=False)}' for k in keys]
+    return LLM2_PROMPT.format(classes="\n".join(lines))
+
+
+def _labels(dataset: str) -> dict:
+    import yaml
+
+    from .corpus import corpus_path
+
+    raw = yaml.safe_load(open(corpus_path(dataset, "T0"), encoding="utf-8"))
+    return {k: v.get("label", k) for k, v in raw.items() if isinstance(v, dict)}
+
+
+def extract_json(text: str) -> dict:
+    """Parse a reply that should be JSON only (tolerates a ```json fence)."""
+    t = text.strip()
+    m = re.search(r"```(?:json)?\s*(.*?)```", t, re.S)
+    if m:
+        t = m.group(1).strip()
+    if not t.startswith("{"):
+        i, j = t.find("{"), t.rfind("}")
+        if i < 0 or j < 0:
+            raise ValueError("no JSON object in reply")
+        t = t[i: j + 1]
+    return json.loads(t)
+
+
+def validate_llm1(reply: dict, keys: list[str]) -> list[str]:
+    errs = []
+    for k in keys:
+        if k not in reply:
+            errs.append(f"{k}: missing")
+            continue
+        v = reply[k]
+        st = v.get("stages") if isinstance(v, dict) else None
+        n = v.get("n_stages") if isinstance(v, dict) else None
+        if not isinstance(st, list) or n not in (2, 3, 4) or len(st) != n:
+            errs.append(f"{k}: n_stages={n} stages={None if st is None else len(st)}")
+    extra = set(reply) - set(keys)
+    if extra:
+        errs.append(f"unexpected keys {sorted(extra)[:3]}")
+    return errs
+
+
+def validate_llm2(reply: dict, ref: dict[str, list[str]], keys: list[str]) -> list[str]:
+    errs = []
+    for k in keys:
+        st = reply.get(k, {}).get("stages") if isinstance(reply.get(k), dict) else None
+        if not isinstance(st, list) or len(st) != len(ref[k]):
+            errs.append(f"{k}: stage count {None if st is None else len(st)} != {len(ref[k])}")
+    return errs
+
+
+def all_keys(dataset: str) -> list[str]:
+    return list(CLASSNAMES[canonical_dataset(dataset)])
+
+
+def build_corpus_yaml(dataset: str, stages: dict[str, list[str]], meta: dict, with_n: bool = True) -> dict:
+    labels = _labels(dataset)
+    out = {"_meta": meta}
+    for k in all_keys(dataset):
+        if k not in stages:
+            raise KeyError(f"{k} missing")
+        e = {"label": labels.get(k, k)}
+        if with_n:
+            e["n_stages"] = len(stages[k])
+        e["sub_act_en_li"] = stages[k]
+        e["meta"] = {"prompt_id": meta.get("prompt_id"), "source": meta.get("raw_files_by_key", {}).get(k)}
+        out[k] = e
+    return out
+
+
+def merge_raw(raw_files: list[dict], kind: str, ref: Optional[dict] = None) -> tuple[dict, list[str], dict]:
+    """raw_files: [{'batch', 'keys', 'reply_text', 'file'}] -> stages, problems, key->file."""
+    stages, problems, where = {}, [], {}
+    for rf in raw_files:
+        try:
+            rep = extract_json(rf["reply_text"])
+        except Exception as e:  # noqa: BLE001
+            problems.append(f"{rf['file']}: JSON parse failed ({e})")
+            continue
+        errs = validate_llm1(rep, rf["keys"]) if kind == "llm1" else validate_llm2(rep, ref, rf["keys"])
+        problems += [f"{rf['file']}: {e}" for e in errs]
+        for k in rf["keys"]:
+            if k in rep and isinstance(rep[k], dict) and isinstance(rep[k].get("stages"), list):
+                stages[k] = [str(s).strip() for s in rep[k]["stages"]]
+                where[k] = rf["file"]
+    return stages, problems, where

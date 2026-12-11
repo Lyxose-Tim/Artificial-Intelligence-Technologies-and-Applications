@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+# data and results live under $PROJ, never in the repo
+/data/
+/runs/
+/episodes/
+/inits/
+/params/
+/reports/
+/queue/*.jsonl
+/queue/*.lock
+/weights/
+*.pt
+*.npz

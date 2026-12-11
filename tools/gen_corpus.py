@@ -1,0 +1,135 @@
+"""LLM corpus generation, API path (env doc §5.1, §5.3). Runs on the local machine.
+
+    set LLM_BASE_URL=https://.../v1   (Ollama: http://localhost:11434/v1)
+    set LLM_API_KEY=...               (Ollama: any string)
+    set LLM_MODEL=...
+    python tools/gen_corpus.py --dataset hmdb51 --llm llm1 --step tv      # LLM-1 -> raw/ + corpus_v/
+    python tools/gen_corpus.py --dataset hmdb51 --llm llm2 --step alt-t0  # LLM-2 paraphrase of T0
+    python tools/gen_corpus.py --dataset hmdb51 --llm llm2 --step alt-tv  # LLM-2 paraphrase of Tv
+    python tools/gen_corpus.py --dataset hmdb51 --step tv --dump-prompts prompts/   # web path: prompts only
+
+temperature = 0, seed set when the service accepts it, JSON-only replies; a batch whose JSON fails to
+parse or breaks a hard rule is retried at most twice (every attempt is saved). Output dir: --root
+(default $PROJ): raw/{ds}_{llm}_{step}_{batch}.json, corpus_v/classes_{ds}.yml, corpus_alt/{T0,Tv}_{ds}.yml.
+LLM-1 and LLM-2 must come from different model families (otherwise R6.3(c) is a cross-prompt test).
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from tapp import paths  # noqa: E402
+from tapp.classnames import canonical_dataset  # noqa: E402
+from tapp.corpus import load_corpus, parse_corpus_dict  # noqa: E402
+from tapp.corpus_gen import (PROMPT_ID, all_keys, batches, build_corpus_yaml, extract_json, llm1_prompt,  # noqa: E402
+                             llm2_prompt, merge_raw, validate_llm1, validate_llm2)
+from tapp.fileio import read_yaml, write_json, write_yaml  # noqa: E402
+
+
+def call_llm(client, model: str, prompt: str, seed: int = 0) -> tuple[str, dict]:
+    kw = dict(model=model, messages=[{"role": "user", "content": prompt}], temperature=0)
+    try:
+        r = client.chat.completions.create(seed=seed, **kw)
+    except Exception:  # some services reject 'seed'
+        r = client.chat.completions.create(**kw)
+    return r.choices[0].message.content, {"model": getattr(r, "model", model), "id": getattr(r, "id", None),
+                                          "system_fingerprint": getattr(r, "system_fingerprint", None)}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dataset", required=True)
+    ap.add_argument("--llm", default="llm1", help="label of the model (llm1 / llm2 / ...)")
+    ap.add_argument("--step", required=True, choices=["tv", "alt-t0", "alt-tv"])
+    ap.add_argument("--batch-size", type=int, default=12)
+    ap.add_argument("--root", default=None)
+    ap.add_argument("--dump-prompts", default=None, help="only write the batch prompts (web path)")
+    ap.add_argument("--max-retries", type=int, default=2)
+    args = ap.parse_args()
+    ds = canonical_dataset(args.dataset)
+    root = Path(args.root) if args.root else paths.proj_root()
+    keys = all_keys(ds)
+    if args.step == "tv":
+        ref = None
+        make = lambda ks: llm1_prompt(ds, ks)  # noqa: E731
+    else:
+        src = load_corpus(ds, "T0") if args.step == "alt-t0" else _load_tv(root, ds)
+        ref = src.stages if hasattr(src, "stages") else src
+        make = lambda ks: llm2_prompt(ref, ks)  # noqa: E731
+    bl = batches(keys, args.batch_size)
+
+    if args.dump_prompts:
+        out = Path(args.dump_prompts)
+        out.mkdir(parents=True, exist_ok=True)
+        for b, ks in enumerate(bl):
+            (out / f"{ds}_{args.step}_{b:02d}.txt").write_text(make(ks), encoding="utf-8")
+            (out / f"{ds}_{args.step}_{b:02d}.keys.json").write_text(json.dumps(ks, ensure_ascii=False), encoding="utf-8")
+        print(f"{len(bl)} prompts written to {out}; paste each, save the full reply as raw/{ds}_<llm>_{args.step}_<batch>.json")
+        return
+
+    from openai import OpenAI
+
+    client = OpenAI(base_url=os.environ["LLM_BASE_URL"], api_key=os.environ.get("LLM_API_KEY", "none"))
+    model = os.environ["LLM_MODEL"]
+    raw_dir = root / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    raws = []
+    for b, ks in enumerate(bl):
+        prompt = make(ks)
+        for attempt in range(args.max_retries + 1):
+            text, info = call_llm(client, model, prompt)
+            f = raw_dir / f"{ds}_{args.llm}_{args.step}_{b:02d}_try{attempt}.json"
+            rec = {"dataset": ds, "llm": args.llm, "step": args.step, "batch": b, "attempt": attempt, "keys": ks,
+                   "prompt_id": PROMPT_ID, "prompt": prompt, "reply_text": text, "model": model, "service": info,
+                   "base_url": os.environ["LLM_BASE_URL"], "temperature": 0,
+                   "date": dt.datetime.now().isoformat(timespec="seconds"), "path": "api"}
+            write_json(f, rec)
+            try:
+                rep = extract_json(text)
+                errs = validate_llm1(rep, ks) if ref is None else validate_llm2(rep, ref, ks)
+            except Exception as e:  # noqa: BLE001
+                errs = [f"parse: {e}"]
+            rec["file"] = f.name
+            print(f"batch {b} try {attempt}: {'OK' if not errs else errs[:3]}")
+            if not errs:
+                raws.append(rec)
+                break
+            time.sleep(1)
+        else:
+            print(f"batch {b}: still failing after {args.max_retries} retries -> regenerate or use the web path")
+            raws.append(rec)
+    finalize(root, ds, args.step, args.llm, model, raws, ref)
+
+
+def _load_tv(root: Path, ds: str):
+    return parse_corpus_dict(read_yaml(root / "corpus_v" / f"classes_{ds}.yml"))
+
+
+def finalize(root: Path, ds: str, step: str, llm: str, model: str, raws: list[dict], ref) -> None:
+    stages, problems, where = merge_raw(raws, "llm1" if ref is None else "llm2", ref)
+    meta = {"generator": llm, "model": model, "prompt_id": PROMPT_ID, "date": dt.date.today().isoformat(),
+            "method": raws[0].get("path", "api") if raws else None, "step": step,
+            "raw_files": sorted({r["file"] for r in raws}), "raw_files_by_key": where, "problems": problems}
+    if problems:
+        write_json(root / "raw" / f"{ds}_{llm}_{step}_problems.json", problems)
+        print(f"{len(problems)} problem(s); fix the listed batches before writing the corpus:")
+        for p in problems[:20]:
+            print("  ", p)
+        sys.exit(1)
+    if step == "tv":
+        out = root / "corpus_v" / f"classes_{ds}.yml"
+    else:
+        out = root / "corpus_alt" / f"{'T0' if step == 'alt-t0' else 'Tv'}_{ds}.yml"
+    write_yaml(out, build_corpus_yaml(ds, stages, meta))
+    print(f"written {out}")
+
+
+if __name__ == "__main__":
+    main()
