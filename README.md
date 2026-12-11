@@ -92,6 +92,11 @@ python queue/status.py --brief               # 每 30–60 分钟巡检
 python tools/summarize.py && python tools/plots.py --alignment --r6 --r7a --curves
 ```
 
+门报告：`python tools/gate_report.py --g0`（第 ① 步证据汇总）、`--g1`（第 ②–⑥ 步误差表、校准与排程）。
+
+> 注意：GitHub 远端仓库使用 SHA-256 对象格式，服务器 clone 需要 git ≥ 2.29（`git --version` 确认）。
+> 本仓库以 LF 换行存储（`.gitattributes`）。
+
 ## 关键工程约定
 
 * **run 快照**：worker 首次启动任务时把 `$PROJ/code` 的 HEAD（加未提交 diff）导出到 `runs/<id>/code`，

@@ -195,3 +195,14 @@ def test_init_files_rules(proj, monkeypatch):
         elif "D_fc1.weight" in k or ("task_adapter.D_fc2.weight" in k):
             assert not torch.equal(a[k], c[k])               # random parts differ across seeds
     assert any("task_adapter.D_fc2.weight" in k and a[k].abs().max() > 0 for k in a)
+
+
+def test_all_methods_share_one_init_file_per_dataset_seed():
+    from tapp.registry import build_jobs
+
+    jobs = [j for j in build_jobs(("standard", "priority_ext", "other_ext")) if j["run_kind"] in ("train", "tune")]
+    by = {}
+    for j in jobs:
+        by.setdefault((j["dataset"], j["seed"]), set()).add(j["init"])
+    assert all(len(v) == 1 for v in by.values())
+    assert by[("ssv2", 916)] == {"inits/ssv2_s916.pt"}

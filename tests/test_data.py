@@ -114,3 +114,16 @@ def test_run_kind_isolation():
             check_manifest_access("train", bad)
     check_manifest_access("eval", "test")
     check_manifest_access("eval", "r7b_ssv2_to_hmdb51_nooverlap")
+
+
+def test_r7a_loader_unknown_labels_and_text(proj):
+    write_fake_dataset(proj)
+    m = make_manifest("r7a_val", "hmdb51", "val", proj / "data/hmdb51/annotations/val.txt", 2, 14, kind="r7a")
+    b = EpisodeDataset(m, proj / "data/hmdb51/frames", proj / "data/hmdb51/annotations/val.txt", image_size=32)[0]
+    assert b["query"].shape[0] == 10 and b["support"].shape[0] == 5
+    assert b["y"].tolist() == [0, 1, 2, 3, 4, -1, -1, -1, -1, -1]
+    from tapp.classnames import class_key
+
+    # text / prototypes come only from the 5 known classes
+    assert b["class_keys"] == [class_key("hmdb51", c) for c in m["episodes"][0]["classes"]]
+    assert not set(b["unknown_classes"]) & set(b["classes"])
