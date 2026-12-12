@@ -195,6 +195,55 @@ def cmd_reduce(args):
     write_json(paths.proj("reports", "budget_reduce.json"), log)
 
 
+def _timing(run_id: str) -> dict:
+    p = paths.run_dir(run_id) / "timing.json"
+    return read_json(p) if p.exists() else {}
+
+
+def remaining_work(cfgs_all: list[dict], status_of, timing_of) -> tuple[float, list[dict]]:
+    """(GPU seconds already spent, configs of the work still to do) for the 10k budget decision.
+
+    Every second already spent is counted once (``spent``). A train / tune run that is not DONE but has
+    trained ``episodes_done`` episodes keeps only its remaining episodes in the simulation (no double
+    counting, plan §6.2 / §11.2); a RUNNING one is scheduled first, as it already holds a GPU. The gated
+    SSv2 B0 keeps only its 10k -> 20k continuation. Eval jobs record time only when they finish.
+    """
+    spent, remaining = 0.0, []
+    for c in cfgs_all:
+        rid = c["run_id"]
+        t = timing_of(rid)
+        spent += float(t.get("train_seconds", 0.0)) + float(t.get("eval_seconds", 0.0))
+        st = status_of(paths.run_dir(rid))
+        if st == "DONE":
+            continue
+        if rid == GATED_RUN:
+            # only the extension 10k -> 20k remains (or nothing for E = 10k)
+            c = dict(c, train_episodes=10000, priority=0, requires=[])
+        elif c["run_kind"] in ("train", "tune") and int(t.get("episodes_done", 0)) > 0:
+            target = c["train_episodes"]
+            if isinstance(target, int) or str(target).isdigit():
+                left = max(int(target) - int(t["episodes_done"]), 0)
+                if left == 0:
+                    continue
+                c = dict(c, train_episodes=left, partial_from=int(t["episodes_done"]))
+                if st == "RUNNING":
+                    c["priority"] = -1
+        remaining.append(dict(c))
+    remaining_ids = {c["run_id"] for c in remaining}
+
+    def keep(r: str) -> bool:
+        if r == "params/budget_lock.yaml":
+            return False  # simulated scenario: the lock exists from now on
+        if r.endswith(":DONE"):
+            rid = r[4:-5] if r.startswith("run:") else r[:-5]
+            return rid in remaining_ids
+        return True
+
+    for c in remaining:
+        c["requires"] = [r for r in c["requires"] if keep(r)]
+    return spent, remaining
+
+
 def _val_acc(hist, ep):
     for r in hist:
         if r["episode"] == ep:
@@ -218,35 +267,8 @@ def cmd_decide(args):
     freeze = submit - FREEZE_HOURS * 3600
     now = dt.datetime.now(dt.timezone.utc).timestamp() if not args.now else ts(args.now)
     calib = load_calib()
-    # spent GPU time of all jobs that ran so far, remaining jobs simulated from now
-    spent = 0.0
     cfgs_all = build_jobs(tuple(meta.get("tiers", ["standard"])), meta.get("first_batch", "A"))
-    remaining = []
-    for c in cfgs_all:
-        rdc = paths.run_dir(c["run_id"])
-        t = read_json(rdc / "timing.json") if (rdc / "timing.json").exists() else {}
-        spent += t.get("train_seconds", 0.0) + t.get("eval_seconds", 0.0)
-        st = read_status(rdc)
-        if st == "DONE":
-            continue
-        if c["run_id"] == GATED_RUN:
-            # only the extension 10k -> 20k remains (or nothing for E = 10k)
-            c = dict(c, train_episodes=10000, priority=0, requires=[])
-            c["run_id"] = GATED_RUN
-        remaining.append(c)
-    remaining_ids = {c["run_id"] for c in remaining}
-
-    def keep(r: str) -> bool:
-        if r == "params/budget_lock.yaml":
-            return False  # simulated scenario: the lock exists from now on
-        if r.endswith(":DONE"):
-            rid = r[4:-5] if r.startswith("run:") else r[:-5]
-            return rid in remaining_ids
-        return True
-
-    for c in remaining:
-        c["requires"] = [r for r in c["requires"] if keep(r)]
-    # conservative: jobs running right now are counted as not started
+    spent, remaining = remaining_work(cfgs_all, read_status, lambda rid: _timing(rid))
     jobs20 = simulate(build_sim_jobs(remaining, calib, 20000), t0=now)
     v20 = verdict(jobs20, freeze, h0, spent)
     c3 = v20["ok"]

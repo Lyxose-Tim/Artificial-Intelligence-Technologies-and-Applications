@@ -9,6 +9,12 @@
 Writes $PROJ/configs/runs/<run_id>.yaml and appends to $PROJ/queue/queue.jsonl. Jobs only become
 runnable when their ``requires`` are met; SSv2 budgets are resolved by the worker when it claims a job.
 Already-registered ids are skipped unless --force.
+
+Release check before formal jobs are registered (not for --cancel): params/schedule_meta.yaml,
+reports/budget_first_batch.json and reports/budget_simulate.json must come from the same H0 / submit
+(rerun both budget.py commands with the actual G1 confirmation time), E = 10k must be feasible and the
+freeze time must lie ahead. ``--override-schedule "<reason>"`` (user decision, e.g. after --reduce) records
+the reason in reports/submit_override.json and skips the check.
 """
 from __future__ import annotations
 
@@ -20,8 +26,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tapp import jobqueue as Q  # noqa: E402
 from tapp import paths  # noqa: E402
-from tapp.fileio import read_yaml, write_yaml  # noqa: E402
+from tapp.fileio import read_json, read_yaml, write_json, write_yaml  # noqa: E402
 from tapp.registry import build_jobs  # noqa: E402
+
+
+def schedule_problems(now=None) -> list[str]:
+    import datetime as dt
+
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+    from budget import FREEZE_HOURS, ts
+
+    meta_p = paths.params_dir() / "schedule_meta.yaml"
+    fb_p, sim_p = paths.proj("reports", "budget_first_batch.json"), paths.proj("reports", "budget_simulate.json")
+    missing = [str(p) for p in (meta_p, fb_p, sim_p) if not p.exists()]
+    if missing:
+        return [f"missing {missing}: run budget.py --compare-first-batch and --simulate"]
+    meta, fb, sim = read_yaml(meta_p), read_json(fb_p), read_json(sim_p)
+    probs = []
+    key = (meta.get("h0"), meta.get("submit"))
+    if (fb.get("h0"), fb.get("submit")) != key or (sim.get("h0"), sim.get("submit")) != key:
+        probs.append(f"first-batch comparison {fb.get('h0')} / simulation {sim.get('h0')} / schedule_meta {key[0]} "
+                     "do not share one H0 and deadline: rerun both budget.py commands with the actual H0")
+    if fb.get("choice") != meta.get("first_batch") or sim.get("first_batch") != meta.get("first_batch"):
+        probs.append("first batch differs between comparison, simulation and schedule_meta.yaml")
+    if not sim.get("E10000", {}).get("ok"):
+        probs.append("E = 10k schedule infeasible (reports/budget_simulate.json); reductions need the user's decision")
+    now = now if now is not None else dt.datetime.now(dt.timezone.utc).timestamp()
+    if now >= ts(meta["submit"]) - FREEZE_HOURS * 3600:
+        probs.append("the freeze time (submit - 12 h) has passed")
+    if now < ts(meta["h0"]) - 6 * 3600:
+        probs.append(f"H0 {meta['h0']} lies more than 6 h ahead: is it the actual G1 confirmation time?")
+    return probs
 
 
 def main():
@@ -33,6 +68,8 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--cancel", nargs="*", default=None)
+    ap.add_argument("--override-schedule", default=None, metavar="REASON",
+                    help="skip the release check (user decision); the reason is recorded")
     args = ap.parse_args()
 
     if args.cancel:
@@ -40,6 +77,14 @@ def main():
         print(f"cancelled {len(args.cancel)} job(s)")
         return
 
+    probs = schedule_problems()
+    if probs and not args.override_schedule:
+        sys.exit("not released:\n  - " + "\n  - ".join(probs))
+    if probs:
+        print("release check overridden:", args.override_schedule)
+        if not args.dry_run:
+            write_json(paths.proj("reports", "submit_override.json"), {"reason": args.override_schedule,
+                                                                      "problems": probs})
     meta_p = paths.params_dir() / "schedule_meta.yaml"
     recorded = read_yaml(meta_p).get("first_batch") if meta_p.exists() else None
     if args.first_batch and recorded and args.first_batch != recorded:

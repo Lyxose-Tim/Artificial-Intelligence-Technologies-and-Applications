@@ -272,6 +272,9 @@ def main():
         except RuntimeError as e:  # a failed / OOM child means the test failed: never allow packing
             out["concurrency"] = {"one_process_s": one, "error": str(e)[:2000], "packing_allowed": False}
         print("concurrency", out["concurrency"])
+        if "error" in out["concurrency"]:
+            print("CONCURRENCY TEST FAILED: packing_allowed = false (one job per GPU); calib.json concurrency.error "
+                  "has the child output. Report it; the timings above are still valid.")
     write_json(paths.params_dir() / "calib.json", out)
     print("->", paths.params_dir() / "calib.json")
 

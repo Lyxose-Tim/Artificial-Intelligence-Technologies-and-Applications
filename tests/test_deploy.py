@@ -121,8 +121,12 @@ def test_budget_first_batch_flows_from_comparison_to_simulation_and_submit(proj,
     _fake_calib(proj)
     env = dict(__import__("os").environ, TAPP_PROJ=str(proj), PYTHONUTF8="1")
     py = sys.executable
-    t = ["--h0", "2026-12-13T08:00+08:00", "--submit", "2027-01-30T23:59+08:00"]
-    r = subprocess.run([py, "tools/budget.py", "--simulate", "--h0", "2026-12-13T08:00", "--submit", t[3]],
+    import datetime as dt
+
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(second=0, microsecond=0)
+    h0, sub = now.isoformat(), (now + dt.timedelta(days=40)).isoformat()
+    t = ["--h0", h0, "--submit", sub]
+    r = subprocess.run([py, "tools/budget.py", "--simulate", "--h0", h0[:16], "--submit", t[3]],
                        cwd=CODE, env=env, capture_output=True, text=True)
     assert r.returncode != 0 and "UTC offset" in r.stderr
     r = subprocess.run([py, "tools/budget.py", "--compare-first-batch", *t], cwd=CODE, env=env,
@@ -140,7 +144,43 @@ def test_budget_first_batch_flows_from_comparison_to_simulation_and_submit(proj,
     r = subprocess.run([py, "queue/submit.py", "--dry-run", "--first-batch", other], cwd=CODE, env=env,
                        capture_output=True, text=True)
     assert r.returncode != 0 and "differs" in (r.stderr + r.stdout)
-    # infeasible 10k (freeze before H0 + work) -> exit code 3
-    r = subprocess.run([py, "tools/budget.py", "--simulate", "--h0", "2026-12-13T08:00+08:00",
-                        "--submit", "2026-12-14T08:00+08:00"], cwd=CODE, env=env, capture_output=True, text=True)
+    r = subprocess.run([py, "queue/submit.py", "--dry-run"], cwd=CODE, env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and f"first batch: {choice}" in r.stdout, r.stdout + r.stderr
+    # infeasible 10k (deadline too close) -> exit code 3, and submit refuses (also: stale comparison H0)
+    short = (now + dt.timedelta(hours=20)).isoformat()
+    r = subprocess.run([py, "tools/budget.py", "--simulate", "--h0", h0, "--submit", short], cwd=CODE, env=env,
+                       capture_output=True, text=True)
     assert r.returncode == 3 and "E=10k infeasible" in r.stdout
+    r = subprocess.run([py, "queue/submit.py", "--dry-run"], cwd=CODE, env=env, capture_output=True, text=True)
+    out = r.stdout + r.stderr
+    assert r.returncode != 0 and "not released" in out and "infeasible" in out and "do not share one H0" in out
+    r = subprocess.run([py, "queue/submit.py", "--dry-run", "--override-schedule", "user approved reduction"],
+                       cwd=CODE, env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and "overridden" in r.stdout
+
+
+def test_decide_counts_partial_runs_once():
+    from budget import remaining_work
+    from tapp.registry import GATED_RUN, build_jobs
+    from tapp.schedule import build_sim_jobs, job_seconds
+
+    calib = {"train": {ds: {"B0": 0.5, "C": 0.6, "A-M": 0.6, "V1": 0.65, "B3": 0.55} for ds in ("ssv2", "hmdb51")},
+             "eval": {ds: {f"{f}_{k}": 0.15 for f in ("B0", "C") for k in ("T8", "T16", "r7a")}
+                      for ds in ("ssv2", "hmdb51")}}
+    cfgs = build_jobs(("standard",), "A")
+    part = "B0_hmdb51_s916"
+    target = next(c for c in cfgs if c["run_id"] == part)["train_episodes"]
+    timing = {GATED_RUN: {"train_seconds": 5000.0, "episodes_done": 10000},
+              part: {"train_seconds": 4000.0, "episodes_done": 9000}}
+    status = {GATED_RUN: "AWAIT_BUDGET", part: "RUNNING"}
+    spent, rem = remaining_work(cfgs, lambda rd: status.get(rd.name), lambda rid: timing.get(rid, {}))
+    assert spent == 9000.0
+    r = {c["run_id"]: c for c in rem}
+    assert r[part]["train_episodes"] == int(target) - 9000 and r[part]["priority"] == -1
+    assert r[GATED_RUN]["train_episodes"] == 10000
+    full = job_seconds(dict(r[part], train_episodes=int(target)), calib, 20000)
+    left = next(j for j in build_sim_jobs(rem, calib, 20000) if j.id == part).seconds
+    assert left < 0.2 * full  # only the remaining 1/10 (+ its validations) is scheduled again
+    status[part] = "DONE"
+    _, rem = remaining_work(cfgs, lambda rd: status.get(rd.name), lambda rid: timing.get(rid, {}))
+    assert part not in {c["run_id"] for c in rem}
