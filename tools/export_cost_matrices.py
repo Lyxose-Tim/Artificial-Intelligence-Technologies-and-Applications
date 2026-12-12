@@ -74,7 +74,7 @@ def main():
         meta["texts"][str(S)] = "temporary"
     m = load_manifest(paths.resolve(cfg["episodes"]["val"]))
     spec = MethodSpec("fixed")
-    out = {}
+    out, counts = {}, {}
     with torch.no_grad():
         for T in (8, 16):
             M_ = T - 1
@@ -102,13 +102,18 @@ def main():
                 # real Tv matrices first (S = 2 / 4), temporary ones only to complete the group
                 lst = (buckets_tv[S] + buckets[S]) if S != 3 else buckets[S]
                 out[f"S{S}_M{M_}"] = np.stack(lst[: args.per_group])
+                n_tv = min(len(buckets_tv[S]), args.per_group) if S != 3 else 0
+                n_kept = len(out[f"S{S}_M{M_}"])
+                counts[f"S{S}_M{M_}"] = {"T0": n_kept if S == 3 else 0, "Tv": n_tv,
+                                         "temporary": n_kept - n_tv if S != 3 else 0}
     if tv is not None:
         meta["texts"].update({"2": "Tv first, temporary to complete", "4": "Tv first, temporary to complete"})
+    meta["counts"] = counts  # how many matrices per group came from T0 / Tv / temporary numerics-only texts
     name = f"cost_matrices_{ds}" + (f"_{args.tag}" if args.tag else "")
     p = paths.params_dir() / f"{name}.npz"
     p.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(p, meta=json.dumps(meta), **out)
-    print(p, {k: v.shape for k, v in out.items()})
+    print(p, {k: v.shape for k, v in out.items()}, counts)
 
 
 if __name__ == "__main__":
