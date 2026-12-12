@@ -1,0 +1,29 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-tv",
+ "batch": 2,
+ "keys": [
+  "stand",
+  "sword",
+  "sword exercise",
+  "throw",
+  "turn",
+  "walk",
+  "wave",
+  "cartwheel",
+  "eat",
+  "golf",
+  "hit",
+  "laugh"
+ ],
+ "prompt_id": "prompt_v2_alt_tv",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence;\n5-18 words per sentence is the recommended range.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"stand\" | stages: [\"The person stands upright with both feet on the ground.\", \"The person remains balanced without moving or changing position.\"]\n- key: \"sword\" | stages: [\"The sword emerges from its sheath.\", \"The sword is held steady in the person's hand.\", \"The sword swings in an attacking motion.\"]\n- key: \"sword exercise\" | stages: [\"The person's hand closes around the sword handle.\", \"The sword moves in simple swings.\", \"The swings blend into more complex combinations of movements.\"]\n- key: \"throw\" | stages: [\"The person's hand closes around the object.\", \"The arm draws back with the object in hand.\", \"The object leaves the hand and travels forward.\"]\n- key: \"turn\" | stages: [\"The body begins to rotate and continues through the turn.\", \"The person completes the turn and steadies the body.\"]\n- key: \"walk\" | stages: [\"The person takes the first step.\", \"The person continues walking at a steady pace.\", \"The person reaches the destination.\"]\n- key: \"wave\" | stages: [\"The person raises a hand.\", \"The raised hand moves back and forth.\", \"The person lowers the hand.\"]\n- key: \"cartwheel\" | stages: [\"Both hands and both feet rest on the ground.\", \"One hand and the opposite foot lift off the ground as the body rotates.\", \"The person completes the rotation and lands back on hands and feet.\"]\n- key: \"eat\" | stages: [\"The person prepares the food.\", \"The person brings the food to the mouth.\", \"The person chews and swallows the food.\"]\n- key: \"golf\" | stages: [\"The person positions the club for the swing.\", \"The person swings the club.\", \"The club continues moving through the follow-through.\"]\n- key: \"hit\" | stages: [\"The person raises a hand or an object.\", \"The hand or object makes forceful contact with the target.\"]\n- key: \"laugh\" | stages: [\"The person gives a small chuckle.\", \"The person laughs heartily with a broad smile.\", \"Tears appear in the person's eyes as the laughter becomes uncontrollable.\"]",
+ "reply_text": "{\"stand\": {\"stages\": [\"The person is upright, both feet planted on the ground.\", \"The person stays balanced, neither moving nor shifting position.\"]}, \"sword\": {\"stages\": [\"The sword is drawn out of its sheath.\", \"The person's hand holds the sword steadily.\", \"The sword is swung in an attacking movement.\"]}, \"sword exercise\": {\"stages\": [\"The person grips the handle of the sword.\", \"The sword is moved through simple swings.\", \"The simple swings flow into more complex movement combinations.\"]}, \"throw\": {\"stages\": [\"The person grips the object in one hand.\", \"Holding the object, the arm pulls backward.\", \"The object is released and flies forward.\"]}, \"turn\": {\"stages\": [\"The body starts rotating and keeps going through the turn.\", \"The person finishes turning and stabilizes the body.\"]}, \"walk\": {\"stages\": [\"The person makes an initial step.\", \"The person keeps walking at an even pace.\", \"The person arrives at the destination.\"]}, \"wave\": {\"stages\": [\"The person lifts a hand.\", \"The lifted hand moves to and fro.\", \"The person brings the hand down.\"]}, \"cartwheel\": {\"stages\": [\"Both hands and both feet are placed on the ground.\", \"As the body rotates, one hand and the opposite foot leave the ground.\", \"The person finishes rotating and lands again on hands and feet.\"]}, \"eat\": {\"stages\": [\"The person gets the food ready.\", \"The person lifts the food up to the mouth.\", \"The person chews the food and swallows it.\"]}, \"golf\": {\"stages\": [\"The person sets the club in position for the swing.\", \"The person swings the golf club.\", \"The club keeps moving through the follow-through.\"]}, \"hit\": {\"stages\": [\"The person lifts a hand or an object.\", \"The hand or object strikes the target forcefully.\"]}, \"laugh\": {\"stages\": [\"The person lets out a small chuckle.\", \"The person laughs heartily, smiling broadly.\", \"As the laughter turns uncontrollable, tears appear in the person's eyes.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-tv_02.txt"
+}

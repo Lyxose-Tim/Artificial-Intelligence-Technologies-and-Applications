@@ -1,0 +1,2 @@
+# Keep the signed files byte-for-byte (QC_PASS holds their sha256; QC_review.md uses CRLF).
+* -text

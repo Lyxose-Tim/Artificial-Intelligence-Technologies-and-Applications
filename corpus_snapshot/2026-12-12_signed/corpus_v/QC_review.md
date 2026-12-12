@@ -1,0 +1,1070 @@
+# Corpus review (tick every item after checking: - [x])
+
+- [x] [hmdb51/Tv] brush hair: direction word 'up' added
+- [x] [hmdb51/Tv] climb: direction word 'up' lost
+- [x] [hmdb51/Tv] climb: label word 'climb' not found in the stages
+- [x] [hmdb51/Tv] climb stairs: direction word 'up' added
+- [x] [hmdb51/Tv] climb stairs: label word 'climb' not found in the stages
+- [x] [hmdb51/Tv] draw sword: direction word 'out of' lost
+- [x] [hmdb51/Tv] draw sword: label word 'draw' not found in the stages
+- [x] [hmdb51/Tv] dribble: label word 'dribble' not found in the stages
+- [x] [hmdb51/Tv] fall floor: direction word 'towards' lost
+- [x] [hmdb51/Tv] fall floor: label word 'fall' not found in the stages
+- [x] [hmdb51/Tv] flic flac: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tv] handstand: direction word 'up' lost
+- [x] [hmdb51/Tv] handstand: direction word 'into' lost
+- [x] [hmdb51/Tv] hug: label word 'hug' not found in the stages
+- [x] [hmdb51/Tv] jump: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tv] kiss: direction word 'towards' lost
+- [x] [hmdb51/Tv] kiss: label word 'kiss' not found in the stages
+- [x] [hmdb51/Tv] pullup: direction word 'up' lost
+- [x] [hmdb51/Tv] pullup: state word 'until' lost
+- [x] [hmdb51/Tv] pullup: label word 'pullup' not found in the stages
+- [x] [hmdb51/Tv] punch: direction word 'up' lost
+- [x] [hmdb51/Tv] push: direction word 'under' added
+- [x] [hmdb51/Tv] push: label word 'push' not found in the stages
+- [x] [hmdb51/Tv] push: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tv] shake hands: label word 'shake' not found in the stages
+- [x] [hmdb51/Tv] shoot bow: label word 'shoot' not found in the stages
+- [x] [hmdb51/Tv] situp: direction word 'up' added
+- [x] [hmdb51/Tv] situp: direction word 'down' lost
+- [x] [hmdb51/Tv] situp: label word 'situp' not found in the stages
+- [x] [hmdb51/Tv] stand: negation word 'not' lost
+- [x] [hmdb51/Tv] stand: negation word 'without' added
+- [x] [hmdb51/Tv] sword exercise: direction word 'into' added
+- [x] [hmdb51/Tv] sword exercise: label word 'exercise' not found in the stages
+- [x] [hmdb51/Tv] throw: label word 'throw' not found in the stages
+- [x] [hmdb51/Tv] wave: label word 'wave' not found in the stages
+- [x] [hmdb51/Tv] wave: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tv] cartwheel: label word 'cartwheel' not found in the stages
+- [x] [hmdb51/Tv] eat: label word 'eat' not found in the stages
+- [x] [hmdb51/Tv] eat: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tv] golf: label word 'golf' not found in the stages
+- [x] [hmdb51/Tv] hit: label word 'hit' not found in the stages
+- [x] [hmdb51/Tv] shoot ball: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tv] shoot gun: label word 'shoot' not found in the stages
+- [x] [hmdb51/Tv] somersault: label word 'somersault' not found in the stages
+- [x] [hmdb51/Tv] fencing: direction word 'into' added
+- [x] [hmdb51/Tv] fencing: label word 'fencing' not found in the stages
+- [x] [hmdb51/Tv] kick: label word 'kick' not found in the stages
+- [x] [hmdb51/Tv] kick ball: direction word 'into' added
+- [x] [hmdb51/Tv] pick: direction word 'towards' lost
+- [x] [hmdb51/Tv] pick: label word 'pick' not found in the stages
+- [x] [hmdb51/Tv] pour: label word 'pour' not found in the stages
+- [x] [hmdb51/Tv] pushup: direction word 'into' lost
+- [x] [hmdb51/Tv] pushup: direction word 'towards' lost
+- [x] [hmdb51/Tv] pushup: label word 'pushup' not found in the stages
+- [x] [hmdb51/Tv] sit: label word 'sit' not found in the stages
+- [x] [hmdb51/Tv] talk: label word 'talk' not found in the stages
+- [x] [hmdb51/Tv] brush hair: stages 2 and 3 CLIP cosine 0.955 >= 0.95
+- [x] [hmdb51/Tv] draw sword: stages 1 and 2 CLIP cosine 0.950 >= 0.95
+- [x] [hmdb51/Tv] punch: stages 1 and 3 CLIP cosine 0.960 >= 0.95
+- [x] [hmdb51/Tv] pick: stages 1 and 3 CLIP cosine 0.964 >= 0.95
+- [x] [hmdb51/Tv] talk: stages 1 and 2 CLIP cosine 0.966 >= 0.95
+- [x] [hmdb51/Tv] talk: stages 1 and 3 CLIP cosine 0.966 >= 0.95
+- [x] [hmdb51/Tv] talk: stages 2 and 3 CLIP cosine 0.953 >= 0.95
+- [x] [hmdb51/T0alt] brush hair: direction word 'up' added
+- [x] [hmdb51/T0alt] brush hair: direction word 'down' added
+- [x] [hmdb51/T0alt] chew: direction word 'into' added
+- [x] [hmdb51/T0alt] clap: direction word 'up' added
+- [x] [hmdb51/T0alt] climb: direction word 'up' lost
+- [x] [hmdb51/T0alt] climb: stage 3 has 3 words
+- [x] [hmdb51/T0alt] climb stairs: direction word 'up' added
+- [x] [hmdb51/T0alt] climb stairs: label word 'climb' not found in the stages
+- [x] [hmdb51/T0alt] climb stairs: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/T0alt] dive: direction word 'into' lost
+- [x] [hmdb51/T0alt] draw sword: direction word 'out of' lost
+- [x] [hmdb51/T0alt] fall floor: direction word 'towards' lost
+- [x] [hmdb51/T0alt] fall floor: label word 'fall' not found in the stages
+- [x] [hmdb51/T0alt] fall floor: stage 3 has 3 words
+- [x] [hmdb51/T0alt] handstand: direction word 'up' lost
+- [x] [hmdb51/T0alt] hug: label word 'hug' not found in the stages
+- [x] [hmdb51/T0alt] jump: direction word 'down' added
+- [x] [hmdb51/T0alt] kiss: direction word 'into' added
+- [x] [hmdb51/T0alt] kiss: direction word 'towards' lost
+- [x] [hmdb51/T0alt] kiss: label word 'kiss' not found in the stages
+- [x] [hmdb51/T0alt] pullup: direction word 'up' lost
+- [x] [hmdb51/T0alt] pullup: label word 'pullup' not found in the stages
+- [x] [hmdb51/T0alt] pullup: stage 1 has 3 words
+- [x] [hmdb51/T0alt] punch: direction word 'up' lost
+- [x] [hmdb51/T0alt] ride bike: direction word 'onto' added
+- [x] [hmdb51/T0alt] ride bike: label word 'ride' not found in the stages
+- [x] [hmdb51/T0alt] ride horse: direction word 'onto' added
+- [x] [hmdb51/T0alt] ride horse: label word 'ride' not found in the stages
+- [x] [hmdb51/T0alt] shake hands: label word 'shake' not found in the stages
+- [x] [hmdb51/T0alt] situp: direction word 'down' lost
+- [x] [hmdb51/T0alt] situp: label word 'situp' not found in the stages
+- [x] [hmdb51/T0alt] stand: label word 'stand' not found in the stages
+- [x] [hmdb51/T0alt] sword: direction word 'out of' added
+- [x] [hmdb51/T0alt] sword exercise: label word 'exercise' not found in the stages
+- [x] [hmdb51/T0alt] walk: label word 'walk' not found in the stages
+- [x] [hmdb51/T0alt] wave: direction word 'down' added
+- [x] [hmdb51/T0alt] wave: label word 'wave' not found in the stages
+- [x] [hmdb51/T0alt] wave: stage 1 has 3 words
+- [x] [hmdb51/T0alt] wave: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/T0alt] cartwheel: direction word 'down' added
+- [x] [hmdb51/T0alt] cartwheel: label word 'cartwheel' not found in the stages
+- [x] [hmdb51/T0alt] eat: label word 'eat' not found in the stages
+- [x] [hmdb51/T0alt] golf: label word 'golf' not found in the stages
+- [x] [hmdb51/T0alt] golf: stage 2 has 3 words
+- [x] [hmdb51/T0alt] hit: direction word 'into' added
+- [x] [hmdb51/T0alt] hit: label word 'hit' not found in the stages
+- [x] [hmdb51/T0alt] laugh: negation word 'without' added
+- [x] [hmdb51/T0alt] shoot ball: direction word 'into' added
+- [x] [hmdb51/T0alt] shoot ball: label word 'ball' not found in the stages
+- [x] [hmdb51/T0alt] shoot gun: label word 'shoot' not found in the stages
+- [x] [hmdb51/T0alt] shoot gun: stage 1 has 3 words
+- [x] [hmdb51/T0alt] shoot gun: stage 2 has 3 words
+- [x] [hmdb51/T0alt] shoot gun: stage 3 has 3 words
+- [x] [hmdb51/T0alt] somersault: direction word 'down' added
+- [x] [hmdb51/T0alt] somersault: label word 'somersault' not found in the stages
+- [x] [hmdb51/T0alt] fencing: direction word 'up' added
+- [x] [hmdb51/T0alt] fencing: label word 'fencing' not found in the stages
+- [x] [hmdb51/T0alt] fencing: stage 2 has 3 words
+- [x] [hmdb51/T0alt] kick: label word 'kick' not found in the stages
+- [x] [hmdb51/T0alt] kick: stage 1 has 3 words
+- [x] [hmdb51/T0alt] pick: direction word 'towards' lost
+- [x] [hmdb51/T0alt] pour: stage 1 has 3 words
+- [x] [hmdb51/T0alt] pushup: direction word 'down' added
+- [x] [hmdb51/T0alt] pushup: direction word 'towards' lost
+- [x] [hmdb51/T0alt] pushup: label word 'pushup' not found in the stages
+- [x] [hmdb51/T0alt] run: direction word 'up' added
+- [x] [hmdb51/T0alt] sit: direction word 'down' added
+- [x] [hmdb51/T0alt] sit: stage 1 has 3 words
+- [x] [hmdb51/T0alt] talk: label word 'talk' not found in the stages
+- [x] [hmdb51/T0alt] draw sword: stages 1 and 2 CLIP cosine 0.975 >= 0.95
+- [x] [hmdb51/T0alt] sword: stages 1 and 2 CLIP cosine 0.950 >= 0.95
+- [x] [hmdb51/T0alt] turn: stages 1 and 3 CLIP cosine 0.953 >= 0.95
+- [x] [hmdb51/T0alt] kick ball: stages 1 and 3 CLIP cosine 0.953 >= 0.95
+- [x] [hmdb51/Tvalt] brush hair: direction word 'down' added
+- [x] [hmdb51/Tvalt] chew: direction word 'down' added
+- [x] [hmdb51/Tvalt] chew: direction word 'into' added
+- [x] [hmdb51/Tvalt] clap: direction word 'up' added
+- [x] [hmdb51/Tvalt] climb: direction word 'up' lost
+- [x] [hmdb51/Tvalt] climb: label word 'climb' not found in the stages
+- [x] [hmdb51/Tvalt] climb stairs: direction word 'up' added
+- [x] [hmdb51/Tvalt] climb stairs: direction word 'onto' added
+- [x] [hmdb51/Tvalt] climb stairs: label word 'climb' not found in the stages
+- [x] [hmdb51/Tvalt] climb stairs: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] dive: direction word 'down' added
+- [x] [hmdb51/Tvalt] draw sword: label word 'draw' not found in the stages
+- [x] [hmdb51/Tvalt] dribble: label word 'dribble' not found in the stages
+- [x] [hmdb51/Tvalt] drink: direction word 'up' lost
+- [x] [hmdb51/Tvalt] drink: direction word 'out of' added
+- [x] [hmdb51/Tvalt] fall floor: direction word 'down' added
+- [x] [hmdb51/Tvalt] fall floor: direction word 'towards' lost
+- [x] [hmdb51/Tvalt] fall floor: state word 'falls' added
+- [x] [hmdb51/Tvalt] flic flac: direction word 'over' added
+- [x] [hmdb51/Tvalt] flic flac: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] handstand: direction word 'up' lost
+- [x] [hmdb51/Tvalt] handstand: direction word 'into' lost
+- [x] [hmdb51/Tvalt] hug: label word 'hug' not found in the stages
+- [x] [hmdb51/Tvalt] jump: direction word 'up' added
+- [x] [hmdb51/Tvalt] jump: direction word 'down' added
+- [x] [hmdb51/Tvalt] jump: direction word 'onto' added
+- [x] [hmdb51/Tvalt] jump: direction word 'away' added
+- [x] [hmdb51/Tvalt] jump: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] kiss: direction word 'towards' lost
+- [x] [hmdb51/Tvalt] kiss: label word 'kiss' not found in the stages
+- [x] [hmdb51/Tvalt] pullup: state word 'until' lost
+- [x] [hmdb51/Tvalt] pullup: label word 'pullup' not found in the stages
+- [x] [hmdb51/Tvalt] punch: direction word 'up' lost
+- [x] [hmdb51/Tvalt] push: direction word 'under' added
+- [x] [hmdb51/Tvalt] push: label word 'push' not found in the stages
+- [x] [hmdb51/Tvalt] push: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] ride bike: direction word 'down' added
+- [x] [hmdb51/Tvalt] ride bike: direction word 'onto' added
+- [x] [hmdb51/Tvalt] ride horse: direction word 'up' added
+- [x] [hmdb51/Tvalt] ride horse: direction word 'onto' added
+- [x] [hmdb51/Tvalt] ride horse: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] shake hands: label word 'shake' not found in the stages
+- [x] [hmdb51/Tvalt] shoot bow: label word 'shoot' not found in the stages
+- [x] [hmdb51/Tvalt] situp: label word 'situp' not found in the stages
+- [x] [hmdb51/Tvalt] stand: negation word 'not' lost
+- [x] [hmdb51/Tvalt] stand: label word 'stand' not found in the stages
+- [x] [hmdb51/Tvalt] sword: direction word 'out of' added
+- [x] [hmdb51/Tvalt] sword exercise: direction word 'into' added
+- [x] [hmdb51/Tvalt] sword exercise: label word 'exercise' not found in the stages
+- [x] [hmdb51/Tvalt] throw: label word 'throw' not found in the stages
+- [x] [hmdb51/Tvalt] wave: direction word 'down' added
+- [x] [hmdb51/Tvalt] wave: label word 'wave' not found in the stages
+- [x] [hmdb51/Tvalt] cartwheel: label word 'cartwheel' not found in the stages
+- [x] [hmdb51/Tvalt] cartwheel: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] eat: direction word 'up' added
+- [x] [hmdb51/Tvalt] eat: label word 'eat' not found in the stages
+- [x] [hmdb51/Tvalt] eat: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] hit: label word 'hit' not found in the stages
+- [x] [hmdb51/Tvalt] shoot ball: direction word 'into' added
+- [x] [hmdb51/Tvalt] shoot ball: label word 'shoot' not found in the stages
+- [x] [hmdb51/Tvalt] shoot ball: stage order may differ from T0 (matches [0, 2, 0])
+- [x] [hmdb51/Tvalt] shoot gun: label word 'shoot' not found in the stages
+- [x] [hmdb51/Tvalt] somersault: direction word 'down' added
+- [x] [hmdb51/Tvalt] somersault: label word 'somersault' not found in the stages
+- [x] [hmdb51/Tvalt] swing baseball: direction word 'up' added
+- [x] [hmdb51/Tvalt] fencing: label word 'fencing' not found in the stages
+- [x] [hmdb51/Tvalt] kick: label word 'kick' not found in the stages
+- [x] [hmdb51/Tvalt] kick ball: direction word 'into' added
+- [x] [hmdb51/Tvalt] pick: direction word 'towards' lost
+- [x] [hmdb51/Tvalt] pick: label word 'pick' not found in the stages
+- [x] [hmdb51/Tvalt] pour: label word 'pour' not found in the stages
+- [x] [hmdb51/Tvalt] pushup: direction word 'towards' lost
+- [x] [hmdb51/Tvalt] pushup: label word 'pushup' not found in the stages
+- [x] [hmdb51/Tvalt] sit: direction word 'down' added
+- [x] [hmdb51/Tvalt] talk: label word 'talk' not found in the stages
+- [x] [hmdb51/Tvalt] brush hair: stages 2 and 3 CLIP cosine 0.966 >= 0.95
+- [x] [hmdb51/Tvalt] punch: stages 1 and 3 CLIP cosine 0.984 >= 0.95
+- [x] [hmdb51/Tvalt] pick: stages 1 and 3 CLIP cosine 0.961 >= 0.95
+- [x] [hmdb51/Tvalt] vs Tv: brush hair: direction word 'up' lost
+- [x] [hmdb51/Tvalt] vs Tv: brush hair: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: chew: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: chew: direction word 'into' added
+- [x] [hmdb51/Tvalt] vs Tv: clap: direction word 'up' added
+- [x] [hmdb51/Tvalt] vs Tv: climb stairs: direction word 'onto' added
+- [x] [hmdb51/Tvalt] vs Tv: climb stairs: stage order may differ from Tv (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] vs Tv: dive: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: draw sword: direction word 'out of' added
+- [x] [hmdb51/Tvalt] vs Tv: drink: direction word 'up' lost
+- [x] [hmdb51/Tvalt] vs Tv: drink: direction word 'out of' added
+- [x] [hmdb51/Tvalt] vs Tv: fall floor: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: fall floor: state word 'falls' added
+- [x] [hmdb51/Tvalt] vs Tv: flic flac: direction word 'over' added
+- [x] [hmdb51/Tvalt] vs Tv: jump: direction word 'up' added
+- [x] [hmdb51/Tvalt] vs Tv: jump: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: jump: direction word 'onto' added
+- [x] [hmdb51/Tvalt] vs Tv: jump: direction word 'away' added
+- [x] [hmdb51/Tvalt] vs Tv: pullup: direction word 'up' added
+- [x] [hmdb51/Tvalt] vs Tv: ride bike: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: ride bike: direction word 'onto' added
+- [x] [hmdb51/Tvalt] vs Tv: ride bike: stage order may differ from Tv (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] vs Tv: ride horse: direction word 'up' added
+- [x] [hmdb51/Tvalt] vs Tv: ride horse: direction word 'onto' added
+- [x] [hmdb51/Tvalt] vs Tv: situp: direction word 'up' lost
+- [x] [hmdb51/Tvalt] vs Tv: situp: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: stand: negation word 'without' lost
+- [x] [hmdb51/Tvalt] vs Tv: sword: direction word 'out of' added
+- [x] [hmdb51/Tvalt] vs Tv: wave: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: wave: stage order may differ from Tv (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] vs Tv: eat: direction word 'up' added
+- [x] [hmdb51/Tvalt] vs Tv: shoot ball: direction word 'into' added
+- [x] [hmdb51/Tvalt] vs Tv: somersault: direction word 'down' added
+- [x] [hmdb51/Tvalt] vs Tv: swing baseball: direction word 'up' added
+- [x] [hmdb51/Tvalt] vs Tv: fencing: direction word 'into' lost
+- [x] [hmdb51/Tvalt] vs Tv: pick: stage order may differ from Tv (matches [0, 1, 0])
+- [x] [hmdb51/Tvalt] vs Tv: pushup: direction word 'into' added
+- [x] [hmdb51/Tvalt] vs Tv: sit: direction word 'down' added
+- [x] [ssv2/Tv] pouring something into something: label word 'pouring' not found in the stages
+- [x] [ssv2/Tv] poking a stack of something without the stack collapsing: negation word 'without' added
+- [x] [ssv2/Tv] poking a stack of something without the stack collapsing: state word 'collapsing' added
+- [x] [ssv2/Tv] poking a stack of something without the stack collapsing: label word 'poking' not found in the stages
+- [x] [ssv2/Tv] lifting up one end of something without letting it drop down: direction word 'up' added
+- [x] [ssv2/Tv] lifting up one end of something without letting it drop down: label word 'lifting' not found in the stages
+- [x] [ssv2/Tv] moving part of something: label word 'moving' not found in the stages
+- [x] [ssv2/Tv] moving something and something away from each other: direction word 'away' added
+- [x] [ssv2/Tv] moving something and something away from each other: label word 'moving' not found in the stages
+- [x] [ssv2/Tv] removing something, revealing something behind: direction word 'away' added
+- [x] [ssv2/Tv] plugging something into something: label word 'plugging' not found in the stages
+- [x] [ssv2/Tv] tipping something with something in it over, so something in it falls out: state word 'falls' added
+- [x] [ssv2/Tv] tipping something with something in it over, so something in it falls out: state word 'until' added
+- [x] [ssv2/Tv] tipping something with something in it over, so something in it falls out: label word 'tipping' not found in the stages
+- [x] [ssv2/Tv] stacking number of something: label word 'number' not found in the stages
+- [x] [ssv2/Tv] putting something onto a slanted surface but it doesn't glide down: negation word 'without' lost
+- [x] [ssv2/Tv] putting something onto a slanted surface but it doesn't glide down: direction word 'down' added
+- [x] [ssv2/Tv] putting something onto a slanted surface but it doesn't glide down: direction word 'onto' added
+- [x] [ssv2/Tv] putting something onto a slanted surface but it doesn't glide down: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] putting something onto a slanted surface but it doesn't glide down: label word 'but' not found in the stages
+- [x] [ssv2/Tv] putting something onto a slanted surface but it doesn't glide down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tv] moving something across a surface until it falls down: state word 'falls' added
+- [x] [ssv2/Tv] moving something across a surface until it falls down: label word 'moving' not found in the stages
+- [x] [ssv2/Tv] moving something across a surface until it falls down: label word 'until' not found in the stages
+- [x] [ssv2/Tv] throwing something in the air and catching it: direction word 'into' added
+- [x] [ssv2/Tv] putting something that cannot actually stand upright upright on the table, so it falls on its side: direction word 'onto' added
+- [x] [ssv2/Tv] putting something that cannot actually stand upright upright on the table, so it falls on its side: state word 'falls' added
+- [x] [ssv2/Tv] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'actually' not found in the stages
+- [x] [ssv2/Tv] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'cannot' not found in the stages
+- [x] [ssv2/Tv] holding something next to something: label word 'holding' not found in the stages
+- [x] [ssv2/Tv] holding something next to something: stage order may differ from T0 (matches [1, 0, 1])
+- [x] [ssv2/Tv] pretending to put something underneath something: negation word 'pretends' added
+- [x] [ssv2/Tv] poking something so lightly that it doesn't or almost doesn't move: negation word 'without' lost
+- [x] [ssv2/Tv] poking something so lightly that it doesn't or almost doesn't move: direction word 'towards' lost
+- [x] [ssv2/Tv] poking something so lightly that it doesn't or almost doesn't move: label word 'poking' not found in the stages
+- [x] [ssv2/Tv] approaching something with your camera: state word 'until' added
+- [x] [ssv2/Tv] poking something so that it spins around: label word 'spins' not found in the stages
+- [x] [ssv2/Tv] poking something so that it spins around: label word 'poking' not found in the stages
+- [x] [ssv2/Tv] pushing something so that it falls off the table: direction word 'towards' lost
+- [x] [ssv2/Tv] pushing something so that it falls off the table: state word 'falls' added
+- [x] [ssv2/Tv] pushing something so that it falls off the table: label word 'pushing' not found in the stages
+- [x] [ssv2/Tv] pretending or trying and failing to twist something: negation word 'not' lost
+- [x] [ssv2/Tv] pretending or trying and failing to twist something: negation word 'without' added
+- [x] [ssv2/Tv] pretending or trying and failing to twist something: label word 'or' not found in the stages
+- [x] [ssv2/Tv] pretending or trying and failing to twist something: label word 'failing' not found in the stages
+- [x] [ssv2/Tv] pretending or trying and failing to twist something: label word 'trying' not found in the stages
+- [x] [ssv2/Tv] pulling two ends of something so that it separates into two pieces: direction word 'under' added
+- [x] [ssv2/Tv] pulling two ends of something so that it separates into two pieces: label word 'pulling' not found in the stages
+- [x] [ssv2/Tv] lifting up one end of something, then letting it drop down: direction word 'up' added
+- [x] [ssv2/Tv] lifting up one end of something, then letting it drop down: label word 'lifting' not found in the stages
+- [x] [ssv2/Tv] lifting up one end of something, then letting it drop down: label word 'then' not found in the stages
+- [x] [ssv2/Tv] lifting up one end of something, then letting it drop down: label word 'letting' not found in the stages
+- [x] [ssv2/Tv] tilting something with something on it slightly so it doesn't fall down: direction word 'down' added
+- [x] [ssv2/Tv] tilting something with something on it slightly so it doesn't fall down: label word 'tilting' not found in the stages
+- [x] [ssv2/Tv] turning the camera left while filming something: state word 'until' added
+- [x] [ssv2/Tv] pushing something so that it slightly moves: label word 'pushing' not found in the stages
+- [x] [ssv2/Tv] uncovering something: direction word 'away' added
+- [x] [ssv2/Tv] uncovering something: label word 'uncovering' not found in the stages
+- [x] [ssv2/Tv] moving something across a surface without it falling down: negation word 'without' added
+- [x] [ssv2/Tv] moving something across a surface without it falling down: direction word 'down' added
+- [x] [ssv2/Tv] moving something across a surface without it falling down: label word 'moving' not found in the stages
+- [x] [ssv2/Tv] putting something behind something: direction word 'towards' lost
+- [x] [ssv2/Tv] putting something behind something: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] attaching something to something: stage order may differ from T0 (matches [2, 0, 2])
+- [x] [ssv2/Tv] pulling something onto something: direction word 'onto' lost
+- [x] [ssv2/Tv] pulling something onto something: direction word 'towards' lost
+- [x] [ssv2/Tv] pulling something onto something: label word 'pulling' not found in the stages
+- [x] [ssv2/Tv] burying something in something: direction word 'into' lost
+- [x] [ssv2/Tv] burying something in something: label word 'burying' not found in the stages
+- [x] [ssv2/Tv] putting number of something onto something: direction word 'towards' lost
+- [x] [ssv2/Tv] putting number of something onto something: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] letting something roll along a flat surface: label word 'letting' not found in the stages
+- [x] [ssv2/Tv] bending something until it breaks: label word 'until' not found in the stages
+- [x] [ssv2/Tv] bending something until it breaks: stage order may differ from T0 (matches [2, 0, 0])
+- [x] [ssv2/Tv] showing something behind something: direction word 'into' added
+- [x] [ssv2/Tv] showing something behind something: label word 'showing' not found in the stages
+- [x] [ssv2/Tv] pretending to put something onto something: negation word 'without' lost
+- [x] [ssv2/Tv] pretending to put something onto something: direction word 'onto' added
+- [x] [ssv2/Tv] pretending to spread air onto something: negation word 'pretend' lost
+- [x] [ssv2/Tv] holding something over something: label word 'holding' not found in the stages
+- [x] [ssv2/Tv] pretending or failing to wipe something off of something: negation word 'not' lost
+- [x] [ssv2/Tv] pretending or failing to wipe something off of something: label word 'off' not found in the stages
+- [x] [ssv2/Tv] pretending or failing to wipe something off of something: label word 'or' not found in the stages
+- [x] [ssv2/Tv] pretending or failing to wipe something off of something: label word 'failing' not found in the stages
+- [x] [ssv2/Tv] pretending or failing to wipe something off of something: label word 'wipe' not found in the stages
+- [x] [ssv2/Tv] pretending to put something on a surface: direction word 'towards' lost
+- [x] [ssv2/Tv] moving something and something so they collide with each other: direction word 'towards' lost
+- [x] [ssv2/Tv] moving something and something so they collide with each other: label word 'they' not found in the stages
+- [x] [ssv2/Tv] moving something and something so they collide with each other: label word 'moving' not found in the stages
+- [x] [ssv2/Tv] pretending to turn something upside down: negation word 'pretending' added
+- [x] [ssv2/Tv] showing something to the camera: label word 'showing' not found in the stages
+- [x] [ssv2/Tv] dropping something onto something: state word 'falls' added
+- [x] [ssv2/Tv] dropping something onto something: label word 'dropping' not found in the stages
+- [x] [ssv2/Tv] pushing something so that it almost falls off but doesn't: negation word 'not' added
+- [x] [ssv2/Tv] pushing something so that it almost falls off but doesn't: state word 'falls' added
+- [x] [ssv2/Tv] pushing something so that it almost falls off but doesn't: label word 'doesn' not found in the stages
+- [x] [ssv2/Tv] piling something up: label word 'piling' not found in the stages
+- [x] [ssv2/Tv] taking one of many similar things on the table: label word 'taking' not found in the stages
+- [x] [ssv2/Tv] putting something in front of something: direction word 'towards' lost
+- [x] [ssv2/Tv] putting something in front of something: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] laying something on the table on its side, not upright: negation word 'not' added
+- [x] [ssv2/Tv] laying something on the table on its side, not upright: label word 'laying' not found in the stages
+- [x] [ssv2/Tv] laying something on the table on its side, not upright: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tv] lifting a surface with something on it until it starts sliding down: label word 'lifting' not found in the stages
+- [x] [ssv2/Tv] lifting a surface with something on it until it starts sliding down: label word 'until' not found in the stages
+- [x] [ssv2/Tv] poking something so it slightly moves: label word 'poking' not found in the stages
+- [x] [ssv2/Tv] putting something into something: direction word 'towards' lost
+- [x] [ssv2/Tv] putting something into something: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] pulling something from right to left: direction word 'towards' lost
+- [x] [ssv2/Tv] pulling something from right to left: label word 'pulling' not found in the stages
+- [x] [ssv2/Tv] showing that something is empty: label word 'showing' not found in the stages
+- [x] [ssv2/Tv] showing that something is empty: stage order may differ from T0 (matches [1, 0, 0])
+- [x] [ssv2/Tv] letting something roll down a slanted surface: label word 'letting' not found in the stages
+- [x] [ssv2/Tv] holding something behind something: label word 'holding' not found in the stages
+- [x] [ssv2/Tv] lifting something up completely without letting it drop down: direction word 'up' added
+- [x] [ssv2/Tv] lifting something up completely without letting it drop down: direction word 'down' added
+- [x] [ssv2/Tv] lifting something up completely without letting it drop down: label word 'lifting' not found in the stages
+- [x] [ssv2/Tv] lifting something up completely without letting it drop down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tv] pouring something into something until it overflows: direction word 'up' lost
+- [x] [ssv2/Tv] pouring something into something until it overflows: state word 'until' added
+- [x] [ssv2/Tv] putting something, something and something on the table: direction word 'towards' lost
+- [x] [ssv2/Tv] putting something, something and something on the table: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] trying to bend something unbendable so nothing happens: label word 'happens' not found in the stages
+- [x] [ssv2/Tv] trying to bend something unbendable so nothing happens: label word 'nothing' not found in the stages
+- [x] [ssv2/Tv] trying to bend something unbendable so nothing happens: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tv] pouring something out of something: label word 'pouring' not found in the stages
+- [x] [ssv2/Tv] throwing something onto a surface: direction word 'towards' lost
+- [x] [ssv2/Tv] throwing something onto a surface: label word 'throwing' not found in the stages
+- [x] [ssv2/Tv] putting something onto something else that cannot support it so it falls down: direction word 'onto' added
+- [x] [ssv2/Tv] putting something onto something else that cannot support it so it falls down: state word 'falls' added
+- [x] [ssv2/Tv] putting something onto something else that cannot support it so it falls down: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] putting something onto something else that cannot support it so it falls down: label word 'else' not found in the stages
+- [x] [ssv2/Tv] putting something onto something else that cannot support it so it falls down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tv] pretending to pour something out of something, but something is empty: negation word 'pretends' added
+- [x] [ssv2/Tv] pretending to pour something out of something, but something is empty: negation word 'no' lost
+- [x] [ssv2/Tv] pretending to pour something out of something, but something is empty: direction word 'out of' lost
+- [x] [ssv2/Tv] pretending to pour something out of something, but something is empty: label word 'is' not found in the stages
+- [x] [ssv2/Tv] pulling something out of something: direction word 'out of' added
+- [x] [ssv2/Tv] pulling something out of something: state word 'successfully' lost
+- [x] [ssv2/Tv] pulling something out of something: label word 'pulling' not found in the stages
+- [x] [ssv2/Tv] holding something in front of something: negation word 'without' lost
+- [x] [ssv2/Tv] holding something in front of something: direction word 'away' lost
+- [x] [ssv2/Tv] holding something in front of something: label word 'holding' not found in the stages
+- [x] [ssv2/Tv] tilting something with something on it until it falls off: state word 'falls' added
+- [x] [ssv2/Tv] tilting something with something on it until it falls off: label word 'tilting' not found in the stages
+- [x] [ssv2/Tv] tilting something with something on it until it falls off: label word 'until' not found in the stages
+- [x] [ssv2/Tv] moving something away from the camera: direction word 'into' added
+- [x] [ssv2/Tv] twisting (wringing) something wet until water comes out: label word 'wringing' not found in the stages
+- [x] [ssv2/Tv] twisting (wringing) something wet until water comes out: label word 'until' not found in the stages
+- [x] [ssv2/Tv] poking a hole into something soft: direction word 'into' added
+- [x] [ssv2/Tv] poking a hole into something soft: label word 'poking' not found in the stages
+- [x] [ssv2/Tv] pretending to take something from somewhere: label word 'somewhere' not found in the stages
+- [x] [ssv2/Tv] putting something upright on the table: direction word 'towards' lost
+- [x] [ssv2/Tv] putting something upright on the table: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] putting something upright on the table: stage order may differ from T0 (matches [2, 1, 2])
+- [x] [ssv2/Tv] poking a hole into some substance: direction word 'into' added
+- [x] [ssv2/Tv] poking a hole into some substance: label word 'poking' not found in the stages
+- [x] [ssv2/Tv] poking a stack of something so the stack collapses: state word 'collapsing' lost
+- [x] [ssv2/Tv] poking a stack of something so the stack collapses: label word 'poking' not found in the stages
+- [x] [ssv2/Tv] twisting something: direction word 'into' added
+- [x] [ssv2/Tv] something falling like a feather or paper: label word 'falling' not found in the stages
+- [x] [ssv2/Tv] putting something on the edge of something so it is not supported and falls down: state word 'falls' added
+- [x] [ssv2/Tv] putting something on the edge of something so it is not supported and falls down: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] putting something on the edge of something so it is not supported and falls down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tv] pushing something off of something: negation word 'no' lost
+- [x] [ssv2/Tv] pushing something off of something: direction word 'into' added
+- [x] [ssv2/Tv] pushing something off of something: direction word 'towards' added
+- [x] [ssv2/Tv] pushing something off of something: state word 'successfully' lost
+- [x] [ssv2/Tv] pushing something off of something: label word 'pushing' not found in the stages
+- [x] [ssv2/Tv] dropping something into something: stage order may differ from T0 (matches [2, 1, 2])
+- [x] [ssv2/Tv] letting something roll up a slanted surface, so it rolls back down: label word 'letting' not found in the stages
+- [x] [ssv2/Tv] pushing something with something: direction word 'away' added
+- [x] [ssv2/Tv] opening something: label word 'opening' not found in the stages
+- [x] [ssv2/Tv] opening something: stage order may differ from T0 (matches [2, 1, 2])
+- [x] [ssv2/Tv] putting something on a surface: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] taking something out of something: direction word 'out of' added
+- [x] [ssv2/Tv] taking something out of something: label word 'taking' not found in the stages
+- [x] [ssv2/Tv] spinning something that quickly stops spinning: direction word 'down' added
+- [x] [ssv2/Tv] unfolding something: state word 'until' added
+- [x] [ssv2/Tv] moving something towards the camera: direction word 'towards' added
+- [x] [ssv2/Tv] moving something towards the camera: state word 'until' added
+- [x] [ssv2/Tv] putting something next to something: direction word 'towards' lost
+- [x] [ssv2/Tv] putting something next to something: label word 'putting' not found in the stages
+- [x] [ssv2/Tv] squeezing something: direction word 'under' lost
+- [x] [ssv2/Tv] failing to put something into something because something does not fit: label word 'failing' not found in the stages
+- [x] [ssv2/Tv] failing to put something into something because something does not fit: label word 'because' not found in the stages
+- [x] [ssv2/Tv] removing something, revealing something behind: stages 1 and 2 CLIP cosine 0.961 >= 0.95
+- [x] [ssv2/Tv] plugging something into something: stages 2 and 3 CLIP cosine 0.950 >= 0.95
+- [x] [ssv2/Tv] pulling something onto something: stages 1 and 2 CLIP cosine 0.952 >= 0.95
+- [x] [ssv2/Tv] showing something behind something: stages 2 and 3 CLIP cosine 0.968 >= 0.95
+- [x] [ssv2/Tv] moving away from something with your camera: stages 1 and 2 CLIP cosine 0.964 >= 0.95
+- [x] [ssv2/Tv] showing something to the camera: stages 1 and 2 CLIP cosine 0.954 >= 0.95
+- [x] [ssv2/Tv] putting something into something: stages 1 and 2 CLIP cosine 0.953 >= 0.95
+- [x] [ssv2/Tv] letting something roll down a slanted surface: stages 1 and 3 CLIP cosine 0.959 >= 0.95
+- [x] [ssv2/Tv] letting something roll down a slanted surface: stages 2 and 3 CLIP cosine 0.964 >= 0.95
+- [x] [ssv2/Tv] lifting something up completely without letting it drop down: stages 1 and 2 CLIP cosine 0.960 >= 0.95
+- [x] [ssv2/Tv] lifting something up completely without letting it drop down: stages 2 and 3 CLIP cosine 0.962 >= 0.95
+- [x] [ssv2/Tv] pouring something out of something: stages 2 and 3 CLIP cosine 0.951 >= 0.95
+- [x] [ssv2/Tv] pretending to pour something out of something, but something is empty: stages 1 and 2 CLIP cosine 0.955 >= 0.95
+- [x] [ssv2/Tv] holding something in front of something: stages 1 and 2 CLIP cosine 0.955 >= 0.95
+- [x] [ssv2/Tv] poking a hole into something soft: stages 1 and 2 CLIP cosine 0.956 >= 0.95
+- [x] [ssv2/Tv] poking a hole into some substance: stages 1 and 2 CLIP cosine 0.950 >= 0.95
+- [x] [ssv2/Tv] letting something roll up a slanted surface, so it rolls back down: stages 2 and 3 CLIP cosine 0.986 >= 0.95
+- [x] [ssv2/Tv] pushing something with something: stages 1 and 2 CLIP cosine 0.953 >= 0.95
+- [x] [ssv2/Tv] spinning something that quickly stops spinning: stages 1 and 3 CLIP cosine 0.952 >= 0.95
+- [x] [ssv2/Tv] scooping something up with something: stages 1 and 2 CLIP cosine 0.966 >= 0.95
+- [x] [ssv2/T0alt] pouring something into something: direction word 'up' added
+- [x] [ssv2/T0alt] pouring something into something: direction word 'out of' added
+- [x] [ssv2/T0alt] pouring something into something: label word 'pouring' not found in the stages
+- [x] [ssv2/T0alt] poking a stack of something without the stack collapsing: label word 'collapsing' not found in the stages
+- [x] [ssv2/T0alt] lifting up one end of something without letting it drop down: label word 'lifting' not found in the stages
+- [x] [ssv2/T0alt] lifting up one end of something without letting it drop down: label word 'letting' not found in the stages
+- [x] [ssv2/T0alt] moving part of something: label word 'moving' not found in the stages
+- [x] [ssv2/T0alt] moving something and something away from each other: direction word 'away' added
+- [x] [ssv2/T0alt] plugging something into something: direction word 'up' added
+- [x] [ssv2/T0alt] plugging something into something: label word 'plugging' not found in the stages
+- [x] [ssv2/T0alt] tipping something with something in it over, so something in it falls out: direction word 'out of' added
+- [x] [ssv2/T0alt] tipping something with something in it over, so something in it falls out: label word 'tipping' not found in the stages
+- [x] [ssv2/T0alt] tipping something with something in it over, so something in it falls out: label word 'falls' not found in the stages
+- [x] [ssv2/T0alt] putting something onto a slanted surface but it doesn't glide down: direction word 'down' added
+- [x] [ssv2/T0alt] putting something onto a slanted surface but it doesn't glide down: label word 'glide' not found in the stages
+- [x] [ssv2/T0alt] putting something onto a slanted surface but it doesn't glide down: label word 'doesn' not found in the stages
+- [x] [ssv2/T0alt] putting something onto a slanted surface but it doesn't glide down: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] putting something onto a slanted surface but it doesn't glide down: label word 'but' not found in the stages
+- [x] [ssv2/T0alt] moving something across a surface until it falls down: state word 'falls' added
+- [x] [ssv2/T0alt] moving something across a surface until it falls down: label word 'moving' not found in the stages
+- [x] [ssv2/T0alt] moving something across a surface until it falls down: label word 'until' not found in the stages
+- [x] [ssv2/T0alt] throwing something in the air and catching it: direction word 'up' added
+- [x] [ssv2/T0alt] throwing something in the air and catching it: state word 'falls' lost
+- [x] [ssv2/T0alt] throwing something in the air and catching it: label word 'throwing' not found in the stages
+- [x] [ssv2/T0alt] throwing something in the air and catching it: label word 'catching' not found in the stages
+- [x] [ssv2/T0alt] throwing something in the air and catching it: label word 'air' not found in the stages
+- [x] [ssv2/T0alt] putting something that cannot actually stand upright upright on the table, so it falls on its side: negation word 'not' added
+- [x] [ssv2/T0alt] putting something that cannot actually stand upright upright on the table, so it falls on its side: direction word 'onto' added
+- [x] [ssv2/T0alt] putting something that cannot actually stand upright upright on the table, so it falls on its side: direction word 'over' added
+- [x] [ssv2/T0alt] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'actually' not found in the stages
+- [x] [ssv2/T0alt] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'falls' not found in the stages
+- [x] [ssv2/T0alt] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'cannot' not found in the stages
+- [x] [ssv2/T0alt] holding something next to something: label word 'next' not found in the stages
+- [x] [ssv2/T0alt] pretending to put something underneath something: direction word 'under' added
+- [x] [ssv2/T0alt] poking something so lightly that it doesn't or almost doesn't move: direction word 'towards' lost
+- [x] [ssv2/T0alt] poking something so lightly that it doesn't or almost doesn't move: label word 'almost' not found in the stages
+- [x] [ssv2/T0alt] poking something so lightly that it doesn't or almost doesn't move: label word 'lightly' not found in the stages
+- [x] [ssv2/T0alt] poking something so lightly that it doesn't or almost doesn't move: label word 'poking' not found in the stages
+- [x] [ssv2/T0alt] poking something so lightly that it doesn't or almost doesn't move: label word 'doesn' not found in the stages
+- [x] [ssv2/T0alt] approaching something with your camera: direction word 'into' added
+- [x] [ssv2/T0alt] approaching something with your camera: label word 'approaching' not found in the stages
+- [x] [ssv2/T0alt] poking something so that it spins around: negation word 'without' added
+- [x] [ssv2/T0alt] poking something so that it spins around: label word 'spins' not found in the stages
+- [x] [ssv2/T0alt] poking something so that it spins around: label word 'around' not found in the stages
+- [x] [ssv2/T0alt] pushing something so that it falls off the table: direction word 'towards' lost
+- [x] [ssv2/T0alt] pushing something so that it falls off the table: label word 'falls' not found in the stages
+- [x] [ssv2/T0alt] spilling something next to something: label word 'next' not found in the stages
+- [x] [ssv2/T0alt] pretending or trying and failing to twist something: negation word 'without' added
+- [x] [ssv2/T0alt] pretending or trying and failing to twist something: direction word 'up' added
+- [x] [ssv2/T0alt] pretending or trying and failing to twist something: label word 'or' not found in the stages
+- [x] [ssv2/T0alt] pretending or trying and failing to twist something: label word 'failing' not found in the stages
+- [x] [ssv2/T0alt] pretending or trying and failing to twist something: label word 'trying' not found in the stages
+- [x] [ssv2/T0alt] pulling two ends of something so that it separates into two pieces: label word 'separates' not found in the stages
+- [x] [ssv2/T0alt] pulling two ends of something so that it separates into two pieces: label word 'pulling' not found in the stages
+- [x] [ssv2/T0alt] lifting up one end of something, then letting it drop down: label word 'then' not found in the stages
+- [x] [ssv2/T0alt] lifting up one end of something, then letting it drop down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/T0alt] tilting something with something on it slightly so it doesn't fall down: negation word 'not' added
+- [x] [ssv2/T0alt] tilting something with something on it slightly so it doesn't fall down: label word 'doesn' not found in the stages
+- [x] [ssv2/T0alt] spreading something onto something: direction word 'up' added
+- [x] [ssv2/T0alt] spreading something onto something: direction word 'onto' lost
+- [x] [ssv2/T0alt] touching (without moving) part of something: label word 'moving' not found in the stages
+- [x] [ssv2/T0alt] turning the camera left while filming something: label word 'while' not found in the stages
+- [x] [ssv2/T0alt] turning the camera left while filming something: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/T0alt] pushing something so that it slightly moves: label word 'moves' not found in the stages
+- [x] [ssv2/T0alt] pushing something so that it slightly moves: label word 'pushing' not found in the stages
+- [x] [ssv2/T0alt] uncovering something: label word 'uncovering' not found in the stages
+- [x] [ssv2/T0alt] moving something across a surface without it falling down: direction word 'down' added
+- [x] [ssv2/T0alt] moving something across a surface without it falling down: direction word 'over' added
+- [x] [ssv2/T0alt] moving something across a surface without it falling down: label word 'falling' not found in the stages
+- [x] [ssv2/T0alt] moving something across a surface without it falling down: label word 'across' not found in the stages
+- [x] [ssv2/T0alt] putting something behind something: direction word 'down' added
+- [x] [ssv2/T0alt] putting something behind something: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting something behind something: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] attaching something to something: direction word 'into' lost
+- [x] [ssv2/T0alt] pulling something onto something: direction word 'up' added
+- [x] [ssv2/T0alt] pulling something onto something: direction word 'towards' lost
+- [x] [ssv2/T0alt] pulling something onto something: label word 'pulling' not found in the stages
+- [x] [ssv2/T0alt] burying something in something: direction word 'into' lost
+- [x] [ssv2/T0alt] putting number of something onto something: direction word 'down' added
+- [x] [ssv2/T0alt] putting number of something onto something: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting number of something onto something: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] letting something roll along a flat surface: direction word 'down' added
+- [x] [ssv2/T0alt] letting something roll along a flat surface: label word 'along' not found in the stages
+- [x] [ssv2/T0alt] letting something roll along a flat surface: label word 'letting' not found in the stages
+- [x] [ssv2/T0alt] bending something until it breaks: state word 'breaks' lost
+- [x] [ssv2/T0alt] bending something until it breaks: label word 'breaks' not found in the stages
+- [x] [ssv2/T0alt] bending something until it breaks: label word 'until' not found in the stages
+- [x] [ssv2/T0alt] showing something behind something: label word 'showing' not found in the stages
+- [x] [ssv2/T0alt] pretending to open something without actually opening it: direction word 'up' added
+- [x] [ssv2/T0alt] pretending to open something without actually opening it: label word 'opening' not found in the stages
+- [x] [ssv2/T0alt] pretending to put something onto something: negation word 'without' lost
+- [x] [ssv2/T0alt] pretending to put something onto something: negation word 'no' added
+- [x] [ssv2/T0alt] pretending to put something onto something: label word 'put' not found in the stages
+- [x] [ssv2/T0alt] wiping something off of something: direction word 'down' added
+- [x] [ssv2/T0alt] wiping something off of something: label word 'off' not found in the stages
+- [x] [ssv2/T0alt] pretending to spread air onto something: direction word 'up' added
+- [x] [ssv2/T0alt] holding something over something: direction word 'over' lost
+- [x] [ssv2/T0alt] holding something over something: label word 'holding' not found in the stages
+- [x] [ssv2/T0alt] holding something over something: label word 'over' not found in the stages
+- [x] [ssv2/T0alt] pretending or failing to wipe something off of something: negation word 'fails' added
+- [x] [ssv2/T0alt] pretending or failing to wipe something off of something: state word 'fails' added
+- [x] [ssv2/T0alt] pretending or failing to wipe something off of something: label word 'off' not found in the stages
+- [x] [ssv2/T0alt] pretending or failing to wipe something off of something: label word 'failing' not found in the stages
+- [x] [ssv2/T0alt] pretending to put something on a surface: direction word 'towards' lost
+- [x] [ssv2/T0alt] pretending to put something on a surface: label word 'put' not found in the stages
+- [x] [ssv2/T0alt] moving something and something so they collide with each other: direction word 'into' added
+- [x] [ssv2/T0alt] moving something and something so they collide with each other: direction word 'towards' lost
+- [x] [ssv2/T0alt] moving something and something so they collide with each other: label word 'collide' not found in the stages
+- [x] [ssv2/T0alt] moving something and something so they collide with each other: label word 'they' not found in the stages
+- [x] [ssv2/T0alt] moving something and something so they collide with each other: label word 'moving' not found in the stages
+- [x] [ssv2/T0alt] pretending to turn something upside down: negation word 'pretend' lost
+- [x] [ssv2/T0alt] pretending to turn something upside down: label word 'turn' not found in the stages
+- [x] [ssv2/T0alt] showing something to the camera: label word 'showing' not found in the stages
+- [x] [ssv2/T0alt] dropping something onto something: direction word 'down' added
+- [x] [ssv2/T0alt] dropping something onto something: direction word 'over' added
+- [x] [ssv2/T0alt] dropping something onto something: label word 'dropping' not found in the stages
+- [x] [ssv2/T0alt] pushing something so that it almost falls off but doesn't: state word 'until' added
+- [x] [ssv2/T0alt] pushing something so that it almost falls off but doesn't: label word 'falls' not found in the stages
+- [x] [ssv2/T0alt] pushing something so that it almost falls off but doesn't: label word 'doesn' not found in the stages
+- [x] [ssv2/T0alt] pushing something so that it almost falls off but doesn't: label word 'pushing' not found in the stages
+- [x] [ssv2/T0alt] pushing something so that it almost falls off but doesn't: label word 'but' not found in the stages
+- [x] [ssv2/T0alt] piling something up: label word 'piling' not found in the stages
+- [x] [ssv2/T0alt] piling something up: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/T0alt] taking one of many similar things on the table: direction word 'up' lost
+- [x] [ssv2/T0alt] taking one of many similar things on the table: label word 'taking' not found in the stages
+- [x] [ssv2/T0alt] taking one of many similar things on the table: label word 'many' not found in the stages
+- [x] [ssv2/T0alt] putting something in front of something: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting something in front of something: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] laying something on the table on its side, not upright: negation word 'not' added
+- [x] [ssv2/T0alt] laying something on the table on its side, not upright: label word 'laying' not found in the stages
+- [x] [ssv2/T0alt] lifting a surface with something on it until it starts sliding down: direction word 'down' lost
+- [x] [ssv2/T0alt] lifting a surface with something on it until it starts sliding down: label word 'lifting' not found in the stages
+- [x] [ssv2/T0alt] lifting a surface with something on it until it starts sliding down: label word 'sliding' not found in the stages
+- [x] [ssv2/T0alt] lifting a surface with something on it until it starts sliding down: label word 'starts' not found in the stages
+- [x] [ssv2/T0alt] lifting a surface with something on it until it starts sliding down: label word 'until' not found in the stages
+- [x] [ssv2/T0alt] poking something so it slightly moves: label word 'moves' not found in the stages
+- [x] [ssv2/T0alt] poking something so it slightly moves: label word 'poking' not found in the stages
+- [x] [ssv2/T0alt] putting something into something: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting something into something: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] pulling something from right to left: direction word 'towards' lost
+- [x] [ssv2/T0alt] pulling something from right to left: label word 'pulling' not found in the stages
+- [x] [ssv2/T0alt] showing that something is empty: label word 'showing' not found in the stages
+- [x] [ssv2/T0alt] showing that something is empty: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/T0alt] letting something roll down a slanted surface: label word 'letting' not found in the stages
+- [x] [ssv2/T0alt] lifting something up completely without letting it drop down: negation word 'without' lost
+- [x] [ssv2/T0alt] lifting something up completely without letting it drop down: negation word 'no' added
+- [x] [ssv2/T0alt] lifting something up completely without letting it drop down: label word 'completely' not found in the stages
+- [x] [ssv2/T0alt] lifting something up completely without letting it drop down: label word 'lifting' not found in the stages
+- [x] [ssv2/T0alt] lifting something up completely without letting it drop down: label word 'drop' not found in the stages
+- [x] [ssv2/T0alt] lifting something up completely without letting it drop down: label word 'letting' not found in the stages
+- [x] [ssv2/T0alt] pouring something into something until it overflows: direction word 'over' added
+- [x] [ssv2/T0alt] pouring something into something until it overflows: label word 'until' not found in the stages
+- [x] [ssv2/T0alt] pouring something into something until it overflows: label word 'overflows' not found in the stages
+- [x] [ssv2/T0alt] pouring something into something until it overflows: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/T0alt] putting something, something and something on the table: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting something, something and something on the table: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] trying to bend something unbendable so nothing happens: label word 'unbendable' not found in the stages
+- [x] [ssv2/T0alt] trying to bend something unbendable so nothing happens: label word 'happens' not found in the stages
+- [x] [ssv2/T0alt] trying to bend something unbendable so nothing happens: label word 'nothing' not found in the stages
+- [x] [ssv2/T0alt] trying to bend something unbendable so nothing happens: label word 'trying' not found in the stages
+- [x] [ssv2/T0alt] pouring something out of something: direction word 'out of' lost
+- [x] [ssv2/T0alt] throwing something onto a surface: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: negation word 'failing' added
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: direction word 'onto' added
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: state word 'collapse' added
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: label word 'support' not found in the stages
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: label word 'falls' not found in the stages
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: label word 'else' not found in the stages
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: label word 'cannot' not found in the stages
+- [x] [ssv2/T0alt] putting something onto something else that cannot support it so it falls down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/T0alt] pretending to pour something out of something, but something is empty: label word 'is' not found in the stages
+- [x] [ssv2/T0alt] pretending to pour something out of something, but something is empty: label word 'but' not found in the stages
+- [x] [ssv2/T0alt] pulling something out of something: direction word 'out of' added
+- [x] [ssv2/T0alt] pulling something out of something: label word 'pulling' not found in the stages
+- [x] [ssv2/T0alt] tilting something with something on it until it falls off: label word 'falls' not found in the stages
+- [x] [ssv2/T0alt] tilting something with something on it until it falls off: label word 'tilting' not found in the stages
+- [x] [ssv2/T0alt] tilting something with something on it until it falls off: label word 'until' not found in the stages
+- [x] [ssv2/T0alt] moving something away from the camera: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/T0alt] twisting (wringing) something wet until water comes out: direction word 'out of' lost
+- [x] [ssv2/T0alt] twisting (wringing) something wet until water comes out: label word 'comes' not found in the stages
+- [x] [ssv2/T0alt] twisting (wringing) something wet until water comes out: label word 'wringing' not found in the stages
+- [x] [ssv2/T0alt] twisting (wringing) something wet until water comes out: label word 'until' not found in the stages
+- [x] [ssv2/T0alt] poking a hole into something soft: label word 'poking' not found in the stages
+- [x] [ssv2/T0alt] pretending to take something from somewhere: label word 'somewhere' not found in the stages
+- [x] [ssv2/T0alt] pretending to take something from somewhere: label word 'take' not found in the stages
+- [x] [ssv2/T0alt] putting something upright on the table: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting something upright on the table: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] poking a hole into some substance: label word 'some' not found in the stages
+- [x] [ssv2/T0alt] poking a stack of something so the stack collapses: state word 'collapsing' lost
+- [x] [ssv2/T0alt] poking a stack of something so the stack collapses: label word 'collapses' not found in the stages
+- [x] [ssv2/T0alt] something falling like a feather or paper: direction word 'onto' added
+- [x] [ssv2/T0alt] something falling like a feather or paper: label word 'falling' not found in the stages
+- [x] [ssv2/T0alt] something falling like a feather or paper: label word 'feather' not found in the stages
+- [x] [ssv2/T0alt] something falling like a feather or paper: label word 'or' not found in the stages
+- [x] [ssv2/T0alt] something falling like a feather or paper: label word 'paper' not found in the stages
+- [x] [ssv2/T0alt] something falling like a feather or paper: label word 'like' not found in the stages
+- [x] [ssv2/T0alt] something falling like a feather or paper: stage order may differ from T0 (matches [2, 1, 0])
+- [x] [ssv2/T0alt] putting something on the edge of something so it is not supported and falls down: negation word 'not' lost
+- [x] [ssv2/T0alt] putting something on the edge of something so it is not supported and falls down: label word 'is' not found in the stages
+- [x] [ssv2/T0alt] putting something on the edge of something so it is not supported and falls down: label word 'falls' not found in the stages
+- [x] [ssv2/T0alt] putting something on the edge of something so it is not supported and falls down: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] pushing something off of something: label word 'pushing' not found in the stages
+- [x] [ssv2/T0alt] dropping something into something: state word 'falls' lost
+- [x] [ssv2/T0alt] letting something roll up a slanted surface, so it rolls back down: direction word 'up' lost
+- [x] [ssv2/T0alt] letting something roll up a slanted surface, so it rolls back down: direction word 'down' lost
+- [x] [ssv2/T0alt] letting something roll up a slanted surface, so it rolls back down: label word 'rolls' not found in the stages
+- [x] [ssv2/T0alt] letting something roll up a slanted surface, so it rolls back down: label word 'letting' not found in the stages
+- [x] [ssv2/T0alt] letting something roll up a slanted surface, so it rolls back down: label word 'back' not found in the stages
+- [x] [ssv2/T0alt] pushing something with something: direction word 'away' added
+- [x] [ssv2/T0alt] putting something on a surface: direction word 'down' added
+- [x] [ssv2/T0alt] putting something on a surface: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting something on a surface: direction word 'over' added
+- [x] [ssv2/T0alt] putting something on a surface: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] taking something out of something: direction word 'into' lost
+- [x] [ssv2/T0alt] taking something out of something: direction word 'out of' added
+- [x] [ssv2/T0alt] taking something out of something: label word 'taking' not found in the stages
+- [x] [ssv2/T0alt] spinning something that quickly stops spinning: direction word 'down' added
+- [x] [ssv2/T0alt] spinning something that quickly stops spinning: label word 'stops' not found in the stages
+- [x] [ssv2/T0alt] spinning something that quickly stops spinning: label word 'quickly' not found in the stages
+- [x] [ssv2/T0alt] spinning something that quickly stops spinning: label word 'spinning' not found in the stages
+- [x] [ssv2/T0alt] spinning something that quickly stops spinning: stage 3 has 3 words
+- [x] [ssv2/T0alt] spinning something that quickly stops spinning: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/T0alt] putting something next to something: direction word 'down' added
+- [x] [ssv2/T0alt] putting something next to something: direction word 'towards' lost
+- [x] [ssv2/T0alt] putting something next to something: label word 'next' not found in the stages
+- [x] [ssv2/T0alt] putting something next to something: label word 'putting' not found in the stages
+- [x] [ssv2/T0alt] squeezing something: direction word 'under' lost
+- [x] [ssv2/T0alt] squeezing something: label word 'squeezing' not found in the stages
+- [x] [ssv2/T0alt] failing to put something into something because something does not fit: negation word 'not' lost
+- [x] [ssv2/T0alt] failing to put something into something because something does not fit: direction word 'up' added
+- [x] [ssv2/T0alt] failing to put something into something because something does not fit: label word 'failing' not found in the stages
+- [x] [ssv2/T0alt] failing to put something into something because something does not fit: label word 'does' not found in the stages
+- [x] [ssv2/T0alt] removing something, revealing something behind: stages 1 and 2 CLIP cosine 0.958 >= 0.95
+- [x] [ssv2/T0alt] removing something, revealing something behind: stages 1 and 3 CLIP cosine 0.953 >= 0.95
+- [x] [ssv2/T0alt] removing something, revealing something behind: stages 2 and 3 CLIP cosine 0.962 >= 0.95
+- [x] [ssv2/T0alt] moving something across a surface until it falls down: stages 1 and 2 CLIP cosine 0.957 >= 0.95
+- [x] [ssv2/T0alt] approaching something with your camera: stages 1 and 2 CLIP cosine 0.960 >= 0.95
+- [x] [ssv2/T0alt] approaching something with your camera: stages 1 and 3 CLIP cosine 0.963 >= 0.95
+- [x] [ssv2/T0alt] approaching something with your camera: stages 2 and 3 CLIP cosine 0.968 >= 0.95
+- [x] [ssv2/T0alt] turning the camera left while filming something: stages 1 and 2 CLIP cosine 0.959 >= 0.95
+- [x] [ssv2/T0alt] uncovering something: stages 1 and 2 CLIP cosine 0.958 >= 0.95
+- [x] [ssv2/T0alt] showing something behind something: stages 2 and 3 CLIP cosine 0.977 >= 0.95
+- [x] [ssv2/T0alt] moving away from something with your camera: stages 1 and 2 CLIP cosine 0.956 >= 0.95
+- [x] [ssv2/T0alt] laying something on the table on its side, not upright: stages 2 and 3 CLIP cosine 0.954 >= 0.95
+- [x] [ssv2/T0alt] pouring something out of something: stages 2 and 3 CLIP cosine 0.958 >= 0.95
+- [x] [ssv2/T0alt] holding something in front of something: stages 2 and 3 CLIP cosine 0.968 >= 0.95
+- [x] [ssv2/T0alt] putting something on a surface: stages 1 and 2 CLIP cosine 0.955 >= 0.95
+- [x] [ssv2/T0alt] unfolding something: stages 1 and 2 CLIP cosine 0.966 >= 0.95
+- [x] [ssv2/T0alt] unfolding something: stages 1 and 3 CLIP cosine 0.951 >= 0.95
+- [x] [ssv2/T0alt] moving something towards the camera: stages 1 and 2 CLIP cosine 0.955 >= 0.95
+- [x] [ssv2/T0alt] failing to put something into something because something does not fit: stages 1 and 2 CLIP cosine 0.951 >= 0.95
+- [x] [ssv2/Tvalt] pouring something into something: direction word 'out of' added
+- [x] [ssv2/Tvalt] pouring something into something: label word 'pouring' not found in the stages
+- [x] [ssv2/Tvalt] poking a stack of something without the stack collapsing: negation word 'not' added
+- [x] [ssv2/Tvalt] poking a stack of something without the stack collapsing: state word 'collapse' added
+- [x] [ssv2/Tvalt] poking a stack of something without the stack collapsing: label word 'poking' not found in the stages
+- [x] [ssv2/Tvalt] poking a stack of something without the stack collapsing: stage order may differ from T0 (matches [0, 2, 0])
+- [x] [ssv2/Tvalt] pretending to poke something: negation word 'without' lost
+- [x] [ssv2/Tvalt] pretending to poke something: negation word 'never' added
+- [x] [ssv2/Tvalt] lifting up one end of something without letting it drop down: label word 'lifting' not found in the stages
+- [x] [ssv2/Tvalt] moving part of something: direction word 'into' added
+- [x] [ssv2/Tvalt] moving part of something: label word 'moving' not found in the stages
+- [x] [ssv2/Tvalt] moving something and something away from each other: label word 'moving' not found in the stages
+- [x] [ssv2/Tvalt] moving something and something away from each other: label word 'away' not found in the stages
+- [x] [ssv2/Tvalt] removing something, revealing something behind: direction word 'away' added
+- [x] [ssv2/Tvalt] removing something, revealing something behind: label word 'removing' not found in the stages
+- [x] [ssv2/Tvalt] plugging something into something: direction word 'up' added
+- [x] [ssv2/Tvalt] plugging something into something: label word 'plugging' not found in the stages
+- [x] [ssv2/Tvalt] tipping something with something in it over, so something in it falls out: state word 'falls' added
+- [x] [ssv2/Tvalt] tipping something with something in it over, so something in it falls out: label word 'tipping' not found in the stages
+- [x] [ssv2/Tvalt] stacking number of something: direction word 'up' added
+- [x] [ssv2/Tvalt] stacking number of something: label word 'number' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto a slanted surface but it doesn't glide down: negation word 'not' added
+- [x] [ssv2/Tvalt] putting something onto a slanted surface but it doesn't glide down: negation word 'without' lost
+- [x] [ssv2/Tvalt] putting something onto a slanted surface but it doesn't glide down: direction word 'down' added
+- [x] [ssv2/Tvalt] putting something onto a slanted surface but it doesn't glide down: direction word 'onto' added
+- [x] [ssv2/Tvalt] putting something onto a slanted surface but it doesn't glide down: label word 'doesn' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto a slanted surface but it doesn't glide down: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto a slanted surface but it doesn't glide down: label word 'but' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto a slanted surface but it doesn't glide down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tvalt] moving something across a surface until it falls down: state word 'falls' added
+- [x] [ssv2/Tvalt] moving something across a surface until it falls down: label word 'moving' not found in the stages
+- [x] [ssv2/Tvalt] moving something across a surface until it falls down: label word 'across' not found in the stages
+- [x] [ssv2/Tvalt] moving something across a surface until it falls down: label word 'until' not found in the stages
+- [x] [ssv2/Tvalt] throwing something in the air and catching it: direction word 'up' added
+- [x] [ssv2/Tvalt] throwing something in the air and catching it: direction word 'into' added
+- [x] [ssv2/Tvalt] throwing something in the air and catching it: state word 'falls' lost
+- [x] [ssv2/Tvalt] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'actually' not found in the stages
+- [x] [ssv2/Tvalt] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'falls' not found in the stages
+- [x] [ssv2/Tvalt] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] putting something that cannot actually stand upright upright on the table, so it falls on its side: label word 'cannot' not found in the stages
+- [x] [ssv2/Tvalt] holding something next to something: label word 'holding' not found in the stages
+- [x] [ssv2/Tvalt] holding something next to something: label word 'next' not found in the stages
+- [x] [ssv2/Tvalt] pretending to put something underneath something: direction word 'up' lost
+- [x] [ssv2/Tvalt] pretending to put something underneath something: label word 'underneath' not found in the stages
+- [x] [ssv2/Tvalt] pretending to put something underneath something: label word 'put' not found in the stages
+- [x] [ssv2/Tvalt] poking something so lightly that it doesn't or almost doesn't move: negation word 'without' lost
+- [x] [ssv2/Tvalt] poking something so lightly that it doesn't or almost doesn't move: direction word 'towards' lost
+- [x] [ssv2/Tvalt] poking something so lightly that it doesn't or almost doesn't move: label word 'lightly' not found in the stages
+- [x] [ssv2/Tvalt] poking something so lightly that it doesn't or almost doesn't move: label word 'poking' not found in the stages
+- [x] [ssv2/Tvalt] approaching something with your camera: state word 'until' added
+- [x] [ssv2/Tvalt] approaching something with your camera: label word 'approaching' not found in the stages
+- [x] [ssv2/Tvalt] approaching something with your camera: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tvalt] poking something so that it spins around: label word 'spins' not found in the stages
+- [x] [ssv2/Tvalt] poking something so that it spins around: label word 'poking' not found in the stages
+- [x] [ssv2/Tvalt] pushing something so that it falls off the table: direction word 'towards' lost
+- [x] [ssv2/Tvalt] pushing something so that it falls off the table: label word 'falls' not found in the stages
+- [x] [ssv2/Tvalt] pushing something so that it falls off the table: label word 'pushing' not found in the stages
+- [x] [ssv2/Tvalt] spilling something next to something: label word 'next' not found in the stages
+- [x] [ssv2/Tvalt] pretending or trying and failing to twist something: negation word 'not' lost
+- [x] [ssv2/Tvalt] pretending or trying and failing to twist something: negation word 'without' added
+- [x] [ssv2/Tvalt] pretending or trying and failing to twist something: label word 'or' not found in the stages
+- [x] [ssv2/Tvalt] pretending or trying and failing to twist something: label word 'failing' not found in the stages
+- [x] [ssv2/Tvalt] pretending or trying and failing to twist something: label word 'trying' not found in the stages
+- [x] [ssv2/Tvalt] pulling two ends of something so that it separates into two pieces: direction word 'under' added
+- [x] [ssv2/Tvalt] pulling two ends of something so that it separates into two pieces: label word 'separates' not found in the stages
+- [x] [ssv2/Tvalt] pulling two ends of something so that it separates into two pieces: label word 'pulling' not found in the stages
+- [x] [ssv2/Tvalt] lifting up one end of something, then letting it drop down: label word 'lifting' not found in the stages
+- [x] [ssv2/Tvalt] lifting up one end of something, then letting it drop down: label word 'then' not found in the stages
+- [x] [ssv2/Tvalt] tilting something with something on it slightly so it doesn't fall down: direction word 'down' added
+- [x] [ssv2/Tvalt] tilting something with something on it slightly so it doesn't fall down: label word 'tilting' not found in the stages
+- [x] [ssv2/Tvalt] spreading something onto something: direction word 'onto' lost
+- [x] [ssv2/Tvalt] touching (without moving) part of something: direction word 'into' added
+- [x] [ssv2/Tvalt] turning the camera left while filming something: state word 'until' added
+- [x] [ssv2/Tvalt] turning the camera left while filming something: label word 'turning' not found in the stages
+- [x] [ssv2/Tvalt] pushing something so that it slightly moves: label word 'moves' not found in the stages
+- [x] [ssv2/Tvalt] pushing something so that it slightly moves: label word 'pushing' not found in the stages
+- [x] [ssv2/Tvalt] uncovering something: direction word 'away' added
+- [x] [ssv2/Tvalt] uncovering something: label word 'uncovering' not found in the stages
+- [x] [ssv2/Tvalt] moving something across a surface without it falling down: negation word 'not' added
+- [x] [ssv2/Tvalt] moving something across a surface without it falling down: direction word 'down' added
+- [x] [ssv2/Tvalt] moving something across a surface without it falling down: direction word 'over' added
+- [x] [ssv2/Tvalt] moving something across a surface without it falling down: label word 'falling' not found in the stages
+- [x] [ssv2/Tvalt] moving something across a surface without it falling down: label word 'across' not found in the stages
+- [x] [ssv2/Tvalt] moving something across a surface without it falling down: label word 'moving' not found in the stages
+- [x] [ssv2/Tvalt] putting something behind something: direction word 'towards' lost
+- [x] [ssv2/Tvalt] putting something behind something: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] attaching something to something: direction word 'up' added
+- [x] [ssv2/Tvalt] attaching something to something: direction word 'into' lost
+- [x] [ssv2/Tvalt] attaching something to something: stage order may differ from T0 (matches [2, 0, 1])
+- [x] [ssv2/Tvalt] pulling something onto something: direction word 'onto' lost
+- [x] [ssv2/Tvalt] pulling something onto something: direction word 'towards' lost
+- [x] [ssv2/Tvalt] pulling something onto something: label word 'pulling' not found in the stages
+- [x] [ssv2/Tvalt] burying something in something: direction word 'down' added
+- [x] [ssv2/Tvalt] burying something in something: direction word 'into' lost
+- [x] [ssv2/Tvalt] burying something in something: direction word 'over' added
+- [x] [ssv2/Tvalt] burying something in something: label word 'burying' not found in the stages
+- [x] [ssv2/Tvalt] putting number of something onto something: direction word 'towards' lost
+- [x] [ssv2/Tvalt] putting number of something onto something: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] letting something roll along a flat surface: direction word 'down' added
+- [x] [ssv2/Tvalt] letting something roll along a flat surface: label word 'along' not found in the stages
+- [x] [ssv2/Tvalt] letting something roll along a flat surface: label word 'letting' not found in the stages
+- [x] [ssv2/Tvalt] letting something roll along a flat surface: label word 'flat' not found in the stages
+- [x] [ssv2/Tvalt] bending something until it breaks: direction word 'under' lost
+- [x] [ssv2/Tvalt] bending something until it breaks: label word 'until' not found in the stages
+- [x] [ssv2/Tvalt] showing something behind something: label word 'showing' not found in the stages
+- [x] [ssv2/Tvalt] pretending to open something without actually opening it: negation word 'pretend' lost
+- [x] [ssv2/Tvalt] pretending to open something without actually opening it: direction word 'up' added
+- [x] [ssv2/Tvalt] pretending to open something without actually opening it: label word 'actually' not found in the stages
+- [x] [ssv2/Tvalt] pretending to put something onto something: negation word 'without' lost
+- [x] [ssv2/Tvalt] pretending to put something onto something: direction word 'down' added
+- [x] [ssv2/Tvalt] pretending to put something onto something: direction word 'onto' added
+- [x] [ssv2/Tvalt] pretending to put something onto something: label word 'put' not found in the stages
+- [x] [ssv2/Tvalt] pretending to spread air onto something: negation word 'pretend' lost
+- [x] [ssv2/Tvalt] holding something over something: direction word 'over' lost
+- [x] [ssv2/Tvalt] holding something over something: label word 'holding' not found in the stages
+- [x] [ssv2/Tvalt] holding something over something: label word 'over' not found in the stages
+- [x] [ssv2/Tvalt] pretending or failing to wipe something off of something: negation word 'not' lost
+- [x] [ssv2/Tvalt] pretending or failing to wipe something off of something: label word 'off' not found in the stages
+- [x] [ssv2/Tvalt] pretending or failing to wipe something off of something: label word 'or' not found in the stages
+- [x] [ssv2/Tvalt] pretending or failing to wipe something off of something: label word 'failing' not found in the stages
+- [x] [ssv2/Tvalt] pretending or failing to wipe something off of something: label word 'wipe' not found in the stages
+- [x] [ssv2/Tvalt] pretending to put something on a surface: direction word 'towards' lost
+- [x] [ssv2/Tvalt] pretending to put something on a surface: label word 'put' not found in the stages
+- [x] [ssv2/Tvalt] moving something and something so they collide with each other: direction word 'into' added
+- [x] [ssv2/Tvalt] moving something and something so they collide with each other: direction word 'towards' lost
+- [x] [ssv2/Tvalt] moving something and something so they collide with each other: label word 'collide' not found in the stages
+- [x] [ssv2/Tvalt] moving something and something so they collide with each other: label word 'they' not found in the stages
+- [x] [ssv2/Tvalt] moving something and something so they collide with each other: label word 'moving' not found in the stages
+- [x] [ssv2/Tvalt] moving something and something so they collide with each other: label word 'each' not found in the stages
+- [x] [ssv2/Tvalt] moving something and something so they collide with each other: label word 'other' not found in the stages
+- [x] [ssv2/Tvalt] pretending to turn something upside down: negation word 'pretend' lost
+- [x] [ssv2/Tvalt] pretending to turn something upside down: negation word 'pretending' added
+- [x] [ssv2/Tvalt] pretending to turn something upside down: stage order may differ from T0 (matches [1, 0, 0])
+- [x] [ssv2/Tvalt] showing something to the camera: label word 'showing' not found in the stages
+- [x] [ssv2/Tvalt] dropping something onto something: direction word 'down' added
+- [x] [ssv2/Tvalt] dropping something onto something: direction word 'onto' added
+- [x] [ssv2/Tvalt] dropping something onto something: direction word 'over' added
+- [x] [ssv2/Tvalt] pushing something so that it almost falls off but doesn't: state word 'falls' added
+- [x] [ssv2/Tvalt] pushing something so that it almost falls off but doesn't: label word 'almost' not found in the stages
+- [x] [ssv2/Tvalt] pushing something so that it almost falls off but doesn't: label word 'doesn' not found in the stages
+- [x] [ssv2/Tvalt] piling something up: direction word 'up' added
+- [x] [ssv2/Tvalt] piling something up: direction word 'into' added
+- [x] [ssv2/Tvalt] piling something up: label word 'piling' not found in the stages
+- [x] [ssv2/Tvalt] taking one of many similar things on the table: direction word 'up' lost
+- [x] [ssv2/Tvalt] taking one of many similar things on the table: label word 'taking' not found in the stages
+- [x] [ssv2/Tvalt] taking one of many similar things on the table: label word 'many' not found in the stages
+- [x] [ssv2/Tvalt] putting something in front of something: direction word 'towards' lost
+- [x] [ssv2/Tvalt] putting something in front of something: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] laying something on the table on its side, not upright: label word 'laying' not found in the stages
+- [x] [ssv2/Tvalt] laying something on the table on its side, not upright: stage order may differ from T0 (matches [None, 1, 0])
+- [x] [ssv2/Tvalt] lifting a surface with something on it until it starts sliding down: direction word 'up' added
+- [x] [ssv2/Tvalt] lifting a surface with something on it until it starts sliding down: label word 'lifting' not found in the stages
+- [x] [ssv2/Tvalt] lifting a surface with something on it until it starts sliding down: label word 'sliding' not found in the stages
+- [x] [ssv2/Tvalt] lifting a surface with something on it until it starts sliding down: label word 'starts' not found in the stages
+- [x] [ssv2/Tvalt] lifting a surface with something on it until it starts sliding down: label word 'until' not found in the stages
+- [x] [ssv2/Tvalt] poking something so it slightly moves: label word 'slightly' not found in the stages
+- [x] [ssv2/Tvalt] poking something so it slightly moves: label word 'moves' not found in the stages
+- [x] [ssv2/Tvalt] poking something so it slightly moves: label word 'poking' not found in the stages
+- [x] [ssv2/Tvalt] putting something into something: direction word 'towards' lost
+- [x] [ssv2/Tvalt] putting something into something: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] pulling something from right to left: direction word 'towards' lost
+- [x] [ssv2/Tvalt] pulling something from right to left: label word 'pulling' not found in the stages
+- [x] [ssv2/Tvalt] showing that something is empty: direction word 'out of' added
+- [x] [ssv2/Tvalt] showing that something is empty: label word 'showing' not found in the stages
+- [x] [ssv2/Tvalt] showing that something is empty: stage order may differ from T0 (matches [1, 0, 1])
+- [x] [ssv2/Tvalt] letting something roll down a slanted surface: label word 'letting' not found in the stages
+- [x] [ssv2/Tvalt] letting something roll down a slanted surface: label word 'slanted' not found in the stages
+- [x] [ssv2/Tvalt] holding something behind something: label word 'holding' not found in the stages
+- [x] [ssv2/Tvalt] lifting something up completely without letting it drop down: direction word 'up' added
+- [x] [ssv2/Tvalt] lifting something up completely without letting it drop down: direction word 'down' added
+- [x] [ssv2/Tvalt] lifting something up completely without letting it drop down: label word 'completely' not found in the stages
+- [x] [ssv2/Tvalt] lifting something up completely without letting it drop down: label word 'lifting' not found in the stages
+- [x] [ssv2/Tvalt] lifting something up completely without letting it drop down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tvalt] pouring something into something until it overflows: direction word 'up' lost
+- [x] [ssv2/Tvalt] pouring something into something until it overflows: state word 'until' added
+- [x] [ssv2/Tvalt] putting something, something and something on the table: direction word 'towards' lost
+- [x] [ssv2/Tvalt] putting something, something and something on the table: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] trying to bend something unbendable so nothing happens: label word 'happens' not found in the stages
+- [x] [ssv2/Tvalt] trying to bend something unbendable so nothing happens: label word 'nothing' not found in the stages
+- [x] [ssv2/Tvalt] pouring something out of something: label word 'pouring' not found in the stages
+- [x] [ssv2/Tvalt] throwing something onto a surface: direction word 'down' added
+- [x] [ssv2/Tvalt] throwing something onto a surface: direction word 'towards' lost
+- [x] [ssv2/Tvalt] throwing something onto a surface: label word 'throwing' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto something else that cannot support it so it falls down: direction word 'onto' added
+- [x] [ssv2/Tvalt] putting something onto something else that cannot support it so it falls down: label word 'falls' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto something else that cannot support it so it falls down: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto something else that cannot support it so it falls down: label word 'else' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto something else that cannot support it so it falls down: label word 'cannot' not found in the stages
+- [x] [ssv2/Tvalt] putting something onto something else that cannot support it so it falls down: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tvalt] pretending to pour something out of something, but something is empty: negation word 'no' lost
+- [x] [ssv2/Tvalt] pretending to pour something out of something, but something is empty: direction word 'out of' lost
+- [x] [ssv2/Tvalt] pretending to pour something out of something, but something is empty: label word 'is' not found in the stages
+- [x] [ssv2/Tvalt] pretending to pour something out of something, but something is empty: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tvalt] pulling something out of something: direction word 'out of' added
+- [x] [ssv2/Tvalt] pulling something out of something: state word 'successfully' lost
+- [x] [ssv2/Tvalt] pulling something out of something: label word 'pulling' not found in the stages
+- [x] [ssv2/Tvalt] holding something in front of something: negation word 'without' lost
+- [x] [ssv2/Tvalt] holding something in front of something: direction word 'away' lost
+- [x] [ssv2/Tvalt] holding something in front of something: label word 'holding' not found in the stages
+- [x] [ssv2/Tvalt] tilting something with something on it until it falls off: label word 'falls' not found in the stages
+- [x] [ssv2/Tvalt] tilting something with something on it until it falls off: label word 'tilting' not found in the stages
+- [x] [ssv2/Tvalt] tilting something with something on it until it falls off: label word 'until' not found in the stages
+- [x] [ssv2/Tvalt] moving something away from the camera: direction word 'into' added
+- [x] [ssv2/Tvalt] moving something away from the camera: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tvalt] twisting (wringing) something wet until water comes out: label word 'comes' not found in the stages
+- [x] [ssv2/Tvalt] twisting (wringing) something wet until water comes out: label word 'until' not found in the stages
+- [x] [ssv2/Tvalt] poking a hole into something soft: direction word 'into' added
+- [x] [ssv2/Tvalt] poking a hole into something soft: label word 'poking' not found in the stages
+- [x] [ssv2/Tvalt] pretending to take something from somewhere: label word 'somewhere' not found in the stages
+- [x] [ssv2/Tvalt] putting something upright on the table: direction word 'towards' lost
+- [x] [ssv2/Tvalt] putting something upright on the table: direction word 'over' added
+- [x] [ssv2/Tvalt] putting something upright on the table: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] putting something upright on the table: stage order may differ from T0 (matches [2, 1, 2])
+- [x] [ssv2/Tvalt] poking a hole into some substance: direction word 'into' added
+- [x] [ssv2/Tvalt] poking a hole into some substance: label word 'poking' not found in the stages
+- [x] [ssv2/Tvalt] poking a stack of something so the stack collapses: state word 'falls' added
+- [x] [ssv2/Tvalt] poking a stack of something so the stack collapses: state word 'collapsing' lost
+- [x] [ssv2/Tvalt] poking a stack of something so the stack collapses: label word 'collapses' not found in the stages
+- [x] [ssv2/Tvalt] poking a stack of something so the stack collapses: label word 'poking' not found in the stages
+- [x] [ssv2/Tvalt] twisting something: direction word 'into' added
+- [x] [ssv2/Tvalt] something falling like a feather or paper: direction word 'down' added
+- [x] [ssv2/Tvalt] something falling like a feather or paper: direction word 'onto' added
+- [x] [ssv2/Tvalt] something falling like a feather or paper: label word 'falling' not found in the stages
+- [x] [ssv2/Tvalt] putting something on the edge of something so it is not supported and falls down: negation word 'not' lost
+- [x] [ssv2/Tvalt] putting something on the edge of something so it is not supported and falls down: label word 'is' not found in the stages
+- [x] [ssv2/Tvalt] putting something on the edge of something so it is not supported and falls down: label word 'falls' not found in the stages
+- [x] [ssv2/Tvalt] putting something on the edge of something so it is not supported and falls down: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] pushing something off of something: negation word 'no' lost
+- [x] [ssv2/Tvalt] pushing something off of something: direction word 'into' added
+- [x] [ssv2/Tvalt] pushing something off of something: state word 'successfully' lost
+- [x] [ssv2/Tvalt] pushing something off of something: label word 'pushing' not found in the stages
+- [x] [ssv2/Tvalt] dropping something into something: direction word 'over' added
+- [x] [ssv2/Tvalt] dropping something into something: stage order may differ from T0 (matches [2, 1, 2])
+- [x] [ssv2/Tvalt] letting something roll up a slanted surface, so it rolls back down: direction word 'up' lost
+- [x] [ssv2/Tvalt] letting something roll up a slanted surface, so it rolls back down: label word 'letting' not found in the stages
+- [x] [ssv2/Tvalt] pushing something with something: direction word 'away' added
+- [x] [ssv2/Tvalt] opening something: label word 'opening' not found in the stages
+- [x] [ssv2/Tvalt] putting something on a surface: direction word 'down' added
+- [x] [ssv2/Tvalt] putting something on a surface: direction word 'towards' lost
+- [x] [ssv2/Tvalt] putting something on a surface: direction word 'over' added
+- [x] [ssv2/Tvalt] putting something on a surface: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] taking something out of something: direction word 'into' lost
+- [x] [ssv2/Tvalt] taking something out of something: direction word 'out of' added
+- [x] [ssv2/Tvalt] taking something out of something: label word 'taking' not found in the stages
+- [x] [ssv2/Tvalt] spinning something that quickly stops spinning: direction word 'down' added
+- [x] [ssv2/Tvalt] spinning something that quickly stops spinning: label word 'stops' not found in the stages
+- [x] [ssv2/Tvalt] spinning something that quickly stops spinning: label word 'quickly' not found in the stages
+- [x] [ssv2/Tvalt] unfolding something: state word 'until' added
+- [x] [ssv2/Tvalt] moving something towards the camera: direction word 'right' added
+- [x] [ssv2/Tvalt] moving something towards the camera: state word 'until' added
+- [x] [ssv2/Tvalt] moving something towards the camera: label word 'moving' not found in the stages
+- [x] [ssv2/Tvalt] putting something next to something: direction word 'towards' lost
+- [x] [ssv2/Tvalt] putting something next to something: label word 'next' not found in the stages
+- [x] [ssv2/Tvalt] putting something next to something: label word 'putting' not found in the stages
+- [x] [ssv2/Tvalt] putting something next to something: stage order may differ from T0 (matches [0, 1, 0])
+- [x] [ssv2/Tvalt] scooping something up with something: direction word 'up' lost
+- [x] [ssv2/Tvalt] squeezing something: direction word 'under' lost
+- [x] [ssv2/Tvalt] failing to put something into something because something does not fit: direction word 'up' added
+- [x] [ssv2/Tvalt] failing to put something into something because something does not fit: label word 'failing' not found in the stages
+- [x] [ssv2/Tvalt] failing to put something into something because something does not fit: label word 'because' not found in the stages
+- [x] [ssv2/Tvalt] failing to put something into something because something does not fit: label word 'does' not found in the stages
+- [x] [ssv2/Tvalt] failing to put something into something because something does not fit: label word 'put' not found in the stages
+- [x] [ssv2/Tvalt] plugging something into something: stages 1 and 2 CLIP cosine 0.951 >= 0.95
+- [x] [ssv2/Tvalt] plugging something into something: stages 2 and 3 CLIP cosine 0.966 >= 0.95
+- [x] [ssv2/Tvalt] moving something across a surface until it falls down: stages 1 and 2 CLIP cosine 0.954 >= 0.95
+- [x] [ssv2/Tvalt] throwing something in the air and catching it: stages 2 and 3 CLIP cosine 0.954 >= 0.95
+- [x] [ssv2/Tvalt] approaching something with your camera: stages 1 and 2 CLIP cosine 0.957 >= 0.95
+- [x] [ssv2/Tvalt] moving away from something with your camera: stages 1 and 2 CLIP cosine 0.955 >= 0.95
+- [x] [ssv2/Tvalt] moving something and something so they collide with each other: stages 1 and 2 CLIP cosine 0.958 >= 0.95
+- [x] [ssv2/Tvalt] letting something roll down a slanted surface: stages 2 and 3 CLIP cosine 0.950 >= 0.95
+- [x] [ssv2/Tvalt] lifting something up completely without letting it drop down: stages 2 and 3 CLIP cosine 0.960 >= 0.95
+- [x] [ssv2/Tvalt] pouring something out of something: stages 2 and 3 CLIP cosine 0.961 >= 0.95
+- [x] [ssv2/Tvalt] holding something in front of something: stages 1 and 2 CLIP cosine 0.961 >= 0.95
+- [x] [ssv2/Tvalt] moving something away from the camera: stages 1 and 2 CLIP cosine 0.954 >= 0.95
+- [x] [ssv2/Tvalt] poking a hole into some substance: stages 1 and 2 CLIP cosine 0.965 >= 0.95
+- [x] [ssv2/Tvalt] letting something roll up a slanted surface, so it rolls back down: stages 2 and 3 CLIP cosine 0.974 >= 0.95
+- [x] [ssv2/Tvalt] putting something on a surface: stages 1 and 2 CLIP cosine 0.955 >= 0.95
+- [x] [ssv2/Tvalt] putting something next to something: stages 1 and 2 CLIP cosine 0.950 >= 0.95
+- [x] [ssv2/Tvalt] scooping something up with something: stages 1 and 2 CLIP cosine 0.953 >= 0.95
+- [x] [ssv2/Tvalt] vs Tv: pouring something into something: direction word 'out of' added
+- [x] [ssv2/Tvalt] vs Tv: poking a stack of something without the stack collapsing: negation word 'not' added
+- [x] [ssv2/Tvalt] vs Tv: poking a stack of something without the stack collapsing: negation word 'without' lost
+- [x] [ssv2/Tvalt] vs Tv: poking a stack of something without the stack collapsing: state word 'collapse' added
+- [x] [ssv2/Tvalt] vs Tv: poking a stack of something without the stack collapsing: state word 'collapsing' lost
+- [x] [ssv2/Tvalt] vs Tv: pretending to poke something: negation word 'without' lost
+- [x] [ssv2/Tvalt] vs Tv: pretending to poke something: negation word 'never' added
+- [x] [ssv2/Tvalt] vs Tv: lifting up one end of something without letting it drop down: direction word 'up' lost
+- [x] [ssv2/Tvalt] vs Tv: moving part of something: direction word 'into' added
+- [x] [ssv2/Tvalt] vs Tv: moving something and something away from each other: direction word 'away' lost
+- [x] [ssv2/Tvalt] vs Tv: removing something, revealing something behind: direction word order changed (away > behind vs away > behind > away > behind)
+- [x] [ssv2/Tvalt] vs Tv: plugging something into something: direction word 'up' added
+- [x] [ssv2/Tvalt] vs Tv: tipping something with something in it over, so something in it falls out: state word 'until' lost
+- [x] [ssv2/Tvalt] vs Tv: stacking number of something: direction word 'up' added
+- [x] [ssv2/Tvalt] vs Tv: putting something onto a slanted surface but it doesn't glide down: negation word 'not' added
+- [x] [ssv2/Tvalt] vs Tv: throwing something in the air and catching it: direction word 'up' added
+- [x] [ssv2/Tvalt] vs Tv: throwing something in the air and catching it: state word 'falls' lost
+- [x] [ssv2/Tvalt] vs Tv: putting something that cannot actually stand upright upright on the table, so it falls on its side: direction word 'onto' lost
+- [x] [ssv2/Tvalt] vs Tv: putting something that cannot actually stand upright upright on the table, so it falls on its side: state word 'falls' lost
+- [x] [ssv2/Tvalt] vs Tv: pretending to put something underneath something: negation word 'pretends' lost
+- [x] [ssv2/Tvalt] vs Tv: pretending to put something underneath something: direction word 'up' lost
+- [x] [ssv2/Tvalt] vs Tv: pushing something so that it falls off the table: state word 'falls' lost
+- [x] [ssv2/Tvalt] vs Tv: lifting up one end of something, then letting it drop down: direction word 'up' lost
+- [x] [ssv2/Tvalt] vs Tv: spreading something onto something: direction word 'onto' lost
+- [x] [ssv2/Tvalt] vs Tv: touching (without moving) part of something: direction word 'into' added
+- [x] [ssv2/Tvalt] vs Tv: moving something across a surface without it falling down: negation word 'not' added
+- [x] [ssv2/Tvalt] vs Tv: moving something across a surface without it falling down: negation word 'without' lost
+- [x] [ssv2/Tvalt] vs Tv: moving something across a surface without it falling down: direction word 'over' added
+- [x] [ssv2/Tvalt] vs Tv: attaching something to something: direction word 'up' added
+- [x] [ssv2/Tvalt] vs Tv: attaching something to something: direction word 'into' lost
+- [x] [ssv2/Tvalt] vs Tv: burying something in something: direction word 'down' added
+- [x] [ssv2/Tvalt] vs Tv: burying something in something: direction word 'over' added
+- [x] [ssv2/Tvalt] vs Tv: burying something in something: stage order may differ from Tv (matches [2, 1, 2])
+- [x] [ssv2/Tvalt] vs Tv: letting something roll along a flat surface: direction word 'down' added
+- [x] [ssv2/Tvalt] vs Tv: bending something until it breaks: direction word 'under' lost
+- [x] [ssv2/Tvalt] vs Tv: showing something behind something: direction word 'into' lost
+- [x] [ssv2/Tvalt] vs Tv: pretending to open something without actually opening it: negation word 'pretend' lost
+- [x] [ssv2/Tvalt] vs Tv: pretending to open something without actually opening it: direction word 'up' added
+- [x] [ssv2/Tvalt] vs Tv: pretending to put something onto something: direction word 'down' added
+- [x] [ssv2/Tvalt] vs Tv: holding something over something: direction word 'over' lost
+- [x] [ssv2/Tvalt] vs Tv: moving something and something so they collide with each other: direction word 'into' added
+- [x] [ssv2/Tvalt] vs Tv: pretending to turn something upside down: negation word 'pretend' lost
+- [x] [ssv2/Tvalt] vs Tv: dropping something onto something: direction word 'down' added
+- [x] [ssv2/Tvalt] vs Tv: dropping something onto something: direction word 'onto' added
+- [x] [ssv2/Tvalt] vs Tv: dropping something onto something: direction word 'over' added
+- [x] [ssv2/Tvalt] vs Tv: dropping something onto something: state word 'falls' lost
+- [x] [ssv2/Tvalt] vs Tv: pushing something so that it almost falls off but doesn't: negation word 'not' lost
+- [x] [ssv2/Tvalt] vs Tv: piling something up: direction word 'up' added
+- [x] [ssv2/Tvalt] vs Tv: piling something up: direction word 'into' added
+- [x] [ssv2/Tvalt] vs Tv: taking one of many similar things on the table: direction word 'up' lost
+- [x] [ssv2/Tvalt] vs Tv: laying something on the table on its side, not upright: negation word 'not' lost
+- [x] [ssv2/Tvalt] vs Tv: lifting a surface with something on it until it starts sliding down: direction word 'up' added
+- [x] [ssv2/Tvalt] vs Tv: showing that something is empty: direction word 'out of' added
+- [x] [ssv2/Tvalt] vs Tv: throwing something onto a surface: direction word 'down' added
+- [x] [ssv2/Tvalt] vs Tv: putting something onto something else that cannot support it so it falls down: state word 'falls' lost
+- [x] [ssv2/Tvalt] vs Tv: putting something onto something else that cannot support it so it falls down: stage order may differ from Tv (matches [0, 1, 0])
+- [x] [ssv2/Tvalt] vs Tv: pretending to pour something out of something, but something is empty: negation word 'pretends' lost
+- [x] [ssv2/Tvalt] vs Tv: tilting something with something on it until it falls off: state word 'falls' lost
+- [x] [ssv2/Tvalt] vs Tv: putting something upright on the table: direction word 'over' added
+- [x] [ssv2/Tvalt] vs Tv: poking a stack of something so the stack collapses: state word 'falls' added
+- [x] [ssv2/Tvalt] vs Tv: something falling like a feather or paper: direction word 'down' added
+- [x] [ssv2/Tvalt] vs Tv: something falling like a feather or paper: direction word 'onto' added
+- [x] [ssv2/Tvalt] vs Tv: putting something on the edge of something so it is not supported and falls down: negation word 'not' lost
+- [x] [ssv2/Tvalt] vs Tv: putting something on the edge of something so it is not supported and falls down: state word 'falls' lost
+- [x] [ssv2/Tvalt] vs Tv: pushing something off of something: direction word 'towards' lost
+- [x] [ssv2/Tvalt] vs Tv: dropping something into something: direction word 'over' added
+- [x] [ssv2/Tvalt] vs Tv: letting something roll up a slanted surface, so it rolls back down: direction word 'up' lost
+- [x] [ssv2/Tvalt] vs Tv: putting something on a surface: direction word 'down' added
+- [x] [ssv2/Tvalt] vs Tv: putting something on a surface: direction word 'towards' lost
+- [x] [ssv2/Tvalt] vs Tv: putting something on a surface: direction word 'over' added
+- [x] [ssv2/Tvalt] vs Tv: taking something out of something: direction word 'into' lost
+- [x] [ssv2/Tvalt] vs Tv: spinning something that quickly stops spinning: stage order may differ from Tv (matches [None, 1, 0])
+- [x] [ssv2/Tvalt] vs Tv: moving something towards the camera: direction word 'right' added
+- [x] [ssv2/Tvalt] vs Tv: moving something towards the camera: direction word 'towards' lost
+- [x] [ssv2/Tvalt] vs Tv: scooping something up with something: direction word 'up' lost
+- [x] [ssv2/Tvalt] vs Tv: failing to put something into something because something does not fit: direction word 'up' added
+- [x] [ssv2/Tvalt] vs Tv: failing to put something into something because something does not fit: stage order may differ from Tv (matches [0, 1, 0])

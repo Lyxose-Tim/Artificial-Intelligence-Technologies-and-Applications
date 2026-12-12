@@ -1,0 +1,29 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-tv",
+ "batch": 1,
+ "keys": [
+  "handstand",
+  "hug",
+  "jump",
+  "kiss",
+  "pullup",
+  "punch",
+  "push",
+  "ride bike",
+  "ride horse",
+  "shake hands",
+  "shoot bow",
+  "situp"
+ ],
+ "prompt_id": "prompt_v2_alt_tv",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence;\n5-18 words per sentence is the recommended range.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"handstand\" | stages: [\"Both hands rest on the ground.\", \"The legs rise as the person balances on both hands.\", \"The person holds the handstand with legs raised.\"]\n- key: \"hug\" | stages: [\"The person opens both arms wide.\", \"The arms draw the other person close.\", \"The arms tighten gently around the other person.\"]\n- key: \"jump\" | stages: [\"The knees bend before the jump.\", \"The feet push off the ground as the body rises.\", \"The feet land back on the ground.\"]\n- key: \"kiss\" | stages: [\"One person leans toward the other person.\", \"Their lips meet and press together.\"]\n- key: \"pullup\" | stages: [\"The hands grip the bar.\", \"The body rises off the ground.\", \"The chin rises above the bar.\"]\n- key: \"punch\" | stages: [\"The arm draws back before the punch.\", \"The fist moves sharply forward as the arm extends.\", \"The arm retracts after the punch.\"]\n- key: \"push\" | stages: [\"The person places both hands on the object.\", \"The object starts moving and keeps moving under the person's hands.\"]\n- key: \"ride bike\" | stages: [\"The rider gets on the bike.\", \"The rider presses the pedals and the bike starts moving.\", \"The rider stays balanced as the bike moves.\"]\n- key: \"ride horse\" | stages: [\"The rider mounts the horse.\", \"The rider stays balanced while guiding the horse.\"]\n- key: \"shake hands\" | stages: [\"One person extends a hand.\", \"The two people clasp hands.\", \"Their joined hands move up and down.\"]\n- key: \"shoot bow\" | stages: [\"The person holds a bow facing the target.\", \"The arrow appears in motion toward the target.\"]\n- key: \"situp\" | stages: [\"The person lies on their back.\", \"The upper body curls up and the shoulders leave the ground.\", \"The upper body returns to the ground.\"]",
+ "reply_text": "{\"handstand\": {\"stages\": [\"The person places both hands on the ground.\", \"Balancing on both hands, the person lifts the legs upward.\", \"With legs raised, the person keeps the handstand steady.\"]}, \"hug\": {\"stages\": [\"The person spreads both arms wide apart.\", \"The arms pull the other person in close.\", \"The arms squeeze gently around the other person.\"]}, \"jump\": {\"stages\": [\"The knees flex in preparation for the jump.\", \"The body goes up as the feet push away from the ground.\", \"The feet come down onto the ground again.\"]}, \"kiss\": {\"stages\": [\"One person bends toward the other person.\", \"Their lips touch and press against each other.\"]}, \"pullup\": {\"stages\": [\"The hands take hold of the bar.\", \"The body lifts up off the ground.\", \"The chin moves up past the top of the bar.\"]}, \"punch\": {\"stages\": [\"The arm pulls back in preparation for the punch.\", \"As the arm straightens, the fist shoots sharply forward.\", \"After the punch, the arm pulls back in.\"]}, \"push\": {\"stages\": [\"The person puts both hands against the object.\", \"Under the person's hands, the object begins moving and continues to move.\"]}, \"ride bike\": {\"stages\": [\"The rider climbs onto the bike.\", \"The rider pushes down on the pedals and the bike begins to move.\", \"The rider keeps balance while the bike is moving.\"]}, \"ride horse\": {\"stages\": [\"The rider climbs up onto the horse.\", \"The rider keeps balance while steering the horse.\"]}, \"shake hands\": {\"stages\": [\"One person holds out a hand.\", \"The two people grasp each other's hands.\", \"Their clasped hands move up and down.\"]}, \"shoot bow\": {\"stages\": [\"Facing the target, the person holds a bow.\", \"The arrow is seen moving toward the target.\"]}, \"situp\": {\"stages\": [\"The person lies flat on their back.\", \"The upper body curls upward and the shoulders lift off the ground.\", \"The upper body goes back down to the ground.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-tv_01.txt"
+}

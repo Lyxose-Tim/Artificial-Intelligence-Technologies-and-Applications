@@ -1,0 +1,19 @@
+{
+ "dataset": "ssv2",
+ "llm": "llm1",
+ "step": "tv",
+ "batch": 8,
+ "keys": [
+  "putting something next to something",
+  "scooping something up with something",
+  "squeezing something",
+  "failing to put something into something because something does not fit"
+ ],
+ "prompt_id": "prompt_v1",
+ "prompt": "You decompose an action class into temporally ordered, visually observable stages,\nfor matching short video clips (2-6 seconds) against text.\n\nFor each class below you get its key, label and an existing 3-stage description.\nRules:\n1. Choose n_stages in {2, 3, 4}:\n   - 2 if the clip shows one continuous motion or a static state with a single change;\n   - 3 for a typical start / main action / end structure;\n   - 4 only if four clearly distinct visible phases exist. Never invent steps to reach 4.\n2. Build stages by merging or splitting elements of the existing description. Do not add new objects or events.\n3. Keep negations, failure/pretending states, directions and object names exactly as in the label.\n4. One sentence per stage, 5-18 words, describing what is visible (body, hand, object state). Keep temporal order.\n5. Output JSON only: {\"<key exactly as given>\": {\"n_stages\": k, \"stages\": [\"...\", \"...\"]}, ...}\n\nClasses:\n- key: \"putting something next to something\" | label: \"Putting something next to something\" | existing: [\"Holding the object to be placed.\", \"Moving the object towards the designated location next to another object.\", \"The object is positioned next to the other object.\"]\n- key: \"scooping something up with something\" | label: \"Scooping something up with something\" | existing: [\"Holding the scooping tool.\", \"Using the scooping tool to gather the object.\", \"The object being scooped up and held in the tool.\"]\n- key: \"squeezing something\" | label: \"Squeezing something\" | existing: [\"Applying pressure to the object.\", \"The object being deformed under the pressure.\", \"The contents of the object being expelled or the object changing shape significantly.\"]\n- key: \"failing to put something into something because something does not fit\" | label: \"Failing to put something into something because something does not fit\" | existing: [\"Attempting to insert the object into the container.\", \"Realizing that the object does not fit into the container.\", \"Stopping the insertion attempt due to the size mismatch.\"]",
+ "reply_text": "{\n  \"putting something next to something\": {\n    \"n_stages\": 3,\n    \"stages\": [\n      \"A hand holds an object.\",\n      \"The hand moves the object toward a spot next to another object.\",\n      \"The object sits next to the other object.\"\n    ]\n  },\n  \"scooping something up with something\": {\n    \"n_stages\": 3,\n    \"stages\": [\n      \"A hand holds the scooping tool.\",\n      \"The hand gathers the object with the scooping tool.\",\n      \"The tool lifts the object up and holds it.\"\n    ]\n  },\n  \"squeezing something\": {\n    \"n_stages\": 2,\n    \"stages\": [\n      \"The object starts to deform as a hand squeezes it.\",\n      \"The object changes shape significantly or its contents come out.\"\n    ]\n  },\n  \"failing to put something into something because something does not fit\": {\n    \"n_stages\": 3,\n    \"stages\": [\n      \"A hand tries to put the object into the container.\",\n      \"The object does not fit into the container.\",\n      \"The hand stops trying to insert the object, leaving it short of full insertion.\"\n    ]\n  }\n}",
+ "product": "Codex",
+ "model": "gpt-6.3-astra",
+ "date": "2026-12-12",
+ "path": "web"
+}

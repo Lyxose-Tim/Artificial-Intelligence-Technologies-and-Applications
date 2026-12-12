@@ -1,0 +1,29 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-t0",
+ "batch": 1,
+ "keys": [
+  "handstand",
+  "hug",
+  "jump",
+  "kiss",
+  "pullup",
+  "punch",
+  "push",
+  "ride bike",
+  "ride horse",
+  "shake hands",
+  "shoot bow",
+  "situp"
+ ],
+ "prompt_id": "prompt_v2_alt_t0",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence,\nabout the same number of words, even when the original is very short.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"handstand\" | stages: [\"Getting into a starting position with hands on the ground.\", \"Lifting the legs up and balancing on the hands.\", \"Maintaining the handstand position for a period of time.\"]\n- key: \"hug\" | stages: [\"Opening arms to embrace.\", \"Bringing the other person close.\", \"Squeezing gently to show affection.\"]\n- key: \"jump\" | stages: [\"Preparing to jump by bending knees.\", \"Pushing off the ground to gain upward momentum.\", \"Landing after the jump.\"]\n- key: \"kiss\" | stages: [\"Leaning in towards the other person.\", \"Making contact with the lips.\", \"Pressing the lips gently or passionately.\"]\n- key: \"pullup\" | stages: [\"Grasping the bar.\", \"Lifting the body off the ground.\", \"Pulling the body up until the chin is above the bar.\"]\n- key: \"punch\" | stages: [\"Winding up the arm.\", \"Extending the fist forward with force.\", \"Retracting the arm after the punch.\"]\n- key: \"push\" | stages: [\"Preparing to push by positioning hands on the object.\", \"Applying force to start moving the object.\", \"Continuing to exert force to keep the object in motion.\"]\n- key: \"ride bike\" | stages: [\"Getting on the bike.\", \"Pushing the pedals to start moving.\", \"Maintaining balance while cycling.\"]\n- key: \"ride horse\" | stages: [\"Mounting the horse.\", \"Maintaining balance while on the horse.\", \"Guiding the horse in a desired direction.\"]\n- key: \"shake hands\" | stages: [\"Extending one hand.\", \"Grasping the other hand.\", \"Moving the hands up and down in a shaking motion.\"]\n- key: \"shoot bow\" | stages: [\"Drawing the bowstring back.\", \"Aiming the bow at the target.\", \"Releasing the bowstring to shoot the arrow.\"]\n- key: \"situp\" | stages: [\"Lying down on the back.\", \"Bending the upper body to lift the shoulders off the ground.\", \"Returning to the starting position.\"]",
+ "reply_text": "{\"handstand\": {\"stages\": [\"Moving into a starting pose with the hands placed on the ground.\", \"Raising the legs upward and balancing on the hands.\", \"Holding the handstand position for some length of time.\"]}, \"hug\": {\"stages\": [\"Spreading the arms for an embrace.\", \"Pulling the other person in close.\", \"Gently squeezing to express affection.\"]}, \"jump\": {\"stages\": [\"Getting ready to jump by flexing knees.\", \"Pushing off from the ground to build upward momentum.\", \"Coming down after the jump.\"]}, \"kiss\": {\"stages\": [\"Leaning closer toward the other person.\", \"Bringing the lips into contact.\", \"Pressing the lips together gently or passionately.\"]}, \"pullup\": {\"stages\": [\"Gripping the bar.\", \"Raising the body from the ground.\", \"Hauling the body upward until the chin clears the bar.\"]}, \"punch\": {\"stages\": [\"Drawing back the arm.\", \"Driving the fist forward with force.\", \"Pulling the arm back after the punch.\"]}, \"push\": {\"stages\": [\"Getting ready to push by placing hands on the object.\", \"Applying force so the object begins to move.\", \"Continuing to apply force to keep the object moving.\"]}, \"ride bike\": {\"stages\": [\"Climbing onto the bike.\", \"Pressing the pedals to begin moving.\", \"Keeping balance while cycling along.\"]}, \"ride horse\": {\"stages\": [\"Climbing onto the horse.\", \"Keeping balance while seated on the horse.\", \"Steering the horse in a chosen direction.\"]}, \"shake hands\": {\"stages\": [\"Reaching out one hand.\", \"Gripping the other hand.\", \"Moving the hands up and down in a shaking action.\"]}, \"shoot bow\": {\"stages\": [\"Pulling the bowstring back.\", \"Pointing the bow toward the target.\", \"Letting go of the bowstring to shoot the arrow.\"]}, \"situp\": {\"stages\": [\"Lying flat on the back.\", \"Curling the upper body to raise the shoulders off the ground.\", \"Going back to the starting position.\"]}}\n",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-t0_01.txt"
+}

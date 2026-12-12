@@ -1,0 +1,21 @@
+{
+ "dataset": "ssv2",
+ "llm": "llm2",
+ "step": "alt-tv",
+ "batch": 8,
+ "keys": [
+  "putting something next to something",
+  "scooping something up with something",
+  "squeezing something",
+  "failing to put something into something because something does not fit"
+ ],
+ "prompt_id": "prompt_v2_alt_tv",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence;\n5-18 words per sentence is the recommended range.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"putting something next to something\" | stages: [\"A hand holds an object.\", \"The hand moves the object toward a spot next to another object.\", \"The object sits next to the other object.\"]\n- key: \"scooping something up with something\" | stages: [\"A hand holds the scooping tool.\", \"The hand gathers the object with the scooping tool.\", \"The tool lifts the object up and holds it.\"]\n- key: \"squeezing something\" | stages: [\"The object starts to deform as a hand squeezes it.\", \"The object changes shape significantly or its contents come out.\"]\n- key: \"failing to put something into something because something does not fit\" | stages: [\"A hand tries to put the object into the container.\", \"The object does not fit into the container.\", \"The hand stops trying to insert the object, leaving it short of full insertion.\"]",
+ "reply_text": "{\"putting something next to something\": {\"stages\": [\"An object is held in a hand.\", \"The hand carries the object toward a place beside another object.\", \"The object rests beside the other object.\"]}, \"scooping something up with something\": {\"stages\": [\"The scooping tool is held in a hand.\", \"Using the scooping tool, the hand collects the object.\", \"The tool raises the object and keeps it held.\"]}, \"squeezing something\": {\"stages\": [\"A hand squeezes the object, which begins to deform.\", \"The object's shape changes a lot or its contents are pushed out.\"]}, \"failing to put something into something because something does not fit\": {\"stages\": [\"A hand attempts to insert the object into the container.\", \"The object is unable to fit inside the container.\", \"The hand gives up inserting the object, which stays not fully inserted.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "ssv2_llm2_alt-tv_08.txt"
+}

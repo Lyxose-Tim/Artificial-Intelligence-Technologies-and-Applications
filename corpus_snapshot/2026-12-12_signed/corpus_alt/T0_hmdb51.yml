@@ -1,0 +1,596 @@
+_meta:
+  generator: llm2
+  model: Claude Code sub-agent (one fresh context per batch) / Claude Opus 5.5
+  prompt_id: prompt_v2_alt_t0
+  date: '2026-12-12'
+  method: agent
+  step: alt-t0
+  raw_files:
+  - hmdb51_llm2_alt-t0_00.json
+  - hmdb51_llm2_alt-t0_01.json
+  - hmdb51_llm2_alt-t0_02.json
+  - hmdb51_llm2_alt-t0_03.json
+  - hmdb51_llm2_alt-t0_04.json
+  - hmdb51_llm2_alt-t0_91.json
+  raw_files_by_key:
+    brush hair: hmdb51_llm2_alt-t0_00.json
+    catch: hmdb51_llm2_alt-t0_00.json
+    chew: hmdb51_llm2_alt-t0_00.json
+    clap: hmdb51_llm2_alt-t0_00.json
+    climb: hmdb51_llm2_alt-t0_00.json
+    climb stairs: hmdb51_llm2_alt-t0_00.json
+    dive: hmdb51_llm2_alt-t0_00.json
+    draw sword: hmdb51_llm2_alt-t0_00.json
+    dribble: hmdb51_llm2_alt-t0_00.json
+    drink: hmdb51_llm2_alt-t0_00.json
+    fall floor: hmdb51_llm2_alt-t0_00.json
+    flic flac: hmdb51_llm2_alt-t0_00.json
+    handstand: hmdb51_llm2_alt-t0_01.json
+    hug: hmdb51_llm2_alt-t0_01.json
+    jump: hmdb51_llm2_alt-t0_91.json
+    kiss: hmdb51_llm2_alt-t0_01.json
+    pullup: hmdb51_llm2_alt-t0_01.json
+    punch: hmdb51_llm2_alt-t0_01.json
+    push: hmdb51_llm2_alt-t0_01.json
+    ride bike: hmdb51_llm2_alt-t0_01.json
+    ride horse: hmdb51_llm2_alt-t0_01.json
+    shake hands: hmdb51_llm2_alt-t0_01.json
+    shoot bow: hmdb51_llm2_alt-t0_01.json
+    situp: hmdb51_llm2_alt-t0_01.json
+    stand: hmdb51_llm2_alt-t0_02.json
+    sword: hmdb51_llm2_alt-t0_02.json
+    sword exercise: hmdb51_llm2_alt-t0_02.json
+    throw: hmdb51_llm2_alt-t0_02.json
+    turn: hmdb51_llm2_alt-t0_02.json
+    walk: hmdb51_llm2_alt-t0_02.json
+    wave: hmdb51_llm2_alt-t0_91.json
+    cartwheel: hmdb51_llm2_alt-t0_02.json
+    eat: hmdb51_llm2_alt-t0_02.json
+    golf: hmdb51_llm2_alt-t0_02.json
+    hit: hmdb51_llm2_alt-t0_02.json
+    laugh: hmdb51_llm2_alt-t0_02.json
+    shoot ball: hmdb51_llm2_alt-t0_03.json
+    shoot gun: hmdb51_llm2_alt-t0_03.json
+    smile: hmdb51_llm2_alt-t0_03.json
+    somersault: hmdb51_llm2_alt-t0_03.json
+    swing baseball: hmdb51_llm2_alt-t0_03.json
+    fencing: hmdb51_llm2_alt-t0_03.json
+    kick: hmdb51_llm2_alt-t0_03.json
+    kick ball: hmdb51_llm2_alt-t0_03.json
+    pick: hmdb51_llm2_alt-t0_03.json
+    pour: hmdb51_llm2_alt-t0_03.json
+    pushup: hmdb51_llm2_alt-t0_03.json
+    run: hmdb51_llm2_alt-t0_03.json
+    sit: hmdb51_llm2_alt-t0_91.json
+    smoke: hmdb51_llm2_alt-t0_04.json
+    talk: hmdb51_llm2_alt-t0_04.json
+  problems: []
+  superseded:
+    jump:
+    - hmdb51_llm2_alt-t0_01.json
+    wave:
+    - hmdb51_llm2_alt-t0_02.json
+    sit:
+    - hmdb51_llm2_alt-t0_04.json
+  redo_reasons: {}
+  repairs:
+    hmdb51_llm2_alt-t0_91.json:
+      fix:
+        jump:
+        - 3
+        wave:
+        - 2
+        sit:
+        - 1
+      reason: stage repair of paraphrases flagged in the user's review (2026-12-12);
+        only the listed stages may change
+brush hair:
+  label: brush hair
+  n_stages: 3
+  sub_act_en_li:
+  - Picking up the brush.
+  - Beginning to brush at the roots.
+  - Running the brush down the hair to its ends.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+catch:
+  label: catch
+  n_stages: 3
+  sub_act_en_li:
+  - Getting set to catch, moving into position.
+  - Extending the arms to grab the object.
+  - Closing the hands or using a tool to hold the catch.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+chew:
+  label: chew
+  n_stages: 3
+  sub_act_en_li:
+  - Placing food into the mouth.
+  - Biting and grinding the food using the teeth.
+  - Swallowing the chewed food after enough chewing.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+clap:
+  label: clap
+  n_stages: 3
+  sub_act_en_li:
+  - Lifting hands up to chest height.
+  - Striking the hands together with force.
+  - Repeating the movement for several claps.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+climb:
+  label: climb
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to climb.
+  - Grabbing for a handhold or foothold.
+  - Hauling oneself upward.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+climb stairs:
+  label: climb stairs
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning at the foot of the stairs.
+  - Stepping toward the next stair.
+  - Steadily going up the stairs.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+dive:
+  label: dive
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to dive by taking position.
+  - Leaping forward and starting to drop downward.
+  - Entering the water in a smooth way.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+draw sword:
+  label: draw sword
+  n_stages: 3
+  sub_act_en_li:
+  - Reaching toward the hilt of the sword.
+  - Gripping the hilt of the sword tightly.
+  - Drawing the sword out from its sheath.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+dribble:
+  label: dribble
+  n_stages: 3
+  sub_act_en_li:
+  - Keeping control of the ball with the feet.
+  - Moving the ball around in various directions.
+  - Keeping a steady rhythm while dribbling.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+drink:
+  label: drink
+  n_stages: 3
+  sub_act_en_li:
+  - Lifting up the drink container.
+  - Raising the container to the mouth.
+  - Drawing in the liquid from the container.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+fall floor:
+  label: fall floor
+  n_stages: 3
+  sub_act_en_li:
+  - Losing one's balance.
+  - Starting to drop toward the floor.
+  - Hitting the floor.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+flic flac:
+  label: flic flac
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning the flic flac movement.
+  - Performing the body rotation.
+  - Finishing the flic flac and landing.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_00.json
+handstand:
+  label: handstand
+  n_stages: 3
+  sub_act_en_li:
+  - Moving into a starting pose with the hands placed on the ground.
+  - Raising the legs upward and balancing on the hands.
+  - Holding the handstand position for some length of time.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+hug:
+  label: hug
+  n_stages: 3
+  sub_act_en_li:
+  - Spreading the arms for an embrace.
+  - Pulling the other person in close.
+  - Gently squeezing to express affection.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+jump:
+  label: jump
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to jump by flexing knees.
+  - Pushing off from the ground to build upward momentum.
+  - Touching down after the jump.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_91.json
+kiss:
+  label: kiss
+  n_stages: 3
+  sub_act_en_li:
+  - Leaning closer toward the other person.
+  - Bringing the lips into contact.
+  - Pressing the lips together gently or passionately.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+pullup:
+  label: pullup
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the bar.
+  - Raising the body from the ground.
+  - Hauling the body upward until the chin clears the bar.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+punch:
+  label: punch
+  n_stages: 3
+  sub_act_en_li:
+  - Drawing back the arm.
+  - Driving the fist forward with force.
+  - Pulling the arm back after the punch.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+push:
+  label: push
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to push by placing hands on the object.
+  - Applying force so the object begins to move.
+  - Continuing to apply force to keep the object moving.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+ride bike:
+  label: ride bike
+  n_stages: 3
+  sub_act_en_li:
+  - Climbing onto the bike.
+  - Pressing the pedals to begin moving.
+  - Keeping balance while cycling along.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+ride horse:
+  label: ride horse
+  n_stages: 3
+  sub_act_en_li:
+  - Climbing onto the horse.
+  - Keeping balance while seated on the horse.
+  - Steering the horse in a chosen direction.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+shake hands:
+  label: shake hands
+  n_stages: 3
+  sub_act_en_li:
+  - Reaching out one hand.
+  - Gripping the other hand.
+  - Moving the hands up and down in a shaking action.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+shoot bow:
+  label: shoot bow
+  n_stages: 3
+  sub_act_en_li:
+  - Pulling the bowstring back.
+  - Pointing the bow toward the target.
+  - Letting go of the bowstring to shoot the arrow.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+situp:
+  label: situp
+  n_stages: 3
+  sub_act_en_li:
+  - Lying flat on the back.
+  - Curling the upper body to raise the shoulders off the ground.
+  - Going back to the starting position.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_01.json
+stand:
+  label: stand
+  n_stages: 3
+  sub_act_en_li:
+  - Holding an erect stance with feet planted on the ground.
+  - Staying motionless and steady.
+  - Not shifting or altering position.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+sword:
+  label: sword
+  n_stages: 3
+  sub_act_en_li:
+  - Pulling the sword out of its sheath.
+  - Gripping the sword tightly.
+  - Slashing the sword in an offensive motion.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+sword exercise:
+  label: sword exercise
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the handle of the sword.
+  - Carrying out simple swings.
+  - Doing intricate sequences of movements.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+throw:
+  label: throw
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object that will be thrown.
+  - Drawing the arm backward to build momentum.
+  - Letting go of the object and launching it forward.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+turn:
+  label: turn
+  n_stages: 3
+  sub_act_en_li:
+  - Starting the turn by readying the body.
+  - Carrying out the rotating motion.
+  - Finishing the turn and steadying the body.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+walk:
+  label: walk
+  n_stages: 3
+  sub_act_en_li:
+  - Making the initial step.
+  - Keeping an even pace.
+  - Arriving at the destination.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+wave:
+  label: wave
+  n_stages: 3
+  sub_act_en_li:
+  - Lifting the hand.
+  - Moving the hand to and fro.
+  - Bringing the hand down.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_91.json
+cartwheel:
+  label: cartwheel
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning stance with hands and feet on the ground.
+  - Raising one hand and the opposite foot off the ground and turning the body.
+  - Finishing the rotation and coming down again on the hands and feet.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+eat:
+  label: eat
+  n_stages: 3
+  sub_act_en_li:
+  - Getting the food ready.
+  - Lifting the food to the mouth.
+  - Chewing the food and swallowing it.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+golf:
+  label: golf
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to swing the club.
+  - Performing the swing.
+  - Following through once the swing ends.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+hit:
+  label: hit
+  n_stages: 3
+  sub_act_en_li:
+  - Lifting the hand or object to strike.
+  - Coming into contact with the target.
+  - Applying force at the moment of impact.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+laugh:
+  label: laugh
+  n_stages: 3
+  sub_act_en_li:
+  - Giving a slight little chuckle.
+  - Laughing from the belly with a wide smile.
+  - Laughing without control with tears in the eyes.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_02.json
+shoot ball:
+  label: shoot ball
+  n_stages: 3
+  sub_act_en_li:
+  - Getting into position to shoot.
+  - Targeting the aim point.
+  - Performing the shot forcefully.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+shoot gun:
+  label: shoot gun
+  n_stages: 3
+  sub_act_en_li:
+  - Pointing the gun.
+  - Squeezing the trigger.
+  - Discharging the bullet.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+smile:
+  label: smile
+  n_stages: 3
+  sub_act_en_li:
+  - Starting the smile by slightly curving the lips.
+  - Broadening the smile to reveal more teeth.
+  - Holding the smile for some length of time.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+somersault:
+  label: somersault
+  n_stages: 3
+  sub_act_en_li:
+  - Leaning the body forward.
+  - Performing one full rotation.
+  - Coming down on the feet.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+swing baseball:
+  label: swing baseball
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the baseball bat tightly.
+  - Raising the bat for the swing.
+  - Performing the swinging motion.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+fencing:
+  label: fencing
+  n_stages: 3
+  sub_act_en_li:
+  - Setting up the stance.
+  - Performing a lunge.
+  - Deflecting an opponent attack.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+kick:
+  label: kick
+  n_stages: 3
+  sub_act_en_li:
+  - Raising the leg.
+  - Thrusting the foot out forcefully.
+  - Striking the intended target.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+kick ball:
+  label: kick ball
+  n_stages: 3
+  sub_act_en_li:
+  - Moving toward the ball.
+  - Placing the foot for the kick.
+  - Striking the ball to propel it forward.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+pick:
+  label: pick
+  n_stages: 3
+  sub_act_en_li:
+  - Extending toward the object to be picked.
+  - Gripping the object securely.
+  - Raising the object from where it originally sat.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+pour:
+  label: pour
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the container.
+  - Tipping the container to begin the flow.
+  - Regulating the speed and direction of the pour.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+pushup:
+  label: pushup
+  n_stages: 3
+  sub_act_en_li:
+  - Assuming the starting position with hands and feet on the floor.
+  - Bringing the body down toward the floor while holding the back straight.
+  - Pressing the body back up into the starting position.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+run:
+  label: run
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to move the legs rapidly.
+  - Keeping up a quick pace.
+  - Running on without any stopping.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_03.json
+sit:
+  label: sit
+  n_stages: 3
+  sub_act_en_li:
+  - Locating a seat.
+  - Bringing the body down onto the seat.
+  - Staying in a sitting posture.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_91.json
+smoke:
+  label: smoke
+  n_stages: 3
+  sub_act_en_li:
+  - Pulling out a cigarette or another smoking device.
+  - Setting the cigarette or device alight.
+  - Breathing the smoke in and out.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_04.json
+talk:
+  label: talk
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to speak by organizing thoughts.
+  - Voicing words and ideas out loud.
+  - Hearing and replying to the listener.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: hmdb51_llm2_alt-t0_04.json

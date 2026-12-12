@@ -1,0 +1,29 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-t0",
+ "batch": 3,
+ "keys": [
+  "shoot ball",
+  "shoot gun",
+  "smile",
+  "somersault",
+  "swing baseball",
+  "fencing",
+  "kick",
+  "kick ball",
+  "pick",
+  "pour",
+  "pushup",
+  "run"
+ ],
+ "prompt_id": "prompt_v2_alt_t0",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence,\nabout the same number of words, even when the original is very short.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"shoot ball\" | stages: [\"Taking position to shoot.\", \"Aiming at the target.\", \"Executing the shot with force.\"]\n- key: \"shoot gun\" | stages: [\"Aiming the gun.\", \"Pulling the trigger.\", \"Firing the bullet.\"]\n- key: \"smile\" | stages: [\"Initiating the smile by curving the lips slightly.\", \"Widening the smile to show more teeth.\", \"Maintaining the smile for a period of time.\"]\n- key: \"somersault\" | stages: [\"Bending the body forward.\", \"Executing a complete rotation.\", \"Landing on the feet.\"]\n- key: \"swing baseball\" | stages: [\"Gripping the baseball bat.\", \"Lifting the bat for the swing.\", \"Executing the swing motion.\"]\n- key: \"fencing\" | stages: [\"Preparing the stance.\", \"Making a lunge.\", \"Parrying an opponent attack.\"]\n- key: \"kick\" | stages: [\"Lifting the leg.\", \"Extending the foot forcefully.\", \"Making contact with the intended target.\"]\n- key: \"kick ball\" | stages: [\"Approaching the ball.\", \"Positioning the foot for the kick.\", \"Making contact with the ball to send it forward.\"]\n- key: \"pick\" | stages: [\"Reaching towards the object to be picked.\", \"Grasping the object firmly.\", \"Lifting the object from its original position.\"]\n- key: \"pour\" | stages: [\"Holding the container.\", \"Tilting the container to start the flow.\", \"Controlling the rate and direction of the pour.\"]\n- key: \"pushup\" | stages: [\"Getting into the starting position with hands and feet on the ground.\", \"Lowering the body towards the ground while keeping the back straight.\", \"Pushing the body back up to the starting position.\"]\n- key: \"run\" | stages: [\"Starting to move the legs quickly.\", \"Maintaining a fast pace.\", \"Continuing to run without stopping.\"]",
+ "reply_text": "{\"shoot ball\": {\"stages\": [\"Getting into position to shoot.\", \"Targeting the aim point.\", \"Performing the shot forcefully.\"]}, \"shoot gun\": {\"stages\": [\"Pointing the gun.\", \"Squeezing the trigger.\", \"Discharging the bullet.\"]}, \"smile\": {\"stages\": [\"Starting the smile by slightly curving the lips.\", \"Broadening the smile to reveal more teeth.\", \"Holding the smile for some length of time.\"]}, \"somersault\": {\"stages\": [\"Leaning the body forward.\", \"Performing one full rotation.\", \"Coming down on the feet.\"]}, \"swing baseball\": {\"stages\": [\"Holding the baseball bat tightly.\", \"Raising the bat for the swing.\", \"Performing the swinging motion.\"]}, \"fencing\": {\"stages\": [\"Setting up the stance.\", \"Performing a lunge.\", \"Deflecting an opponent attack.\"]}, \"kick\": {\"stages\": [\"Raising the leg.\", \"Thrusting the foot out forcefully.\", \"Striking the intended target.\"]}, \"kick ball\": {\"stages\": [\"Moving toward the ball.\", \"Placing the foot for the kick.\", \"Striking the ball to propel it forward.\"]}, \"pick\": {\"stages\": [\"Extending toward the object to be picked.\", \"Gripping the object securely.\", \"Raising the object from where it originally sat.\"]}, \"pour\": {\"stages\": [\"Gripping the container.\", \"Tipping the container to begin the flow.\", \"Regulating the speed and direction of the pour.\"]}, \"pushup\": {\"stages\": [\"Assuming the starting position with hands and feet on the floor.\", \"Bringing the body down toward the floor while holding the back straight.\", \"Pressing the body back up into the starting position.\"]}, \"run\": {\"stages\": [\"Beginning to move the legs rapidly.\", \"Keeping up a quick pace.\", \"Running on without any stopping.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-t0_03.txt"
+}

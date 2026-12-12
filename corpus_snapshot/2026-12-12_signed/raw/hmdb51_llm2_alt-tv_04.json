@@ -1,0 +1,20 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-tv",
+ "batch": 4,
+ "keys": [
+  "sit",
+  "smoke",
+  "talk"
+ ],
+ "prompt_id": "prompt_v2_alt_tv",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence;\n5-18 words per sentence is the recommended range.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"sit\" | stages: [\"The person lowers their body onto the seat.\", \"The person remains seated on the seat.\"]\n- key: \"smoke\" | stages: [\"The person takes out a cigarette or other smoking device.\", \"The person lights the cigarette or device.\", \"The person inhales smoke through the cigarette or device.\", \"The person exhales a visible cloud of smoke.\"]\n- key: \"talk\" | stages: [\"The person's lips move as they speak.\", \"The person's lips stop moving as they listen.\", \"The person's lips move again as they respond.\"]",
+ "reply_text": "{\"sit\": {\"stages\": [\"The person lowers themselves down onto the seat.\", \"The person stays sitting on the seat.\"]}, \"smoke\": {\"stages\": [\"The person pulls out a cigarette or another smoking device.\", \"The person sets the cigarette or device alight.\", \"The person breathes in smoke through the cigarette or device.\", \"The person breathes out a visible plume of smoke.\"]}, \"talk\": {\"stages\": [\"The person's lips move while they are speaking.\", \"The person's lips go still while they listen.\", \"The person's lips start moving again as they reply.\"]}}\n",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-tv_04.txt"
+}

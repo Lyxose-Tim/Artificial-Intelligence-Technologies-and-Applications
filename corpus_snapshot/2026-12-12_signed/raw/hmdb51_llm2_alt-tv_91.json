@@ -1,0 +1,41 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-tv",
+ "batch": 91,
+ "keys": [
+  "drink",
+  "push"
+ ],
+ "prompt_id": "repair_v1_alt_tv",
+ "prompt": "Some paraphrases below were rejected in a human review because they do not keep the meaning or the\nlevel of generality of the original sentence (for example, a narrower or more specific word, or an added or\ndropped detail).\nFor each class you get the original stage sentences, the current paraphrases, and the stage numbers to rewrite.\nRewrite only those stages: paraphrase the original sentence again in natural English. Keep its meaning, its\nlevel of generality, negations, failure/pretending states, directions and object names. Do not add or remove\nobjects, actions or details. Reword the sentence (do not copy it unchanged) and keep it close to the length of\nthe original; 5-18 words per sentence is the recommended range.\nCopy every other stage of the current paraphrase exactly, character for character.\nOutput JSON only, with all stages of each class in order: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"drink\" | original: [\"The person picks up the drink container.\", \"The person brings the container to their mouth.\", \"The person drinks liquid from the container.\"] | current: [\"The person lifts the drink container.\", \"The person raises the container to their mouth.\", \"The person sips liquid from the container.\"] | rewrite stages: [3]\n- key: \"push\" | original: [\"The person places both hands on the object.\", \"The object starts moving and keeps moving under the person's hands.\"] | current: [\"The person puts both hands against the object.\", \"Under the person's hands, the object begins moving and continues to move.\"] | rewrite stages: [2]",
+ "reply_text": "{\"drink\": {\"stages\": [\"The person lifts the drink container.\", \"The person raises the container to their mouth.\", \"The person drinks liquid out of the container.\"]}, \"push\": {\"stages\": [\"The person puts both hands against the object.\", \"The object begins to move and continues moving under the person's hands.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-tv_91.txt",
+ "repair": {
+  "fix": {
+   "drink": [
+    3
+   ],
+   "push": [
+    2
+   ]
+  },
+  "before": {
+   "drink": [
+    "The person lifts the drink container.",
+    "The person raises the container to their mouth.",
+    "The person sips liquid from the container."
+   ],
+   "push": [
+    "The person puts both hands against the object.",
+    "Under the person's hands, the object begins moving and continues to move."
+   ]
+  }
+ },
+ "repair_reason": "stage repair of paraphrases flagged in the user's review (2026-12-12); only the listed stages may change"
+}

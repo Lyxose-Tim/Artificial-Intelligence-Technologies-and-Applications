@@ -1,0 +1,51 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-t0",
+ "batch": 91,
+ "keys": [
+  "jump",
+  "wave",
+  "sit"
+ ],
+ "prompt_id": "repair_v1_alt_t0",
+ "prompt": "Some paraphrases below were rejected in a human review because they do not keep the meaning or the\nlevel of generality of the original sentence (for example, a narrower or more specific word, or an added or\ndropped detail).\nFor each class you get the original stage sentences, the current paraphrases, and the stage numbers to rewrite.\nRewrite only those stages: paraphrase the original sentence again in natural English. Keep its meaning, its\nlevel of generality, negations, failure/pretending states, directions and object names. Do not add or remove\nobjects, actions or details. Reword the sentence (do not copy it unchanged) and keep it close to the length of\nthe original.\nCopy every other stage of the current paraphrase exactly, character for character.\nOutput JSON only, with all stages of each class in order: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"jump\" | original: [\"Preparing to jump by bending knees.\", \"Pushing off the ground to gain upward momentum.\", \"Landing after the jump.\"] | current: [\"Getting ready to jump by flexing knees.\", \"Pushing off from the ground to build upward momentum.\", \"Coming down after the jump.\"] | rewrite stages: [3]\n- key: \"wave\" | original: [\"Raising the hand.\", \"Moving the hand back and forth.\", \"Lowering the hand.\"] | current: [\"Lifting the hand.\", \"Swinging the hand side to side.\", \"Bringing the hand down.\"] | rewrite stages: [2]\n- key: \"sit\" | original: [\"Finding a seat.\", \"Lowering the body onto the seat.\", \"Maintaining a seated position.\"] | current: [\"Locating a chair.\", \"Bringing the body down onto the seat.\", \"Staying in a sitting posture.\"] | rewrite stages: [1]",
+ "reply_text": "{\"jump\": {\"stages\": [\"Getting ready to jump by flexing knees.\", \"Pushing off from the ground to build upward momentum.\", \"Touching down after the jump.\"]}, \"wave\": {\"stages\": [\"Lifting the hand.\", \"Moving the hand to and fro.\", \"Bringing the hand down.\"]}, \"sit\": {\"stages\": [\"Locating a seat.\", \"Bringing the body down onto the seat.\", \"Staying in a sitting posture.\"]}}\n",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-t0_91.txt",
+ "repair": {
+  "fix": {
+   "jump": [
+    3
+   ],
+   "wave": [
+    2
+   ],
+   "sit": [
+    1
+   ]
+  },
+  "before": {
+   "jump": [
+    "Getting ready to jump by flexing knees.",
+    "Pushing off from the ground to build upward momentum.",
+    "Coming down after the jump."
+   ],
+   "wave": [
+    "Lifting the hand.",
+    "Swinging the hand side to side.",
+    "Bringing the hand down."
+   ],
+   "sit": [
+    "Locating a chair.",
+    "Bringing the body down onto the seat.",
+    "Staying in a sitting posture."
+   ]
+  }
+ },
+ "repair_reason": "stage repair of paraphrases flagged in the user's review (2026-12-12); only the listed stages may change"
+}

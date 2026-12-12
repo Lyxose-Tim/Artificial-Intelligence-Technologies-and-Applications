@@ -1,0 +1,18 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm1",
+ "step": "tv",
+ "batch": 4,
+ "keys": [
+  "sit",
+  "smoke",
+  "talk"
+ ],
+ "prompt_id": "prompt_v1",
+ "prompt": "You decompose an action class into temporally ordered, visually observable stages,\nfor matching short video clips (2-6 seconds) against text.\n\nFor each class below you get its key, label and an existing 3-stage description.\nRules:\n1. Choose n_stages in {2, 3, 4}:\n   - 2 if the clip shows one continuous motion or a static state with a single change;\n   - 3 for a typical start / main action / end structure;\n   - 4 only if four clearly distinct visible phases exist. Never invent steps to reach 4.\n2. Build stages by merging or splitting elements of the existing description. Do not add new objects or events.\n3. Keep negations, failure/pretending states, directions and object names exactly as in the label.\n4. One sentence per stage, 5-18 words, describing what is visible (body, hand, object state). Keep temporal order.\n5. Output JSON only: {\"<key exactly as given>\": {\"n_stages\": k, \"stages\": [\"...\", \"...\"]}, ...}\n\nClasses:\n- key: \"sit\" | label: \"sit\" | existing: [\"Finding a seat.\", \"Lowering the body onto the seat.\", \"Maintaining a seated position.\"]\n- key: \"smoke\" | label: \"smoke\" | existing: [\"Taking out a cigarette or other smoking device.\", \"Lighting the cigarette or device.\", \"Inhaling and exhaling the smoke.\"]\n- key: \"talk\" | label: \"talk\" | existing: [\"Preparing to speak by formulating thoughts.\", \"Expressing words and ideas aloud.\", \"Listening and responding to the listener.\"]",
+ "reply_text": "{\n  \"sit\": {\n    \"n_stages\": 2,\n    \"stages\": [\n      \"The person lowers their body onto the seat.\",\n      \"The person remains seated on the seat.\"\n    ]\n  },\n  \"smoke\": {\n    \"n_stages\": 4,\n    \"stages\": [\n      \"The person takes out a cigarette or other smoking device.\",\n      \"The person lights the cigarette or device.\",\n      \"The person inhales smoke through the cigarette or device.\",\n      \"The person exhales a visible cloud of smoke.\"\n    ]\n  },\n  \"talk\": {\n    \"n_stages\": 3,\n    \"stages\": [\n      \"The person's lips move as they speak.\",\n      \"The person's lips stop moving as they listen.\",\n      \"The person's lips move again as they respond.\"\n    ]\n  }\n}",
+ "product": "Codex",
+ "model": "gpt-6.3-astra",
+ "date": "2026-12-12",
+ "path": "web"
+}

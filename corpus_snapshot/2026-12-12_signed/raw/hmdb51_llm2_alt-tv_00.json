@@ -1,0 +1,29 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-tv",
+ "batch": 0,
+ "keys": [
+  "brush hair",
+  "catch",
+  "chew",
+  "clap",
+  "climb",
+  "climb stairs",
+  "dive",
+  "draw sword",
+  "dribble",
+  "drink",
+  "fall floor",
+  "flic flac"
+ ],
+ "prompt_id": "prompt_v2_alt_tv",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence;\n5-18 words per sentence is the recommended range.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"brush hair\" | stages: [\"The person picks up the brush.\", \"The brush starts moving at the roots of the hair.\", \"The brush moves through the hair to the ends.\"]\n- key: \"catch\" | stages: [\"The person shifts into position for the catch.\", \"The person reaches out toward the object.\", \"The hands close around the object or a tool secures the catch.\"]\n- key: \"chew\" | stages: [\"The person puts food in their mouth.\", \"The jaw moves repeatedly as the teeth bite and grind the food.\", \"The throat moves as the person swallows the chewed food.\"]\n- key: \"clap\" | stages: [\"The hands rise to chest level.\", \"The hands come together forcefully.\", \"The hands repeatedly separate and come together for more claps.\"]\n- key: \"climb\" | stages: [\"The person reaches for a handhold or foothold.\", \"The person pulls their body upward.\"]\n- key: \"climb stairs\" | stages: [\"The person is at the bottom of the stairs.\", \"One foot reaches up to the next step.\", \"The person continues ascending the stairs.\"]\n- key: \"dive\" | stages: [\"The person moves into position for the dive.\", \"The person leaps forward and begins to descend.\", \"The body enters the water smoothly.\"]\n- key: \"draw sword\" | stages: [\"The sword is in its sheath with a hand at the hilt.\", \"The sword is visible outside its sheath.\"]\n- key: \"dribble\" | stages: [\"The person moves the ball with their feet.\", \"The feet keep moving the ball in different directions with a steady rhythm.\"]\n- key: \"drink\" | stages: [\"The person picks up the drink container.\", \"The person brings the container to their mouth.\", \"The person drinks liquid from the container.\"]\n- key: \"fall floor\" | stages: [\"The person begins to lose balance.\", \"The body drops toward the floor.\", \"The body makes contact with the floor.\"]\n- key: \"flic flac\" | stages: [\"The person starts the flic flac movement.\", \"The body rotates through the flic flac.\", \"The person completes the rotation and lands.\"]",
+ "reply_text": "{\"brush hair\": {\"stages\": [\"The person lifts the brush in their hand.\", \"The brush begins moving from the roots of the hair.\", \"The brush travels through the hair down to the ends.\"]}, \"catch\": {\"stages\": [\"The person moves into place to make the catch.\", \"The person extends a hand toward the object.\", \"The hands wrap around the object, or a tool secures the catch.\"]}, \"chew\": {\"stages\": [\"The person places food into their mouth.\", \"The jaw works repeatedly while the teeth bite and grind the food.\", \"The throat moves as the person swallows the chewed food down.\"]}, \"clap\": {\"stages\": [\"The hands lift up to chest height.\", \"The hands strike together with force.\", \"The hands keep parting and meeting again for further claps.\"]}, \"climb\": {\"stages\": [\"The person reaches out for a handhold or foothold.\", \"The person hauls their body upward.\"]}, \"climb stairs\": {\"stages\": [\"The person stands at the foot of the stairs.\", \"One foot lifts up onto the next step.\", \"The person keeps going up the stairs.\"]}, \"dive\": {\"stages\": [\"The person gets into position to dive.\", \"The person jumps forward and starts to drop down.\", \"The body slips into the water smoothly.\"]}, \"draw sword\": {\"stages\": [\"The sword rests in its sheath while a hand holds the hilt.\", \"The sword can be seen out of its sheath.\"]}, \"dribble\": {\"stages\": [\"The person controls the ball with their feet.\", \"The feet keep guiding the ball in various directions at a steady rhythm.\"]}, \"drink\": {\"stages\": [\"The person lifts the drink container.\", \"The person raises the container to their mouth.\", \"The person sips liquid from the container.\"]}, \"fall floor\": {\"stages\": [\"The person starts to lose their balance.\", \"The body falls down toward the floor.\", \"The body hits the floor.\"]}, \"flic flac\": {\"stages\": [\"The person begins the flic flac movement.\", \"The body turns over through the flic flac.\", \"The person finishes the rotation and lands.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-tv_00.txt"
+}

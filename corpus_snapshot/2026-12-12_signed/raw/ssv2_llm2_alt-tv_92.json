@@ -1,0 +1,51 @@
+{
+ "dataset": "ssv2",
+ "llm": "llm2",
+ "step": "alt-tv",
+ "batch": 92,
+ "keys": [
+  "tipping something with something in it over, so something in it falls out",
+  "moving something across a surface until it falls down",
+  "moving something across a surface without it falling down"
+ ],
+ "prompt_id": "repair_v1_alt_tv",
+ "prompt": "Some paraphrases below were rejected in a human review because they do not keep the meaning or the\nlevel of generality of the original sentence (for example, a narrower or more specific word, or an added or\ndropped detail).\nFor each class you get the original stage sentences, the current paraphrases, and the stage numbers to rewrite.\nRewrite only those stages: paraphrase the original sentence again in natural English. Keep its meaning, its\nlevel of generality, negations, failure/pretending states, directions and object names. Do not add or remove\nobjects, actions or details. Reword the sentence (do not copy it unchanged) and keep it close to the length of\nthe original; 5-18 words per sentence is the recommended range.\nCopy every other stage of the current paraphrase exactly, character for character.\nOutput JSON only, with all stages of each class in order: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"tipping something with something in it over, so something in it falls out\" | original: [\"The person holds something with something in it.\", \"The person tilts the object until it tips over.\", \"Something in it falls out.\"] | current: [\"The person holds something that has something in it.\", \"The person tilts the object until it tips over.\", \"The thing inside it falls out.\"] | rewrite stages: [2]\n- key: \"moving something across a surface until it falls down\" | original: [\"The person places something on a surface.\", \"The person pushes it across the surface.\", \"The object loses its balance and falls down.\"] | current: [\"The person sets something down on a surface.\", \"The person pushes it along the surface.\", \"The object loses its balance and falls down.\"] | rewrite stages: [3]\n- key: \"moving something across a surface without it falling down\" | original: [\"A hand grips the object firmly.\", \"The hand moves the object across a surface without it falling down.\", \"The hand sets the object down at its destination.\"] | current: [\"A hand takes a firm grip on the object.\", \"The hand shifts the object across a surface, and it does not fall down.\", \"At its destination, the hand places the object down.\"] | rewrite stages: [2]",
+ "reply_text": "{\"tipping something with something in it over, so something in it falls out\": {\"stages\": [\"The person holds something that has something in it.\", \"The person tilts the object, and it eventually tips over.\", \"The thing inside it falls out.\"]}, \"moving something across a surface until it falls down\": {\"stages\": [\"The person sets something down on a surface.\", \"The person pushes it along the surface.\", \"The object becomes unbalanced and falls down.\"]}, \"moving something across a surface without it falling down\": {\"stages\": [\"A hand takes a firm grip on the object.\", \"The hand moves the object over a surface, and the object does not fall down.\", \"At its destination, the hand places the object down.\"]}}\n",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "ssv2_llm2_alt-tv_92.txt",
+ "repair": {
+  "fix": {
+   "tipping something with something in it over, so something in it falls out": [
+    2
+   ],
+   "moving something across a surface until it falls down": [
+    3
+   ],
+   "moving something across a surface without it falling down": [
+    2
+   ]
+  },
+  "before": {
+   "tipping something with something in it over, so something in it falls out": [
+    "The person holds something that has something in it.",
+    "The person tilts the object until it tips over.",
+    "The thing inside it falls out."
+   ],
+   "moving something across a surface until it falls down": [
+    "The person sets something down on a surface.",
+    "The person pushes it along the surface.",
+    "The object loses its balance and falls down."
+   ],
+   "moving something across a surface without it falling down": [
+    "A hand takes a firm grip on the object.",
+    "The hand shifts the object across a surface, and it does not fall down.",
+    "At its destination, the hand places the object down."
+   ]
+  }
+ },
+ "repair_reason": "stage repair of paraphrases flagged in the user's review (2026-12-12); only the listed stages may change"
+}

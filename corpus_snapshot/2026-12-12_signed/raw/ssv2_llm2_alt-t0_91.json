@@ -1,0 +1,51 @@
+{
+ "dataset": "ssv2",
+ "llm": "llm2",
+ "step": "alt-t0",
+ "batch": 91,
+ "keys": [
+  "putting something that cannot actually stand upright upright on the table, so it falls on its side",
+  "pulling two ends of something so that it separates into two pieces",
+  "pushing something off of something"
+ ],
+ "prompt_id": "repair_v1_alt_t0",
+ "prompt": "Some paraphrases below were rejected in a human review because they do not keep the meaning or the\nlevel of generality of the original sentence (for example, a narrower or more specific word, or an added or\ndropped detail).\nFor each class you get the original stage sentences, the current paraphrases, and the stage numbers to rewrite.\nRewrite only those stages: paraphrase the original sentence again in natural English. Keep its meaning, its\nlevel of generality, negations, failure/pretending states, directions and object names. Do not add or remove\nobjects, actions or details. Reword the sentence (do not copy it unchanged) and keep it close to the length of\nthe original.\nCopy every other stage of the current paraphrase exactly, character for character.\nOutput JSON only, with all stages of each class in order: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"putting something that cannot actually stand upright upright on the table, so it falls on its side\" | original: [\"Attempting to make the object stand upright on the table.\", \"The object initially standing but unstable.\", \"The object falling on its side.\"] | current: [\"Trying to get the object to stand upright on the table.\", \"The object standing at first but wobbling unsteadily.\", \"The object tipping over onto its side.\"] | rewrite stages: [2]\n- key: \"pulling two ends of something so that it separates into two pieces\" | original: [\"Applying force to the two ends of the object.\", \"The object starting to stretch and deform as the force is applied.\", \"The object finally splitting into two pieces.\"] | current: [\"Exerting force on both ends of the object.\", \"The object beginning to stretch and bend as force is applied.\", \"The object at last breaking apart into two pieces.\"] | rewrite stages: [2]\n- key: \"pushing something off of something\" | original: [\"Preparing to push, with hands or an object in position near the thing to be pushed.\", \"Applying force to start moving the thing off the surface.\", \"The thing has been successfully pushed off and is no longer on the original surface.\"] | current: [\"Getting ready to push, with hands or an object positioned beside the thing being pushed.\", \"Exerting force so the thing begins sliding off the surface.\", \"The thing has been pushed off successfully and no longer sits on the original surface.\"] | rewrite stages: [2]",
+ "reply_text": "{\"putting something that cannot actually stand upright upright on the table, so it falls on its side\": {\"stages\": [\"Trying to get the object to stand upright on the table.\", \"The object standing at first but not stable.\", \"The object tipping over onto its side.\"]}, \"pulling two ends of something so that it separates into two pieces\": {\"stages\": [\"Exerting force on both ends of the object.\", \"The object beginning to stretch and change shape as the force is applied.\", \"The object at last breaking apart into two pieces.\"]}, \"pushing something off of something\": {\"stages\": [\"Getting ready to push, with hands or an object positioned beside the thing being pushed.\", \"Exerting force so the thing starts moving off the surface.\", \"The thing has been pushed off successfully and no longer sits on the original surface.\"]}}\n",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "ssv2_llm2_alt-t0_91.txt",
+ "repair": {
+  "fix": {
+   "putting something that cannot actually stand upright upright on the table, so it falls on its side": [
+    2
+   ],
+   "pulling two ends of something so that it separates into two pieces": [
+    2
+   ],
+   "pushing something off of something": [
+    2
+   ]
+  },
+  "before": {
+   "putting something that cannot actually stand upright upright on the table, so it falls on its side": [
+    "Trying to get the object to stand upright on the table.",
+    "The object standing at first but wobbling unsteadily.",
+    "The object tipping over onto its side."
+   ],
+   "pulling two ends of something so that it separates into two pieces": [
+    "Exerting force on both ends of the object.",
+    "The object beginning to stretch and bend as force is applied.",
+    "The object at last breaking apart into two pieces."
+   ],
+   "pushing something off of something": [
+    "Getting ready to push, with hands or an object positioned beside the thing being pushed.",
+    "Exerting force so the thing begins sliding off the surface.",
+    "The thing has been pushed off successfully and no longer sits on the original surface."
+   ]
+  }
+ },
+ "repair_reason": "stage repair of paraphrases flagged in the user's review (2026-12-12); only the listed stages may change"
+}

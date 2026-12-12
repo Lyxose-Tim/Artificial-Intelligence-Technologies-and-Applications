@@ -1,0 +1,29 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-t0",
+ "batch": 2,
+ "keys": [
+  "stand",
+  "sword",
+  "sword exercise",
+  "throw",
+  "turn",
+  "walk",
+  "wave",
+  "cartwheel",
+  "eat",
+  "golf",
+  "hit",
+  "laugh"
+ ],
+ "prompt_id": "prompt_v2_alt_t0",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence,\nabout the same number of words, even when the original is very short.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"stand\" | stages: [\"Maintaining an upright posture with feet on the ground.\", \"Remaining still and balanced.\", \"Not moving or changing position.\"]\n- key: \"sword\" | stages: [\"Drawing the sword from its sheath.\", \"Holding the sword firmly.\", \"Swinging the sword in an attacking motion.\"]\n- key: \"sword exercise\" | stages: [\"Grasping the sword handle.\", \"Executing basic swings.\", \"Performing complex combinations of movements.\"]\n- key: \"throw\" | stages: [\"Grasping the object to be thrown.\", \"Pulling the arm back to gain momentum.\", \"Releasing the object and propelling it forward.\"]\n- key: \"turn\" | stages: [\"Initiating the turn by preparing the body.\", \"Executing the rotational movement.\", \"Completing the turn and stabilizing the body.\"]\n- key: \"walk\" | stages: [\"Taking the first step.\", \"Maintaining a steady pace.\", \"Reaching the destination.\"]\n- key: \"wave\" | stages: [\"Raising the hand.\", \"Moving the hand back and forth.\", \"Lowering the hand.\"]\n- key: \"cartwheel\" | stages: [\"Starting position with hands and feet on the ground.\", \"Lifting one hand and the opposite foot off the ground and rotating the body.\", \"Completing the rotation and landing back on the hands and feet.\"]\n- key: \"eat\" | stages: [\"Preparing the food.\", \"Bringing the food to the mouth.\", \"Chewing and swallowing the food.\"]\n- key: \"golf\" | stages: [\"Preparing to swing the club.\", \"Executing the swing.\", \"Following through after the swing.\"]\n- key: \"hit\" | stages: [\"Raising the hand or object to strike.\", \"Making contact with the target.\", \"Exerting force upon impact.\"]\n- key: \"laugh\" | stages: [\"Letting out a small chuckle.\", \"Belly laughing with a big smile.\", \"Laughing uncontrollably with tears in the eyes.\"]",
+ "reply_text": "{\"stand\": {\"stages\": [\"Holding an erect stance with feet planted on the ground.\", \"Staying motionless and steady.\", \"Not shifting or altering position.\"]}, \"sword\": {\"stages\": [\"Pulling the sword out of its sheath.\", \"Gripping the sword tightly.\", \"Slashing the sword in an offensive motion.\"]}, \"sword exercise\": {\"stages\": [\"Gripping the handle of the sword.\", \"Carrying out simple swings.\", \"Doing intricate sequences of movements.\"]}, \"throw\": {\"stages\": [\"Gripping the object that will be thrown.\", \"Drawing the arm backward to build momentum.\", \"Letting go of the object and launching it forward.\"]}, \"turn\": {\"stages\": [\"Starting the turn by readying the body.\", \"Carrying out the rotating motion.\", \"Finishing the turn and steadying the body.\"]}, \"walk\": {\"stages\": [\"Making the initial step.\", \"Keeping an even pace.\", \"Arriving at the destination.\"]}, \"wave\": {\"stages\": [\"Lifting the hand.\", \"Swinging the hand side to side.\", \"Bringing the hand down.\"]}, \"cartwheel\": {\"stages\": [\"Beginning stance with hands and feet on the ground.\", \"Raising one hand and the opposite foot off the ground and turning the body.\", \"Finishing the rotation and coming down again on the hands and feet.\"]}, \"eat\": {\"stages\": [\"Getting the food ready.\", \"Lifting the food to the mouth.\", \"Chewing the food and swallowing it.\"]}, \"golf\": {\"stages\": [\"Getting ready to swing the club.\", \"Performing the swing.\", \"Following through once the swing ends.\"]}, \"hit\": {\"stages\": [\"Lifting the hand or object to strike.\", \"Coming into contact with the target.\", \"Applying force at the moment of impact.\"]}, \"laugh\": {\"stages\": [\"Giving a slight little chuckle.\", \"Laughing from the belly with a wide smile.\", \"Laughing without control with tears in the eyes.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-t0_02.txt"
+}

@@ -1,0 +1,1150 @@
+_meta:
+  generator: llm2
+  model: Claude Code sub-agent (one fresh context per batch) / Claude Opus 5.5
+  prompt_id: prompt_v2_alt_t0
+  date: '2026-12-12'
+  method: agent
+  step: alt-t0
+  raw_files:
+  - ssv2_llm2_alt-t0_00.json
+  - ssv2_llm2_alt-t0_01.json
+  - ssv2_llm2_alt-t0_02.json
+  - ssv2_llm2_alt-t0_03.json
+  - ssv2_llm2_alt-t0_04.json
+  - ssv2_llm2_alt-t0_05.json
+  - ssv2_llm2_alt-t0_06.json
+  - ssv2_llm2_alt-t0_07.json
+  - ssv2_llm2_alt-t0_08.json
+  - ssv2_llm2_alt-t0_91.json
+  raw_files_by_key:
+    pouring something into something: ssv2_llm2_alt-t0_00.json
+    poking a stack of something without the stack collapsing: ssv2_llm2_alt-t0_00.json
+    pretending to poke something: ssv2_llm2_alt-t0_00.json
+    lifting up one end of something without letting it drop down: ssv2_llm2_alt-t0_00.json
+    moving part of something: ssv2_llm2_alt-t0_00.json
+    moving something and something away from each other: ssv2_llm2_alt-t0_00.json
+    removing something, revealing something behind: ssv2_llm2_alt-t0_00.json
+    plugging something into something: ssv2_llm2_alt-t0_00.json
+    tipping something with something in it over, so something in it falls out: ssv2_llm2_alt-t0_00.json
+    stacking number of something: ssv2_llm2_alt-t0_00.json
+    putting something onto a slanted surface but it doesn't glide down: ssv2_llm2_alt-t0_00.json
+    moving something across a surface until it falls down: ssv2_llm2_alt-t0_00.json
+    throwing something in the air and catching it: ssv2_llm2_alt-t0_01.json
+    putting something that cannot actually stand upright upright on the table, so it falls on its side: ssv2_llm2_alt-t0_91.json
+    holding something next to something: ssv2_llm2_alt-t0_01.json
+    pretending to put something underneath something: ssv2_llm2_alt-t0_01.json
+    poking something so lightly that it doesn't or almost doesn't move: ssv2_llm2_alt-t0_01.json
+    approaching something with your camera: ssv2_llm2_alt-t0_01.json
+    poking something so that it spins around: ssv2_llm2_alt-t0_01.json
+    pushing something so that it falls off the table: ssv2_llm2_alt-t0_01.json
+    spilling something next to something: ssv2_llm2_alt-t0_01.json
+    pretending or trying and failing to twist something: ssv2_llm2_alt-t0_01.json
+    pulling two ends of something so that it separates into two pieces: ssv2_llm2_alt-t0_91.json
+    lifting up one end of something, then letting it drop down: ssv2_llm2_alt-t0_01.json
+    tilting something with something on it slightly so it doesn't fall down: ssv2_llm2_alt-t0_02.json
+    spreading something onto something: ssv2_llm2_alt-t0_02.json
+    touching (without moving) part of something: ssv2_llm2_alt-t0_02.json
+    turning the camera left while filming something: ssv2_llm2_alt-t0_02.json
+    pushing something so that it slightly moves: ssv2_llm2_alt-t0_02.json
+    uncovering something: ssv2_llm2_alt-t0_02.json
+    moving something across a surface without it falling down: ssv2_llm2_alt-t0_02.json
+    putting something behind something: ssv2_llm2_alt-t0_02.json
+    attaching something to something: ssv2_llm2_alt-t0_02.json
+    pulling something onto something: ssv2_llm2_alt-t0_02.json
+    burying something in something: ssv2_llm2_alt-t0_02.json
+    putting number of something onto something: ssv2_llm2_alt-t0_02.json
+    letting something roll along a flat surface: ssv2_llm2_alt-t0_03.json
+    bending something until it breaks: ssv2_llm2_alt-t0_03.json
+    showing something behind something: ssv2_llm2_alt-t0_03.json
+    pretending to open something without actually opening it: ssv2_llm2_alt-t0_03.json
+    pretending to put something onto something: ssv2_llm2_alt-t0_03.json
+    moving away from something with your camera: ssv2_llm2_alt-t0_03.json
+    wiping something off of something: ssv2_llm2_alt-t0_03.json
+    pretending to spread air onto something: ssv2_llm2_alt-t0_03.json
+    holding something over something: ssv2_llm2_alt-t0_03.json
+    pretending or failing to wipe something off of something: ssv2_llm2_alt-t0_03.json
+    pretending to put something on a surface: ssv2_llm2_alt-t0_03.json
+    moving something and something so they collide with each other: ssv2_llm2_alt-t0_03.json
+    pretending to turn something upside down: ssv2_llm2_alt-t0_04.json
+    showing something to the camera: ssv2_llm2_alt-t0_04.json
+    dropping something onto something: ssv2_llm2_alt-t0_04.json
+    pushing something so that it almost falls off but doesn't: ssv2_llm2_alt-t0_04.json
+    piling something up: ssv2_llm2_alt-t0_04.json
+    taking one of many similar things on the table: ssv2_llm2_alt-t0_04.json
+    putting something in front of something: ssv2_llm2_alt-t0_04.json
+    laying something on the table on its side, not upright: ssv2_llm2_alt-t0_04.json
+    lifting a surface with something on it until it starts sliding down: ssv2_llm2_alt-t0_04.json
+    poking something so it slightly moves: ssv2_llm2_alt-t0_04.json
+    putting something into something: ssv2_llm2_alt-t0_04.json
+    pulling something from right to left: ssv2_llm2_alt-t0_04.json
+    showing that something is empty: ssv2_llm2_alt-t0_05.json
+    spilling something behind something: ssv2_llm2_alt-t0_05.json
+    letting something roll down a slanted surface: ssv2_llm2_alt-t0_05.json
+    holding something behind something: ssv2_llm2_alt-t0_05.json
+    lifting something up completely without letting it drop down: ssv2_llm2_alt-t0_05.json
+    pouring something into something until it overflows: ssv2_llm2_alt-t0_05.json
+    putting something, something and something on the table: ssv2_llm2_alt-t0_05.json
+    trying to bend something unbendable so nothing happens: ssv2_llm2_alt-t0_05.json
+    pouring something out of something: ssv2_llm2_alt-t0_05.json
+    throwing something onto a surface: ssv2_llm2_alt-t0_05.json
+    putting something onto something else that cannot support it so it falls down: ssv2_llm2_alt-t0_05.json
+    pretending to pour something out of something, but something is empty: ssv2_llm2_alt-t0_05.json
+    pulling something out of something: ssv2_llm2_alt-t0_06.json
+    holding something in front of something: ssv2_llm2_alt-t0_06.json
+    tilting something with something on it until it falls off: ssv2_llm2_alt-t0_06.json
+    moving something away from the camera: ssv2_llm2_alt-t0_06.json
+    twisting (wringing) something wet until water comes out: ssv2_llm2_alt-t0_06.json
+    poking a hole into something soft: ssv2_llm2_alt-t0_06.json
+    pretending to take something from somewhere: ssv2_llm2_alt-t0_06.json
+    putting something upright on the table: ssv2_llm2_alt-t0_06.json
+    poking a hole into some substance: ssv2_llm2_alt-t0_06.json
+    rolling something on a flat surface: ssv2_llm2_alt-t0_06.json
+    poking a stack of something so the stack collapses: ssv2_llm2_alt-t0_06.json
+    twisting something: ssv2_llm2_alt-t0_06.json
+    something falling like a feather or paper: ssv2_llm2_alt-t0_07.json
+    putting something on the edge of something so it is not supported and falls down: ssv2_llm2_alt-t0_07.json
+    pushing something off of something: ssv2_llm2_alt-t0_91.json
+    dropping something into something: ssv2_llm2_alt-t0_07.json
+    letting something roll up a slanted surface, so it rolls back down: ssv2_llm2_alt-t0_07.json
+    pushing something with something: ssv2_llm2_alt-t0_07.json
+    opening something: ssv2_llm2_alt-t0_07.json
+    putting something on a surface: ssv2_llm2_alt-t0_07.json
+    taking something out of something: ssv2_llm2_alt-t0_07.json
+    spinning something that quickly stops spinning: ssv2_llm2_alt-t0_07.json
+    unfolding something: ssv2_llm2_alt-t0_07.json
+    moving something towards the camera: ssv2_llm2_alt-t0_07.json
+    putting something next to something: ssv2_llm2_alt-t0_08.json
+    scooping something up with something: ssv2_llm2_alt-t0_08.json
+    squeezing something: ssv2_llm2_alt-t0_08.json
+    failing to put something into something because something does not fit: ssv2_llm2_alt-t0_08.json
+  problems: []
+  superseded:
+    putting something that cannot actually stand upright upright on the table, so it falls on its side:
+    - ssv2_llm2_alt-t0_01.json
+    pulling two ends of something so that it separates into two pieces:
+    - ssv2_llm2_alt-t0_01.json
+    pushing something off of something:
+    - ssv2_llm2_alt-t0_07.json
+  redo_reasons: {}
+  repairs:
+    ssv2_llm2_alt-t0_91.json:
+      fix:
+        putting something that cannot actually stand upright upright on the table, so it falls on its side:
+        - 2
+        pulling two ends of something so that it separates into two pieces:
+        - 2
+        pushing something off of something:
+        - 2
+      reason: stage repair of paraphrases flagged in the user's review (2026-12-12);
+        only the listed stages may change
+pouring something into something:
+  label: Pouring something into something
+  n_stages: 3
+  sub_act_en_li:
+  - The person grips the container holding the substance to pour.
+  - The substance begins flowing out of the source container into the target container.
+  - The target container fills up to the intended level with the poured substance.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+poking a stack of something without the stack collapsing:
+  label: Poking a stack of something without the stack collapsing
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to poke the stack, with a hand or tool close to it.
+  - Giving the stack a gentle poke, while the stack stays intact.
+  - Pulling back the poking implement once the stack stays stable.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+pretending to poke something:
+  label: Pretending to poke something
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though gripping a poking tool.
+  - Pushing the hand or tool forward as though to poke.
+  - Halting the motion without really making any contact.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+lifting up one end of something without letting it drop down:
+  label: Lifting up one end of something without letting it drop down
+  n_stages: 3
+  sub_act_en_li:
+  - Using force to raise one end of the object.
+  - Holding the object in its lifted position.
+  - The object stays lifted without dropping down.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+moving part of something:
+  label: Moving part of something
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to move the part, taking a grip or finding a way to start the motion.
+  - The part actually moves, shifting its position or its orientation.
+  - The part rests in its new position once the movement is finished.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+moving something and something away from each other:
+  label: Moving something and something away from each other
+  n_stages: 3
+  sub_act_en_li:
+  - At first the two objects are close together.
+  - Force is applied to begin moving the objects apart.
+  - The objects now sit farther away from each other.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+removing something, revealing something behind:
+  label: Removing something, revealing something behind
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to remove the object.
+  - Removing the object partly and partly revealing what lies behind.
+  - Fully removing the object to completely expose what was hidden.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+plugging something into something:
+  label: Plugging something into something
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to insert the object, lining it up with the socket.
+  - Pushing the object into the socket using some force.
+  - The object is completely inserted and the connection is made.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+tipping something with something in it over, so something in it falls out:
+  label: Tipping something with something in it over, so something in it falls out
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object that will be tipped.
+  - Tilting the object so that it tips over.
+  - The object's contents falling out of it.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+stacking number of something:
+  label: Stacking number of something
+  n_stages: 3
+  sub_act_en_li:
+  - Getting the items ready for stacking.
+  - Setting one item atop another to build a stack.
+  - The finished stack containing the specified number of items.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+putting something onto a slanted surface but it doesn't glide down:
+  label: Putting something onto a slanted surface but it doesn't glide down
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object down on the slanted surface.
+  - The object staying in place without any sliding.
+  - The slanted surface gives enough friction to stop the object from moving.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+moving something across a surface until it falls down:
+  label: Moving something across a surface until it falls down
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object on the surface.
+  - Pushing the object across the surface.
+  - The object loses its balance and falls down.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_00.json
+throwing something in the air and catching it:
+  label: Throwing something in the air and catching it
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to toss, holding the object in hand.
+  - Tossing the object up, letting it leave the hand.
+  - Grabbing the object as it drops back down.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+putting something that cannot actually stand upright upright on the table, so it falls on its side:
+  label: Putting unstable object upright and causing it to fall sideways
+  n_stages: 3
+  sub_act_en_li:
+  - Trying to get the object to stand upright on the table.
+  - The object standing at first but not stable.
+  - The object tipping over onto its side.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_91.json
+holding something next to something:
+  label: Holding something next to something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding one object with the other object close by.
+  - Moving the two objects near each other without contact.
+  - Keeping them in place, with the objects side by side.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+pretending to put something underneath something:
+  label: Pretending to put something underneath something
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though lifting up an object.
+  - Moving the hand as though putting the object under another.
+  - Holding still as though the object is now beneath it.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+poking something so lightly that it doesn't or almost doesn't move:
+  label: Poking something so lightly that it doesn't or almost doesn't move
+  n_stages: 3
+  sub_act_en_li:
+  - Reaching a finger or an object out toward the thing being poked.
+  - Touching the thing softly without making it move much at all.
+  - The thing staying where it was or shifting only a tiny, negligible amount.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+approaching something with your camera:
+  label: Approaching something with your camera
+  n_stages: 3
+  sub_act_en_li:
+  - Aiming the camera roughly toward the object.
+  - Bringing the camera nearer to the object.
+  - Bringing the camera into close range of the object.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+poking something so that it spins around:
+  label: Poking something so that it spins around
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to poke, with the target object in view.
+  - Pushing with a poking tool so the object begins to spin.
+  - The object spinning without stopping after the poke.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+pushing something so that it falls off the table:
+  label: Pushing something so that it falls off the table
+  n_stages: 3
+  sub_act_en_li:
+  - Putting hands on the object that will be pushed.
+  - Pushing the object along toward the table's edge.
+  - The object dropping off the table onto the floor.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+spilling something next to something:
+  label: Spilling something next to something
+  n_stages: 3
+  sub_act_en_li:
+  - Knocking over the container of the substance by accident.
+  - The substance pouring out and spreading beside the other object.
+  - The area beside the object becoming fully or partly covered by the spilled substance.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+pretending or trying and failing to twist something:
+  label: Pretending or trying and failing to twist something
+  n_stages: 3
+  sub_act_en_li:
+  - Making twisting movements with the hands without using enough force.
+  - Seeming to strain to twist, yet the object stays unmoved.
+  - Giving up the twisting attempt after realizing it does not work.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+pulling two ends of something so that it separates into two pieces:
+  label: Pulling two ends of something so that it separates into two pieces
+  n_stages: 3
+  sub_act_en_li:
+  - Exerting force on both ends of the object.
+  - The object beginning to stretch and change shape as the force is applied.
+  - The object at last breaking apart into two pieces.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_91.json
+lifting up one end of something, then letting it drop down:
+  label: Lifting up one end of something, then letting it drop down
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping one end of the object and lifting it.
+  - Keeping the object held in the raised position.
+  - Letting go of the object so it drops down.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_01.json
+tilting something with something on it slightly so it doesn't fall down:
+  label: Tilting something with something on it slightly so it doesn't fall down
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to tilt - securing a firm hold on the object and the items resting
+    on it.
+  - Slightly tilting the object - keeping it balanced so the items do not fall off.
+  - Object tilted to the intended angle - while the items stay where they are.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+spreading something onto something:
+  label: Spreading something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Getting the substance prepared for spreading.
+  - Smearing the substance across the surface in one continuous motion.
+  - The surface ending up evenly coated with the substance.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+touching (without moving) part of something:
+  label: Touching (without moving) part of something
+  n_stages: 3
+  sub_act_en_li:
+  - Establishing first contact with the part.
+  - Keeping the touch steady without any movement.
+  - Staying in the touching state without altering the position.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+turning the camera left while filming something:
+  label: Turning the camera left while filming something
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to rotate the camera leftward as the filming starts.
+  - Steadily turning the camera to the left throughout the filming.
+  - Finishing the camera's rotation to the left as the filming carries on.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+pushing something so that it slightly moves:
+  label: Pushing something so that it slightly moves
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to push, with hands or an object placed close to the thing being
+    pushed.
+  - Exerting force on the thing, making it begin to move slightly.
+  - The thing was pushed and now sits in a slightly different position.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+uncovering something:
+  label: Uncovering something
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to take off the covering.
+  - Taking off part of the covering.
+  - Fully taking off the covering and revealing the object underneath.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+moving something across a surface without it falling down:
+  label: Moving something across a surface without it falling down
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to move the object, securing a steady grip.
+  - Moving the object carefully over the surface, keeping it balanced.
+  - Finishing the movement and setting the object down safely on the target surface.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+putting something behind something:
+  label: Putting something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object to be put down.
+  - Carrying the object toward the space behind the other object.
+  - The object sits behind the other object.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+attaching something to something:
+  label: Attaching something to something
+  n_stages: 3
+  sub_act_en_li:
+  - Getting the objects ready for attachment.
+  - Putting the objects in contact to attach them.
+  - The objects being securely joined to one another.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+pulling something onto something:
+  label: Pulling something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object that will be pulled.
+  - Exerting force to draw the object toward the other thing.
+  - The object ending up positioned onto the other thing.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+burying something in something:
+  label: Burying something in something
+  n_stages: 3
+  sub_act_en_li:
+  - Excavating a hole in the ground or another medium.
+  - Setting the object to be buried inside the hole.
+  - Covering the object with the excavated material to finish burying it.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+putting number of something onto something:
+  label: Putting number of something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the items to be put down.
+  - Bringing the items toward the surface.
+  - The items set on the surface in the given number.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_02.json
+letting something roll along a flat surface:
+  label: Letting something roll along a flat surface
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object down on the flat surface.
+  - The object begins rolling smoothly.
+  - The object keeps rolling until it halts or arrives at the intended destination.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+bending something until it breaks:
+  label: Bending something until it breaks
+  n_stages: 3
+  sub_act_en_li:
+  - Exerting force to begin bending the object.
+  - The object keeps getting bent and deformed.
+  - The object eventually snaps under the exerted force.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+showing something behind something:
+  label: Showing something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - Positioning the object to be shown behind another object.
+  - Partly uncovering the object behind the other object.
+  - Completely revealing the object that was behind the other object.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+pretending to open something without actually opening it:
+  label: Pretending to open something without actually opening it
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though beginning to open the object.
+  - Keeping up the look of trying to open without making any real progress.
+  - Ending the pretend action without the object ever actually being opened.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+pretending to put something onto something:
+  label: Pretending to put something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though holding an object to place.
+  - Moving the hand in a placing motion with no actual object.
+  - Ending the motion as though the object were placed.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+moving away from something with your camera:
+  label: Moving away from something with your camera
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to move the camera backwards.
+  - Steadily moving the camera farther away from the object.
+  - Finishing the movement with the camera a considerable distance from its starting
+    position.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+wiping something off of something:
+  label: Wiping something off of something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the wiping tool.
+  - Pressing down and moving the tool to remove the substance.
+  - The substance is removed and the surface is clean.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+pretending to spread air onto something:
+  label: Pretending to spread air onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though holding an object to spread air.
+  - Moving the hands in a spreading motion as though releasing air.
+  - Keeping up the pretend action briefly as though the air is being spread onto the
+    something.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+holding something over something:
+  label: Holding something over something
+  n_stages: 3
+  sub_act_en_li:
+  - The object is raised and placed above the other object.
+  - The object is held steady in that position.
+  - The held object stays suspended above the other object without being moved or
+    lowered.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+pretending or failing to wipe something off of something:
+  label: Pretending or failing to wipe something off of something
+  n_stages: 3
+  sub_act_en_li:
+  - Performing a wiping motion without really touching the surface.
+  - Trying to wipe but the wiping tool fails to make proper contact.
+  - Seeming to wipe but not pressing hard enough to remove the supposed dirt or substance.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+pretending to put something on a surface:
+  label: Pretending to put something on a surface
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though holding an object to be placed.
+  - Moving the hand toward the surface as though placing the object.
+  - Halting the hand movement just above the surface without really placing anything.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+moving something and something so they collide with each other:
+  label: Moving something and something so they collide with each other
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to move the objects.
+  - Bringing the objects toward each other.
+  - The objects crashing into each other.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_03.json
+pretending to turn something upside down:
+  label: Pretending to turn something upside down
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though beginning to flip the object.
+  - Carrying out the fake flipping movement.
+  - Holding the upside-down pose gesture for a short moment.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+showing something to the camera:
+  label: Showing something to the camera
+  n_stages: 3
+  sub_act_en_li:
+  - Getting the object ready to show.
+  - Keeping the object before the camera.
+  - The object appearing within the camera frame.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+dropping something onto something:
+  label: Dropping something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Keeping the object held over the surface.
+  - Letting go of the object as it starts falling.
+  - The object touches down on the surface.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+pushing something so that it almost falls off but doesn't:
+  label: Pushing something so that it almost falls off but does not
+  n_stages: 3
+  sub_act_en_li:
+  - Pressing on the object to begin the push.
+  - The object being shoved until it is nearly unbalanced.
+  - The object staying put in spite of almost falling off.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+piling something up:
+  label: Piling something up
+  n_stages: 3
+  sub_act_en_li:
+  - Gathering the items for the pile.
+  - Placing the items one atop another.
+  - The finished pile of items.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+taking one of many similar things on the table:
+  label: Taking one of many similar things on the table
+  n_stages: 3
+  sub_act_en_li:
+  - Viewing the similar things on the table.
+  - Extending a hand to grab one of the things.
+  - Keeping the chosen thing in hand.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+putting something in front of something:
+  label: Putting something in front of something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object to be placed.
+  - Bringing the object toward the intended spot.
+  - The object set in front of the other.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+laying something on the table on its side, not upright:
+  label: Laying something on the table on its side, not upright
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to lay the object, holding it tilted.
+  - Carefully setting the object on the table so it lies on its side.
+  - The object stays on the table lying sideways, not upright.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+lifting a surface with something on it until it starts sliding down:
+  label: Lifting a surface with something on it until it starts sliding down
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the surface and pushing it upward.
+  - The surface being raised from the ground.
+  - The objects on the surface beginning to slide downward.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+poking something so it slightly moves:
+  label: Poking something so it slightly moves
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to poke, with hand or object positioned.
+  - Pushing to poke the object, making it shift a little.
+  - The object, already poked, now sitting slightly shifted.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+putting something into something:
+  label: Putting something into something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object to be placed.
+  - Bringing the object toward the container.
+  - Object set inside the container.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+pulling something from right to left:
+  label: Pulling something from right to left
+  n_stages: 3
+  sub_act_en_li:
+  - Reaching for the object on the right side.
+  - Exerting force to shift the object leftward.
+  - The object now resting in its new spot on the left.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_04.json
+showing that something is empty:
+  label: Showing that something is empty
+  n_stages: 3
+  sub_act_en_li:
+  - An empty container is displayed.
+  - Contents are taken out to prove emptiness.
+  - The container's interior is revealed to hold nothing at all.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+spilling something behind something:
+  label: Spilling something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - Knocking the substance's container over by accident.
+  - The substance streaming and spreading behind the object.
+  - The spot behind the object getting covered by the spilled substance.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+letting something roll down a slanted surface:
+  label: Letting something roll down a slanted surface
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object at the slanted surface's top.
+  - Gravity makes the object begin rolling down.
+  - The object arrives at the slanted surface's bottom.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+holding something behind something:
+  label: Holding something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding in hand the object to hide.
+  - Putting the object behind the other object.
+  - The hidden object being blocked from sight.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+lifting something up completely without letting it drop down:
+  label: Lifting something up completely without letting it drop down
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to lift, gripping the object firmly.
+  - Exerting force to raise the object steadily.
+  - Keeping the object raised with no downward movement at all.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+pouring something into something until it overflows:
+  label: Pouring something into something until it overflows
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to pour liquid into the container.
+  - Pouring the liquid nonstop as the container fills up.
+  - The liquid spilling over from the container.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+putting something, something and something on the table:
+  label: Putting something, something and something on the table
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the objects to place.
+  - Bringing the objects toward the table.
+  - The objects sitting on the table.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+trying to bend something unbendable so nothing happens:
+  label: Trying to bend something unbendable so nothing happens
+  n_stages: 3
+  sub_act_en_li:
+  - Using force in an attempt to bend the object.
+  - The object staying stiff and not bending.
+  - The person recognizing the object cannot be bent.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+pouring something out of something:
+  label: Pouring something out of something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the container to be emptied.
+  - Liquid pouring out from the container.
+  - The container emptying as the liquid pours out.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+throwing something onto a surface:
+  label: Throwing something onto a surface
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to throw, object held in hand.
+  - Letting go of the object as it flies through the air toward the surface.
+  - The object lands upon the surface.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+putting something onto something else that cannot support it so it falls down:
+  label: Putting something onto something else that cannot support it so it falls
+    down
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object onto the unstable surface.
+  - The unstable surface failing to hold the weight and beginning to collapse.
+  - The object dropping down off the unstable surface.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+pretending to pour something out of something, but something is empty:
+  label: Pretending to pour from empty container
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the empty container as though to pour.
+  - Performing a pouring motion with the empty container.
+  - No real substance coming out of the container.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_05.json
+pulling something out of something:
+  label: Pulling something out of something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object that will be extracted.
+  - Exerting force to draw the object out.
+  - The object successfully taken out of the container or spot.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+holding something in front of something:
+  label: Holding something in front of something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding an object and placing it in front of a second object.
+  - Keeping the object held steady in front of the second object.
+  - Still holding the object without pulling it away from in front of the second object.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+tilting something with something on it until it falls off:
+  label: Tilting something with something on it until it falls off
+  n_stages: 3
+  sub_act_en_li:
+  - Angling the object to one side.
+  - The object with something on top beginning to wobble.
+  - The something on top of the object dropping off.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+moving something away from the camera:
+  label: Moving something away from the camera
+  n_stages: 3
+  sub_act_en_li:
+  - Object beginning at its starting spot in front of the camera.
+  - Object moving, steadily getting farther from the camera.
+  - Object far away from the camera, still moving farther off.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+twisting (wringing) something wet until water comes out:
+  label: Twisting (wringing) something wet until water comes out
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the wet item tightly.
+  - Twisting the item with the hands.
+  - Water getting squeezed from the item.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+poking a hole into something soft:
+  label: Poking a hole into something soft
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to poke, holding a pointed object.
+  - Pushing the pointed object with force to pierce the soft material.
+  - A hole is created in the soft material.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+pretending to take something from somewhere:
+  label: Pretending to take something from somewhere
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though reaching into a place.
+  - Seeming to grab an imaginary object.
+  - Withdrawing the hand as though carrying the pretended object.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+putting something upright on the table:
+  label: Putting something upright on the table
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the object positioned to be set upright.
+  - Gradually bringing the object toward the table surface.
+  - The object standing upright and steady on the table.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+poking a hole into some substance:
+  label: Poking a hole into some substance
+  n_stages: 3
+  sub_act_en_li:
+  - Getting the tool ready for poking.
+  - Pushing with force to make the hole.
+  - The substance now containing a hole.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+rolling something on a flat surface:
+  label: Rolling something on a flat surface
+  n_stages: 3
+  sub_act_en_li:
+  - Object set on the flat surface.
+  - Object begins rolling after an initial push.
+  - Object keeps rolling until it stops or is otherwise interrupted.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+poking a stack of something so the stack collapses:
+  label: Poking a stack of something so the stack collapses
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to poke the stack, with the hand or an object prepared.
+  - Pushing on the stack by poking it with force.
+  - The stack falling apart because of the poking.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+twisting something:
+  label: Twisting something
+  n_stages: 3
+  sub_act_en_li:
+  - Exerting initial force to begin the twisting motion.
+  - The object being turned or rotated.
+  - The object completely twisted to the intended position or degree.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_06.json
+something falling like a feather or paper:
+  label: Something falling like a feather or paper
+  n_stages: 3
+  sub_act_en_li:
+  - Object beginning to drop softly.
+  - Object drifting gradually through the air.
+  - Object settling gently onto a surface.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+putting something on the edge of something so it is not supported and falls down:
+  label: Putting something on the edge of something so it is not supported and falls
+    down
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object down on the other object's edge.
+  - The object teetering on the edge, lacking proper support.
+  - The object tumbling off the edge and down.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+pushing something off of something:
+  label: Pushing something off of something
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to push, with hands or an object positioned beside the thing being
+    pushed.
+  - Exerting force so the thing starts moving off the surface.
+  - The thing has been pushed off successfully and no longer sits on the original
+    surface.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_91.json
+dropping something into something:
+  label: Dropping something into something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object that will be dropped.
+  - Letting go of the object so it drops into the other thing.
+  - The object rests within the other thing.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+letting something roll up a slanted surface, so it rolls back down:
+  label: Letting something roll up a slanted surface, so it rolls back down
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object at the slanted surface's lower end.
+  - The object traveling upward along the slanted surface.
+  - The object rolling downward again along the slanted surface.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+pushing something with something:
+  label: Pushing something with something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object used for pushing.
+  - Exerting force to shift the pushed object.
+  - The pushed object being moved away.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+opening something:
+  label: Opening something
+  n_stages: 3
+  sub_act_en_li:
+  - Getting ready to open, for example gripping the object or locating its opening
+    mechanism.
+  - Opening in progress, exerting force to begin separating the parts.
+  - The object is completely open, its contents reachable or its intended function
+    available.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+putting something on a surface:
+  label: Putting something on a surface
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the object over the surface.
+  - Bringing the object down toward the surface.
+  - Object sitting on the surface.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+taking something out of something:
+  label: Taking something out of something
+  n_stages: 3
+  sub_act_en_li:
+  - Reaching inside the container to get the contents.
+  - Pulling the object out of the container.
+  - The object is now outside the container.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+spinning something that quickly stops spinning:
+  label: Spinning something that quickly stops spinning
+  n_stages: 3
+  sub_act_en_li:
+  - Object begins rotating very fast.
+  - Object keeps rotating but slows down.
+  - Object halts abruptly.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+unfolding something:
+  label: Unfolding something
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to unfold the object, which remains largely folded.
+  - Partly unfolding the object, exposing some of its contents or form.
+  - Fully unfolding the object, leaving it entirely spread out.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+moving something towards the camera:
+  label: Moving something towards the camera
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to move the object toward the camera.
+  - The object keeps moving nearer to the camera.
+  - The object arriving at a spot near the camera.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_07.json
+putting something next to something:
+  label: Putting something next to something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the object that will be placed.
+  - Carrying the object toward the intended spot beside another object.
+  - The object is set down beside the other object.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_08.json
+scooping something up with something:
+  label: Scooping something up with something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the tool used for scooping.
+  - Gathering the object with the scooping tool.
+  - The object is scooped up and held within the tool.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_08.json
+squeezing something:
+  label: Squeezing something
+  n_stages: 3
+  sub_act_en_li:
+  - Pressing firmly on the object.
+  - The object deforms because of the pressure.
+  - The object's contents are pushed out or its shape changes considerably.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_08.json
+failing to put something into something because something does not fit:
+  label: Failing to put something into something because something does not fit
+  n_stages: 3
+  sub_act_en_li:
+  - Trying to put the object into the container.
+  - Noticing that the object cannot fit inside the container.
+  - Giving up the insertion attempt because of the size mismatch.
+  meta:
+    prompt_id: prompt_v2_alt_t0
+    source: ssv2_llm2_alt-t0_08.json

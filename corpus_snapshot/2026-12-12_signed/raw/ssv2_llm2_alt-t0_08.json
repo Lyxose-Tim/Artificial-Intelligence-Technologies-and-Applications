@@ -1,0 +1,21 @@
+{
+ "dataset": "ssv2",
+ "llm": "llm2",
+ "step": "alt-t0",
+ "batch": 8,
+ "keys": [
+  "putting something next to something",
+  "scooping something up with something",
+  "squeezing something",
+  "failing to put something into something because something does not fit"
+ ],
+ "prompt_id": "prompt_v2_alt_t0",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence,\nabout the same number of words, even when the original is very short.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"putting something next to something\" | stages: [\"Holding the object to be placed.\", \"Moving the object towards the designated location next to another object.\", \"The object is positioned next to the other object.\"]\n- key: \"scooping something up with something\" | stages: [\"Holding the scooping tool.\", \"Using the scooping tool to gather the object.\", \"The object being scooped up and held in the tool.\"]\n- key: \"squeezing something\" | stages: [\"Applying pressure to the object.\", \"The object being deformed under the pressure.\", \"The contents of the object being expelled or the object changing shape significantly.\"]\n- key: \"failing to put something into something because something does not fit\" | stages: [\"Attempting to insert the object into the container.\", \"Realizing that the object does not fit into the container.\", \"Stopping the insertion attempt due to the size mismatch.\"]",
+ "reply_text": "{\"putting something next to something\": {\"stages\": [\"Gripping the object that will be placed.\", \"Carrying the object toward the intended spot beside another object.\", \"The object is set down beside the other object.\"]}, \"scooping something up with something\": {\"stages\": [\"Gripping the tool used for scooping.\", \"Gathering the object with the scooping tool.\", \"The object is scooped up and held within the tool.\"]}, \"squeezing something\": {\"stages\": [\"Pressing firmly on the object.\", \"The object deforms because of the pressure.\", \"The object's contents are pushed out or its shape changes considerably.\"]}, \"failing to put something into something because something does not fit\": {\"stages\": [\"Trying to put the object into the container.\", \"Noticing that the object cannot fit inside the container.\", \"Giving up the insertion attempt because of the size mismatch.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "ssv2_llm2_alt-t0_08.txt"
+}

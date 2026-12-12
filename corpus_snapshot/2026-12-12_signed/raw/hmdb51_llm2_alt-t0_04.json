@@ -1,0 +1,20 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-t0",
+ "batch": 4,
+ "keys": [
+  "sit",
+  "smoke",
+  "talk"
+ ],
+ "prompt_id": "prompt_v2_alt_t0",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence,\nabout the same number of words, even when the original is very short.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"sit\" | stages: [\"Finding a seat.\", \"Lowering the body onto the seat.\", \"Maintaining a seated position.\"]\n- key: \"smoke\" | stages: [\"Taking out a cigarette or other smoking device.\", \"Lighting the cigarette or device.\", \"Inhaling and exhaling the smoke.\"]\n- key: \"talk\" | stages: [\"Preparing to speak by formulating thoughts.\", \"Expressing words and ideas aloud.\", \"Listening and responding to the listener.\"]",
+ "reply_text": "{\"sit\": {\"stages\": [\"Locating a chair.\", \"Bringing the body down onto the seat.\", \"Staying in a sitting posture.\"]}, \"smoke\": {\"stages\": [\"Pulling out a cigarette or another smoking device.\", \"Setting the cigarette or device alight.\", \"Breathing the smoke in and out.\"]}, \"talk\": {\"stages\": [\"Getting ready to speak by organizing thoughts.\", \"Voicing words and ideas out loud.\", \"Hearing and replying to the listener.\"]}}\n",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-t0_04.txt"
+}

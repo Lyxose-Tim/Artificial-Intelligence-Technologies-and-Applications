@@ -1,0 +1,1091 @@
+_meta:
+  generator: llm1
+  model: Codex / gpt-6.3-astra
+  prompt_id: prompt_v1
+  date: '2026-12-12'
+  method: web
+  step: tv
+  raw_files:
+  - ssv2_llm1_tv_00.json
+  - ssv2_llm1_tv_01.json
+  - ssv2_llm1_tv_02.json
+  - ssv2_llm1_tv_03.json
+  - ssv2_llm1_tv_04.json
+  - ssv2_llm1_tv_05.json
+  - ssv2_llm1_tv_06.json
+  - ssv2_llm1_tv_07.json
+  - ssv2_llm1_tv_08.json
+  raw_files_by_key:
+    pouring something into something: ssv2_llm1_tv_00.json
+    poking a stack of something without the stack collapsing: ssv2_llm1_tv_00.json
+    pretending to poke something: ssv2_llm1_tv_00.json
+    lifting up one end of something without letting it drop down: ssv2_llm1_tv_00.json
+    moving part of something: ssv2_llm1_tv_00.json
+    moving something and something away from each other: ssv2_llm1_tv_00.json
+    removing something, revealing something behind: ssv2_llm1_tv_00.json
+    plugging something into something: ssv2_llm1_tv_00.json
+    tipping something with something in it over, so something in it falls out: ssv2_llm1_tv_00.json
+    stacking number of something: ssv2_llm1_tv_00.json
+    putting something onto a slanted surface but it doesn't glide down: ssv2_llm1_tv_00.json
+    moving something across a surface until it falls down: ssv2_llm1_tv_00.json
+    throwing something in the air and catching it: ssv2_llm1_tv_01.json
+    putting something that cannot actually stand upright upright on the table, so it falls on its side: ssv2_llm1_tv_01.json
+    holding something next to something: ssv2_llm1_tv_01.json
+    pretending to put something underneath something: ssv2_llm1_tv_01.json
+    poking something so lightly that it doesn't or almost doesn't move: ssv2_llm1_tv_01.json
+    approaching something with your camera: ssv2_llm1_tv_01.json
+    poking something so that it spins around: ssv2_llm1_tv_01.json
+    pushing something so that it falls off the table: ssv2_llm1_tv_01.json
+    spilling something next to something: ssv2_llm1_tv_01.json
+    pretending or trying and failing to twist something: ssv2_llm1_tv_01.json
+    pulling two ends of something so that it separates into two pieces: ssv2_llm1_tv_01.json
+    lifting up one end of something, then letting it drop down: ssv2_llm1_tv_01.json
+    tilting something with something on it slightly so it doesn't fall down: ssv2_llm1_tv_02.json
+    spreading something onto something: ssv2_llm1_tv_02.json
+    touching (without moving) part of something: ssv2_llm1_tv_02.json
+    turning the camera left while filming something: ssv2_llm1_tv_02.json
+    pushing something so that it slightly moves: ssv2_llm1_tv_02.json
+    uncovering something: ssv2_llm1_tv_02.json
+    moving something across a surface without it falling down: ssv2_llm1_tv_02.json
+    putting something behind something: ssv2_llm1_tv_02.json
+    attaching something to something: ssv2_llm1_tv_02.json
+    pulling something onto something: ssv2_llm1_tv_02.json
+    burying something in something: ssv2_llm1_tv_02.json
+    putting number of something onto something: ssv2_llm1_tv_02.json
+    letting something roll along a flat surface: ssv2_llm1_tv_03.json
+    bending something until it breaks: ssv2_llm1_tv_03.json
+    showing something behind something: ssv2_llm1_tv_03.json
+    pretending to open something without actually opening it: ssv2_llm1_tv_03.json
+    pretending to put something onto something: ssv2_llm1_tv_03.json
+    moving away from something with your camera: ssv2_llm1_tv_03.json
+    wiping something off of something: ssv2_llm1_tv_03.json
+    pretending to spread air onto something: ssv2_llm1_tv_03.json
+    holding something over something: ssv2_llm1_tv_03.json
+    pretending or failing to wipe something off of something: ssv2_llm1_tv_03.json
+    pretending to put something on a surface: ssv2_llm1_tv_03.json
+    moving something and something so they collide with each other: ssv2_llm1_tv_03.json
+    pretending to turn something upside down: ssv2_llm1_tv_04.json
+    showing something to the camera: ssv2_llm1_tv_04.json
+    dropping something onto something: ssv2_llm1_tv_04.json
+    pushing something so that it almost falls off but doesn't: ssv2_llm1_tv_04.json
+    piling something up: ssv2_llm1_tv_04.json
+    taking one of many similar things on the table: ssv2_llm1_tv_04.json
+    putting something in front of something: ssv2_llm1_tv_04.json
+    laying something on the table on its side, not upright: ssv2_llm1_tv_04.json
+    lifting a surface with something on it until it starts sliding down: ssv2_llm1_tv_04.json
+    poking something so it slightly moves: ssv2_llm1_tv_04.json
+    putting something into something: ssv2_llm1_tv_04.json
+    pulling something from right to left: ssv2_llm1_tv_04.json
+    showing that something is empty: ssv2_llm1_tv_05.json
+    spilling something behind something: ssv2_llm1_tv_05.json
+    letting something roll down a slanted surface: ssv2_llm1_tv_05.json
+    holding something behind something: ssv2_llm1_tv_05.json
+    lifting something up completely without letting it drop down: ssv2_llm1_tv_05.json
+    pouring something into something until it overflows: ssv2_llm1_tv_05.json
+    putting something, something and something on the table: ssv2_llm1_tv_05.json
+    trying to bend something unbendable so nothing happens: ssv2_llm1_tv_05.json
+    pouring something out of something: ssv2_llm1_tv_05.json
+    throwing something onto a surface: ssv2_llm1_tv_05.json
+    putting something onto something else that cannot support it so it falls down: ssv2_llm1_tv_05.json
+    pretending to pour something out of something, but something is empty: ssv2_llm1_tv_05.json
+    pulling something out of something: ssv2_llm1_tv_06.json
+    holding something in front of something: ssv2_llm1_tv_06.json
+    tilting something with something on it until it falls off: ssv2_llm1_tv_06.json
+    moving something away from the camera: ssv2_llm1_tv_06.json
+    twisting (wringing) something wet until water comes out: ssv2_llm1_tv_06.json
+    poking a hole into something soft: ssv2_llm1_tv_06.json
+    pretending to take something from somewhere: ssv2_llm1_tv_06.json
+    putting something upright on the table: ssv2_llm1_tv_06.json
+    poking a hole into some substance: ssv2_llm1_tv_06.json
+    rolling something on a flat surface: ssv2_llm1_tv_06.json
+    poking a stack of something so the stack collapses: ssv2_llm1_tv_06.json
+    twisting something: ssv2_llm1_tv_06.json
+    something falling like a feather or paper: ssv2_llm1_tv_07.json
+    putting something on the edge of something so it is not supported and falls down: ssv2_llm1_tv_07.json
+    pushing something off of something: ssv2_llm1_tv_07.json
+    dropping something into something: ssv2_llm1_tv_07.json
+    letting something roll up a slanted surface, so it rolls back down: ssv2_llm1_tv_07.json
+    pushing something with something: ssv2_llm1_tv_07.json
+    opening something: ssv2_llm1_tv_07.json
+    putting something on a surface: ssv2_llm1_tv_07.json
+    taking something out of something: ssv2_llm1_tv_07.json
+    spinning something that quickly stops spinning: ssv2_llm1_tv_07.json
+    unfolding something: ssv2_llm1_tv_07.json
+    moving something towards the camera: ssv2_llm1_tv_07.json
+    putting something next to something: ssv2_llm1_tv_08.json
+    scooping something up with something: ssv2_llm1_tv_08.json
+    squeezing something: ssv2_llm1_tv_08.json
+    failing to put something into something because something does not fit: ssv2_llm1_tv_08.json
+  problems: []
+pouring something into something:
+  label: Pouring something into something
+  n_stages: 3
+  sub_act_en_li:
+  - The person holds a container with something in it.
+  - The contents flow from the first container into the second container.
+  - The second container fills with the poured contents.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+poking a stack of something without the stack collapsing:
+  label: Poking a stack of something without the stack collapsing
+  n_stages: 3
+  sub_act_en_li:
+  - A hand or tool is near a stack of something.
+  - The hand or tool pokes the stack without the stack collapsing.
+  - The hand or tool withdraws while the stack remains intact.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+pretending to poke something:
+  label: Pretending to poke something
+  n_stages: 3
+  sub_act_en_li:
+  - The hand gestures as if holding a poking tool.
+  - The hand moves forward as if to poke something.
+  - The hand stops short without making contact.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+lifting up one end of something without letting it drop down:
+  label: Lifting up one end of something without letting it drop down
+  n_stages: 2
+  sub_act_en_li:
+  - The person lifts up one end of something.
+  - The person holds that end up without letting it drop down.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+moving part of something:
+  label: Moving part of something
+  n_stages: 3
+  sub_act_en_li:
+  - The person grips part of something.
+  - The person moves the part to a different position.
+  - The part rests in its new position.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+moving something and something away from each other:
+  label: Moving something and something away from each other
+  n_stages: 2
+  sub_act_en_li:
+  - The two objects start close together.
+  - Both objects move away from each other, widening the gap between them.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+removing something, revealing something behind:
+  label: Removing something, revealing something behind
+  n_stages: 3
+  sub_act_en_li:
+  - The front object starts to move away.
+  - The front object moves farther away, partially revealing something behind it.
+  - The front object is removed, fully revealing what was behind it.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+plugging something into something:
+  label: Plugging something into something
+  n_stages: 3
+  sub_act_en_li:
+  - The person aligns the object with the socket.
+  - The person pushes the object into the socket.
+  - The object sits fully inserted in the socket.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+tipping something with something in it over, so something in it falls out:
+  label: Tipping something with something in it over, so something in it falls out
+  n_stages: 3
+  sub_act_en_li:
+  - The person holds something with something in it.
+  - The person tilts the object until it tips over.
+  - Something in it falls out.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+stacking number of something:
+  label: Stacking number of something
+  n_stages: 3
+  sub_act_en_li:
+  - The person arranges several items for stacking.
+  - The person places one item on top of another.
+  - The items form a completed stack.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+putting something onto a slanted surface but it doesn't glide down:
+  label: Putting something onto a slanted surface but it doesn't glide down
+  n_stages: 2
+  sub_act_en_li:
+  - The person puts something onto a slanted surface.
+  - It stays in place on the slanted surface and doesn't glide down.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+moving something across a surface until it falls down:
+  label: Moving something across a surface until it falls down
+  n_stages: 3
+  sub_act_en_li:
+  - The person places something on a surface.
+  - The person pushes it across the surface.
+  - The object loses its balance and falls down.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_00.json
+throwing something in the air and catching it:
+  label: Throwing something in the air and catching it
+  n_stages: 3
+  sub_act_en_li:
+  - The hand holds the object before the throw.
+  - The hand throws the object upward into the air.
+  - The hand catches the object as it falls back down.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+putting something that cannot actually stand upright upright on the table, so it falls on its side:
+  label: Putting unstable object upright and causing it to fall sideways
+  n_stages: 3
+  sub_act_en_li:
+  - The person puts the unstable object upright on the table.
+  - The unstable object briefly stands upright.
+  - The unstable object falls sideways onto its side.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+holding something next to something:
+  label: Holding something next to something
+  n_stages: 2
+  sub_act_en_li:
+  - The hand brings one object close to another without touching it.
+  - The hand holds one object next to the other.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+pretending to put something underneath something:
+  label: Pretending to put something underneath something
+  n_stages: 3
+  sub_act_en_li:
+  - The hand moves as if picking something up.
+  - The person pretends to put something underneath another object.
+  - The hand pauses as if something were now underneath the other object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+poking something so lightly that it doesn't or almost doesn't move:
+  label: Poking something so lightly that it doesn't or almost doesn't move
+  n_stages: 2
+  sub_act_en_li:
+  - A finger or an object reaches toward the target.
+  - The finger or object pokes the target so lightly that it doesn't or almost doesn't
+    move.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+approaching something with your camera:
+  label: Approaching something with your camera
+  n_stages: 2
+  sub_act_en_li:
+  - The camera points toward the object.
+  - The camera approaches the object until it is at close range.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+poking something so that it spins around:
+  label: Poking something so that it spins around
+  n_stages: 3
+  sub_act_en_li:
+  - The object is in view before the poke.
+  - A tool pokes the object and starts it spinning.
+  - The object continues to spin around after the poke.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+pushing something so that it falls off the table:
+  label: Pushing something so that it falls off the table
+  n_stages: 3
+  sub_act_en_li:
+  - The person places both hands on the object.
+  - The hands push the object toward the edge of the table.
+  - The object falls off the table onto the floor.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+spilling something next to something:
+  label: Spilling something next to something
+  n_stages: 3
+  sub_act_en_li:
+  - The container tips over with the substance inside.
+  - The substance spills out and spreads next to the other object.
+  - The spilled substance covers part or all of the area next to the object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+pretending or trying and failing to twist something:
+  label: Pretending or trying and failing to twist something
+  n_stages: 2
+  sub_act_en_li:
+  - The hands make twisting motions while the object remains unmoved.
+  - The hands stop moving without having twisted the object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+pulling two ends of something so that it separates into two pieces:
+  label: Pulling two ends of something so that it separates into two pieces
+  n_stages: 3
+  sub_act_en_li:
+  - The person pulls the two ends of the object apart.
+  - The object stretches and changes shape under the pull.
+  - The object separates into two pieces.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+lifting up one end of something, then letting it drop down:
+  label: Lifting up one end of something, then letting it drop down
+  n_stages: 3
+  sub_act_en_li:
+  - The hand grasps and lifts up one end of the object.
+  - The hand holds that end in the raised position.
+  - The hand releases the raised end and lets it drop down.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_01.json
+tilting something with something on it slightly so it doesn't fall down:
+  label: Tilting something with something on it slightly so it doesn't fall down
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds an object steady with an item on it.
+  - The hand tilts the object slightly.
+  - The item stays in place on the tilted object so it doesn't fall down.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+spreading something onto something:
+  label: Spreading something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - The substance is in position for spreading.
+  - One continuous motion spreads the substance onto the surface.
+  - The substance covers the surface evenly.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+touching (without moving) part of something:
+  label: Touching (without moving) part of something
+  n_stages: 2
+  sub_act_en_li:
+  - A hand makes contact with part of the object.
+  - The hand keeps touching that part without moving it.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+turning the camera left while filming something:
+  label: Turning the camera left while filming something
+  n_stages: 2
+  sub_act_en_li:
+  - The camera starts turning left while filming the subject.
+  - The camera continues turning left until the rotation ends while filming continues.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+pushing something so that it slightly moves:
+  label: Pushing something so that it slightly moves
+  n_stages: 3
+  sub_act_en_li:
+  - Hands are positioned near the object.
+  - The hands push the object so that it slightly moves.
+  - The object rests in a slightly different position.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+uncovering something:
+  label: Uncovering something
+  n_stages: 2
+  sub_act_en_li:
+  - The covering moves away, partially exposing the object underneath.
+  - The covering comes off completely, leaving the object fully exposed.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+moving something across a surface without it falling down:
+  label: Moving something across a surface without it falling down
+  n_stages: 3
+  sub_act_en_li:
+  - A hand grips the object firmly.
+  - The hand moves the object across a surface without it falling down.
+  - The hand sets the object down at its destination.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+putting something behind something:
+  label: Putting something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds the first object.
+  - The hand moves it toward the space behind the other object.
+  - The first object sits behind the other object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+attaching something to something:
+  label: Attaching something to something
+  n_stages: 3
+  sub_act_en_li:
+  - The two objects are positioned for attachment.
+  - The two objects come into contact.
+  - The objects remain firmly attached to each other.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+pulling something onto something:
+  label: Pulling something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand grabs the first object.
+  - The hand pulls it toward the other object.
+  - The first object comes to rest on the other object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+burying something in something:
+  label: Burying something in something
+  n_stages: 3
+  sub_act_en_li:
+  - A hole is dug in the material.
+  - The object is placed in the hole.
+  - The dug-out material covers the object in the hole.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+putting number of something onto something:
+  label: Putting number of something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Hands hold several items together.
+  - The hands move the items toward the surface.
+  - The specified number of items rests on the surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_02.json
+letting something roll along a flat surface:
+  label: Letting something roll along a flat surface
+  n_stages: 3
+  sub_act_en_li:
+  - An object is placed on a flat surface.
+  - The object starts to roll smoothly along the flat surface.
+  - The object continues rolling until it stops or reaches its destination.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+bending something until it breaks:
+  label: Bending something until it breaks
+  n_stages: 3
+  sub_act_en_li:
+  - The object begins to bend under pressure.
+  - The object bends further and changes shape.
+  - The object breaks as the bending continues.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+showing something behind something:
+  label: Showing something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - One object is placed behind another object.
+  - Part of the object behind the other object comes into view.
+  - The object that was behind the other object becomes fully visible.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+pretending to open something without actually opening it:
+  label: Pretending to open something without actually opening it
+  n_stages: 3
+  sub_act_en_li:
+  - A hand gestures as if starting to open the object.
+  - The hand continues the pretend opening motion while the object stays closed.
+  - The hand stops without actually opening it.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+pretending to put something onto something:
+  label: Pretending to put something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - An empty hand curls as if holding something.
+  - The hand moves as if putting something onto something.
+  - The hand stops as if it has placed the imaginary object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+moving away from something with your camera:
+  label: Moving away from something with your camera
+  n_stages: 2
+  sub_act_en_li:
+  - The camera starts moving backwards away from the object.
+  - The object appears smaller as the camera moves farther away.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+wiping something off of something:
+  label: Wiping something off of something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds the wiping tool.
+  - The hand presses the tool against the surface and wipes the substance off of it.
+  - The surface appears clean where the substance was removed.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+pretending to spread air onto something:
+  label: Pretending to spread air onto something
+  n_stages: 2
+  sub_act_en_li:
+  - The hands gesture as if holding something to spread air.
+  - The hands briefly mimic spreading air onto something.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+holding something over something:
+  label: Holding something over something
+  n_stages: 2
+  sub_act_en_li:
+  - One object is lifted and positioned over another object.
+  - The object is held steadily over the other object without being lowered.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+pretending or failing to wipe something off of something:
+  label: Pretending or failing to wipe something off of something
+  n_stages: 2
+  sub_act_en_li:
+  - The wiping tool moves without making proper contact with the surface.
+  - The wiping motion continues without removing anything from the surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+pretending to put something on a surface:
+  label: Pretending to put something on a surface
+  n_stages: 3
+  sub_act_en_li:
+  - The hand gestures as if holding something.
+  - The hand moves toward a surface as if putting something on it.
+  - The hand stops just above the surface without actually placing anything.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+moving something and something so they collide with each other:
+  label: Moving something and something so they collide with each other
+  n_stages: 2
+  sub_act_en_li:
+  - Both objects move toward each other.
+  - The two objects collide with each other.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_03.json
+pretending to turn something upside down:
+  label: Pretending to turn something upside down
+  n_stages: 2
+  sub_act_en_li:
+  - The hand makes a turning gesture, pretending to turn something upside down.
+  - The hand briefly holds the final pose of the pretend turn.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+showing something to the camera:
+  label: Showing something to the camera
+  n_stages: 2
+  sub_act_en_li:
+  - The hand positions something in front of the camera.
+  - The hand holds it in clear view of the camera.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+dropping something onto something:
+  label: Dropping something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - The hand holds something above a surface.
+  - The hand releases it and it falls.
+  - The falling object lands on the surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+pushing something so that it almost falls off but doesn't:
+  label: Pushing something so that it almost falls off but does not
+  n_stages: 3
+  sub_act_en_li:
+  - The hand begins pushing something.
+  - The push moves it nearly off balance.
+  - It almost falls off but does not.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+piling something up:
+  label: Piling something up
+  n_stages: 3
+  sub_act_en_li:
+  - The hands gather the items together.
+  - The hands stack the items one on top of another.
+  - The items form a completed pile.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+taking one of many similar things on the table:
+  label: Taking one of many similar things on the table
+  n_stages: 3
+  sub_act_en_li:
+  - Many similar things are visible on the table.
+  - The hand reaches for one of the similar things.
+  - The hand holds the one picked up from the table.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+putting something in front of something:
+  label: Putting something in front of something
+  n_stages: 3
+  sub_act_en_li:
+  - The hand holds something near another object.
+  - The hand moves it toward the space in front of the other object.
+  - It sits in front of the other object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+laying something on the table on its side, not upright:
+  label: Laying something on the table on its side, not upright
+  n_stages: 3
+  sub_act_en_li:
+  - The hand holds something at an angle above the table.
+  - The hand gently lays it on the table on its side.
+  - It rests on the table on its side, not upright.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+lifting a surface with something on it until it starts sliding down:
+  label: Lifting a surface with something on it until it starts sliding down
+  n_stages: 2
+  sub_act_en_li:
+  - The hand lifts a surface with something on it off the ground.
+  - As the surface rises, the object starts sliding down.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+poking something so it slightly moves:
+  label: Poking something so it slightly moves
+  n_stages: 2
+  sub_act_en_li:
+  - The hand is poised to poke something.
+  - The hand pokes it and it moves slightly.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+putting something into something:
+  label: Putting something into something
+  n_stages: 3
+  sub_act_en_li:
+  - The hand holds something outside a container.
+  - The hand moves it toward the container.
+  - The object is now inside the container.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+pulling something from right to left:
+  label: Pulling something from right to left
+  n_stages: 2
+  sub_act_en_li:
+  - The hand reaches for something on the right.
+  - The hand pulls it from right to left.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_04.json
+showing that something is empty:
+  label: Showing that something is empty
+  n_stages: 2
+  sub_act_en_li:
+  - The contents are removed from the container.
+  - The container is presented with its empty interior in view.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+spilling something behind something:
+  label: Spilling something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - The container holding the substance is knocked over.
+  - The substance flows out and spreads behind the object.
+  - The spilled substance covers the area behind the object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+letting something roll down a slanted surface:
+  label: Letting something roll down a slanted surface
+  n_stages: 3
+  sub_act_en_li:
+  - The object is placed at the top of a slanted surface.
+  - The object starts to roll down the slanted surface.
+  - The object reaches the bottom of the slanted surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+holding something behind something:
+  label: Holding something behind something
+  n_stages: 2
+  sub_act_en_li:
+  - A hand moves the object behind another object.
+  - The hand holds it behind the other object, obscured from view.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+lifting something up completely without letting it drop down:
+  label: Lifting something up completely without letting it drop down
+  n_stages: 3
+  sub_act_en_li:
+  - The hand grips the object firmly.
+  - The hand steadily lifts the object up completely.
+  - The hand holds the object up without letting it drop down.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+pouring something into something until it overflows:
+  label: Pouring something into something until it overflows
+  n_stages: 3
+  sub_act_en_li:
+  - Liquid begins pouring into the container.
+  - The liquid level rises as the pouring continues.
+  - The container fills until it overflows.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+putting something, something and something on the table:
+  label: Putting something, something and something on the table
+  n_stages: 3
+  sub_act_en_li:
+  - The person holds three objects.
+  - The person moves the three objects toward the table.
+  - All three objects rest on the table.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+trying to bend something unbendable so nothing happens:
+  label: Trying to bend something unbendable so nothing happens
+  n_stages: 2
+  sub_act_en_li:
+  - The person applies force while trying to bend the object.
+  - The unbendable object stays rigid and does not change shape.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+pouring something out of something:
+  label: Pouring something out of something
+  n_stages: 3
+  sub_act_en_li:
+  - The person holds a container of liquid.
+  - Liquid pours out of the container.
+  - The container is empty after the liquid pours out.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+throwing something onto a surface:
+  label: Throwing something onto a surface
+  n_stages: 3
+  sub_act_en_li:
+  - The person holds the object in hand.
+  - The person releases the object, sending it through the air toward a surface.
+  - The object lands on the surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+putting something onto something else that cannot support it so it falls down:
+  label: Putting something onto something else that cannot support it so it falls
+    down
+  n_stages: 3
+  sub_act_en_li:
+  - The object is placed onto an unstable surface.
+  - The surface cannot support it and starts to give way.
+  - The object falls down from the surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+pretending to pour something out of something, but something is empty:
+  label: Pretending to pour from empty container
+  n_stages: 2
+  sub_act_en_li:
+  - The person holds the empty container as if to pour.
+  - The person pretends to pour from the empty container, but nothing comes out.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_05.json
+pulling something out of something:
+  label: Pulling something out of something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand grasps something inside another object.
+  - The hand pulls the grasped object out of the other object.
+  - The grasped object is now completely outside the other object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+holding something in front of something:
+  label: Holding something in front of something
+  n_stages: 2
+  sub_act_en_li:
+  - A hand positions something in front of another object.
+  - The hand holds it steady in front of the other object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+tilting something with something on it until it falls off:
+  label: Tilting something with something on it until it falls off
+  n_stages: 3
+  sub_act_en_li:
+  - An object tilts with something on it.
+  - The tilted object begins to wobble.
+  - The item on the tilted object falls off.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+moving something away from the camera:
+  label: Moving something away from the camera
+  n_stages: 2
+  sub_act_en_li:
+  - An object starts moving away from the camera.
+  - The object continues moving away from the camera into the distance.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+twisting (wringing) something wet until water comes out:
+  label: Twisting (wringing) something wet until water comes out
+  n_stages: 3
+  sub_act_en_li:
+  - Hands firmly grasp something wet.
+  - The hands twist the wet item.
+  - Water comes out of the twisted item.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+poking a hole into something soft:
+  label: Poking a hole into something soft
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds a pointed object near something soft.
+  - The hand pushes the pointed object into the soft material.
+  - A hole appears in the soft material.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+pretending to take something from somewhere:
+  label: Pretending to take something from somewhere
+  n_stages: 3
+  sub_act_en_li:
+  - A hand reaches into a space as if to take something.
+  - The fingers close as if grasping something but hold nothing.
+  - The empty hand pulls back as if holding something.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+putting something upright on the table:
+  label: Putting something upright on the table
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds something upright above the table.
+  - The hand slowly lowers the object toward the table.
+  - The object stands upright and steady on the table.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+poking a hole into some substance:
+  label: Poking a hole into some substance
+  n_stages: 3
+  sub_act_en_li:
+  - A tool is positioned near some substance.
+  - The tool pokes into the substance.
+  - A hole is visible in the substance.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+rolling something on a flat surface:
+  label: Rolling something on a flat surface
+  n_stages: 3
+  sub_act_en_li:
+  - An object rests on a flat surface.
+  - A push starts the object rolling on the flat surface.
+  - The object continues rolling until it stops.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+poking a stack of something so the stack collapses:
+  label: Poking a stack of something so the stack collapses
+  n_stages: 3
+  sub_act_en_li:
+  - A hand is poised beside a stack of something.
+  - The hand pokes the stack.
+  - The stack collapses after the poke.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+twisting something:
+  label: Twisting something
+  n_stages: 2
+  sub_act_en_li:
+  - The object begins to twist.
+  - The object turns further into a fully twisted position.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_06.json
+something falling like a feather or paper:
+  label: Something falling like a feather or paper
+  n_stages: 2
+  sub_act_en_li:
+  - Something floats slowly downward like a feather or paper.
+  - It lands softly on a surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+putting something on the edge of something so it is not supported and falls down:
+  label: Putting something on the edge of something so it is not supported and falls
+    down
+  n_stages: 3
+  sub_act_en_li:
+  - Something is placed on the edge of something else.
+  - It is not supported and sits unsteadily on the edge.
+  - It falls down from the edge.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+pushing something off of something:
+  label: Pushing something off of something
+  n_stages: 3
+  sub_act_en_li:
+  - Hands move into position near something on a surface.
+  - The hands push it towards the edge of the surface.
+  - It moves completely off of the surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+dropping something into something:
+  label: Dropping something into something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds something above something else.
+  - The hand releases it and it falls into the other object.
+  - The dropped object is now inside the other object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+letting something roll up a slanted surface, so it rolls back down:
+  label: Letting something roll up a slanted surface, so it rolls back down
+  n_stages: 3
+  sub_act_en_li:
+  - Something is placed at the bottom of a slanted surface.
+  - It rolls up the slanted surface.
+  - It rolls back down the slanted surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+pushing something with something:
+  label: Pushing something with something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds the pushing object.
+  - The hand pushes something with the object it holds.
+  - The pushed object moves away from its original position.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+opening something:
+  label: Opening something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand grasps the closed object.
+  - The parts of the object begin to separate.
+  - The object is now fully open.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+putting something on a surface:
+  label: Putting something on a surface
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds something above a surface.
+  - The hand lowers it towards the surface.
+  - The object rests on the surface.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+taking something out of something:
+  label: Taking something out of something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand reaches into the container.
+  - The hand pulls something out of the container.
+  - The object is now outside the container.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+spinning something that quickly stops spinning:
+  label: Spinning something that quickly stops spinning
+  n_stages: 3
+  sub_act_en_li:
+  - Something begins to spin rapidly.
+  - It slows down while still spinning.
+  - It quickly stops spinning altogether.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+unfolding something:
+  label: Unfolding something
+  n_stages: 2
+  sub_act_en_li:
+  - Something begins to unfold, revealing part of its shape.
+  - It continues unfolding until fully spread out.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+moving something towards the camera:
+  label: Moving something towards the camera
+  n_stages: 2
+  sub_act_en_li:
+  - Something begins moving towards the camera.
+  - It moves closer until it is near the camera.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_07.json
+putting something next to something:
+  label: Putting something next to something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds an object.
+  - The hand moves the object toward a spot next to another object.
+  - The object sits next to the other object.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_08.json
+scooping something up with something:
+  label: Scooping something up with something
+  n_stages: 3
+  sub_act_en_li:
+  - A hand holds the scooping tool.
+  - The hand gathers the object with the scooping tool.
+  - The tool lifts the object up and holds it.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_08.json
+squeezing something:
+  label: Squeezing something
+  n_stages: 2
+  sub_act_en_li:
+  - The object starts to deform as a hand squeezes it.
+  - The object changes shape significantly or its contents come out.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_08.json
+failing to put something into something because something does not fit:
+  label: Failing to put something into something because something does not fit
+  n_stages: 3
+  sub_act_en_li:
+  - A hand tries to put the object into the container.
+  - The object does not fit into the container.
+  - The hand stops trying to insert the object, leaving it short of full insertion.
+  meta:
+    prompt_id: prompt_v1
+    source: ssv2_llm1_tv_08.json

@@ -1,0 +1,580 @@
+_meta:
+  generator: llm2
+  model: Claude Code sub-agent (one fresh context per batch) / Claude Opus 5.5
+  prompt_id: prompt_v2_alt_tv
+  date: '2026-12-12'
+  method: agent
+  step: alt-tv
+  raw_files:
+  - hmdb51_llm2_alt-tv_00.json
+  - hmdb51_llm2_alt-tv_01.json
+  - hmdb51_llm2_alt-tv_02.json
+  - hmdb51_llm2_alt-tv_03.json
+  - hmdb51_llm2_alt-tv_04.json
+  - hmdb51_llm2_alt-tv_91.json
+  raw_files_by_key:
+    brush hair: hmdb51_llm2_alt-tv_00.json
+    catch: hmdb51_llm2_alt-tv_00.json
+    chew: hmdb51_llm2_alt-tv_00.json
+    clap: hmdb51_llm2_alt-tv_00.json
+    climb: hmdb51_llm2_alt-tv_00.json
+    climb stairs: hmdb51_llm2_alt-tv_00.json
+    dive: hmdb51_llm2_alt-tv_00.json
+    draw sword: hmdb51_llm2_alt-tv_00.json
+    dribble: hmdb51_llm2_alt-tv_00.json
+    drink: hmdb51_llm2_alt-tv_91.json
+    fall floor: hmdb51_llm2_alt-tv_00.json
+    flic flac: hmdb51_llm2_alt-tv_00.json
+    handstand: hmdb51_llm2_alt-tv_01.json
+    hug: hmdb51_llm2_alt-tv_01.json
+    jump: hmdb51_llm2_alt-tv_01.json
+    kiss: hmdb51_llm2_alt-tv_01.json
+    pullup: hmdb51_llm2_alt-tv_01.json
+    punch: hmdb51_llm2_alt-tv_01.json
+    push: hmdb51_llm2_alt-tv_91.json
+    ride bike: hmdb51_llm2_alt-tv_01.json
+    ride horse: hmdb51_llm2_alt-tv_01.json
+    shake hands: hmdb51_llm2_alt-tv_01.json
+    shoot bow: hmdb51_llm2_alt-tv_01.json
+    situp: hmdb51_llm2_alt-tv_01.json
+    stand: hmdb51_llm2_alt-tv_02.json
+    sword: hmdb51_llm2_alt-tv_02.json
+    sword exercise: hmdb51_llm2_alt-tv_02.json
+    throw: hmdb51_llm2_alt-tv_02.json
+    turn: hmdb51_llm2_alt-tv_02.json
+    walk: hmdb51_llm2_alt-tv_02.json
+    wave: hmdb51_llm2_alt-tv_02.json
+    cartwheel: hmdb51_llm2_alt-tv_02.json
+    eat: hmdb51_llm2_alt-tv_02.json
+    golf: hmdb51_llm2_alt-tv_02.json
+    hit: hmdb51_llm2_alt-tv_02.json
+    laugh: hmdb51_llm2_alt-tv_02.json
+    shoot ball: hmdb51_llm2_alt-tv_03.json
+    shoot gun: hmdb51_llm2_alt-tv_03.json
+    smile: hmdb51_llm2_alt-tv_03.json
+    somersault: hmdb51_llm2_alt-tv_03.json
+    swing baseball: hmdb51_llm2_alt-tv_03.json
+    fencing: hmdb51_llm2_alt-tv_03.json
+    kick: hmdb51_llm2_alt-tv_03.json
+    kick ball: hmdb51_llm2_alt-tv_03.json
+    pick: hmdb51_llm2_alt-tv_03.json
+    pour: hmdb51_llm2_alt-tv_03.json
+    pushup: hmdb51_llm2_alt-tv_03.json
+    run: hmdb51_llm2_alt-tv_03.json
+    sit: hmdb51_llm2_alt-tv_04.json
+    smoke: hmdb51_llm2_alt-tv_04.json
+    talk: hmdb51_llm2_alt-tv_04.json
+  problems: []
+  superseded:
+    drink:
+    - hmdb51_llm2_alt-tv_00.json
+    push:
+    - hmdb51_llm2_alt-tv_01.json
+  redo_reasons: {}
+  repairs:
+    hmdb51_llm2_alt-tv_91.json:
+      fix:
+        drink:
+        - 3
+        push:
+        - 2
+      reason: stage repair of paraphrases flagged in the user's review (2026-12-12);
+        only the listed stages may change
+brush hair:
+  label: brush hair
+  n_stages: 3
+  sub_act_en_li:
+  - The person lifts the brush in their hand.
+  - The brush begins moving from the roots of the hair.
+  - The brush travels through the hair down to the ends.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+catch:
+  label: catch
+  n_stages: 3
+  sub_act_en_li:
+  - The person moves into place to make the catch.
+  - The person extends a hand toward the object.
+  - The hands wrap around the object, or a tool secures the catch.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+chew:
+  label: chew
+  n_stages: 3
+  sub_act_en_li:
+  - The person places food into their mouth.
+  - The jaw works repeatedly while the teeth bite and grind the food.
+  - The throat moves as the person swallows the chewed food down.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+clap:
+  label: clap
+  n_stages: 3
+  sub_act_en_li:
+  - The hands lift up to chest height.
+  - The hands strike together with force.
+  - The hands keep parting and meeting again for further claps.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+climb:
+  label: climb
+  n_stages: 2
+  sub_act_en_li:
+  - The person reaches out for a handhold or foothold.
+  - The person hauls their body upward.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+climb stairs:
+  label: climb stairs
+  n_stages: 3
+  sub_act_en_li:
+  - The person stands at the foot of the stairs.
+  - One foot lifts up onto the next step.
+  - The person keeps going up the stairs.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+dive:
+  label: dive
+  n_stages: 3
+  sub_act_en_li:
+  - The person gets into position to dive.
+  - The person jumps forward and starts to drop down.
+  - The body slips into the water smoothly.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+draw sword:
+  label: draw sword
+  n_stages: 2
+  sub_act_en_li:
+  - The sword rests in its sheath while a hand holds the hilt.
+  - The sword can be seen out of its sheath.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+dribble:
+  label: dribble
+  n_stages: 2
+  sub_act_en_li:
+  - The person controls the ball with their feet.
+  - The feet keep guiding the ball in various directions at a steady rhythm.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+drink:
+  label: drink
+  n_stages: 3
+  sub_act_en_li:
+  - The person lifts the drink container.
+  - The person raises the container to their mouth.
+  - The person drinks liquid out of the container.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_91.json
+fall floor:
+  label: fall floor
+  n_stages: 3
+  sub_act_en_li:
+  - The person starts to lose their balance.
+  - The body falls down toward the floor.
+  - The body hits the floor.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+flic flac:
+  label: flic flac
+  n_stages: 3
+  sub_act_en_li:
+  - The person begins the flic flac movement.
+  - The body turns over through the flic flac.
+  - The person finishes the rotation and lands.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_00.json
+handstand:
+  label: handstand
+  n_stages: 3
+  sub_act_en_li:
+  - The person places both hands on the ground.
+  - Balancing on both hands, the person lifts the legs upward.
+  - With legs raised, the person keeps the handstand steady.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+hug:
+  label: hug
+  n_stages: 3
+  sub_act_en_li:
+  - The person spreads both arms wide apart.
+  - The arms pull the other person in close.
+  - The arms squeeze gently around the other person.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+jump:
+  label: jump
+  n_stages: 3
+  sub_act_en_li:
+  - The knees flex in preparation for the jump.
+  - The body goes up as the feet push away from the ground.
+  - The feet come down onto the ground again.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+kiss:
+  label: kiss
+  n_stages: 2
+  sub_act_en_li:
+  - One person bends toward the other person.
+  - Their lips touch and press against each other.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+pullup:
+  label: pullup
+  n_stages: 3
+  sub_act_en_li:
+  - The hands take hold of the bar.
+  - The body lifts up off the ground.
+  - The chin moves up past the top of the bar.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+punch:
+  label: punch
+  n_stages: 3
+  sub_act_en_li:
+  - The arm pulls back in preparation for the punch.
+  - As the arm straightens, the fist shoots sharply forward.
+  - After the punch, the arm pulls back in.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+push:
+  label: push
+  n_stages: 2
+  sub_act_en_li:
+  - The person puts both hands against the object.
+  - The object begins to move and continues moving under the person's hands.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_91.json
+ride bike:
+  label: ride bike
+  n_stages: 3
+  sub_act_en_li:
+  - The rider climbs onto the bike.
+  - The rider pushes down on the pedals and the bike begins to move.
+  - The rider keeps balance while the bike is moving.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+ride horse:
+  label: ride horse
+  n_stages: 2
+  sub_act_en_li:
+  - The rider climbs up onto the horse.
+  - The rider keeps balance while steering the horse.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+shake hands:
+  label: shake hands
+  n_stages: 3
+  sub_act_en_li:
+  - One person holds out a hand.
+  - The two people grasp each other's hands.
+  - Their clasped hands move up and down.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+shoot bow:
+  label: shoot bow
+  n_stages: 2
+  sub_act_en_li:
+  - Facing the target, the person holds a bow.
+  - The arrow is seen moving toward the target.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+situp:
+  label: situp
+  n_stages: 3
+  sub_act_en_li:
+  - The person lies flat on their back.
+  - The upper body curls upward and the shoulders lift off the ground.
+  - The upper body goes back down to the ground.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_01.json
+stand:
+  label: stand
+  n_stages: 2
+  sub_act_en_li:
+  - The person is upright, both feet planted on the ground.
+  - The person stays balanced, neither moving nor shifting position.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+sword:
+  label: sword
+  n_stages: 3
+  sub_act_en_li:
+  - The sword is drawn out of its sheath.
+  - The person's hand holds the sword steadily.
+  - The sword is swung in an attacking movement.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+sword exercise:
+  label: sword exercise
+  n_stages: 3
+  sub_act_en_li:
+  - The person grips the handle of the sword.
+  - The sword is moved through simple swings.
+  - The simple swings flow into more complex movement combinations.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+throw:
+  label: throw
+  n_stages: 3
+  sub_act_en_li:
+  - The person grips the object in one hand.
+  - Holding the object, the arm pulls backward.
+  - The object is released and flies forward.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+turn:
+  label: turn
+  n_stages: 2
+  sub_act_en_li:
+  - The body starts rotating and keeps going through the turn.
+  - The person finishes turning and stabilizes the body.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+walk:
+  label: walk
+  n_stages: 3
+  sub_act_en_li:
+  - The person makes an initial step.
+  - The person keeps walking at an even pace.
+  - The person arrives at the destination.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+wave:
+  label: wave
+  n_stages: 3
+  sub_act_en_li:
+  - The person lifts a hand.
+  - The lifted hand moves to and fro.
+  - The person brings the hand down.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+cartwheel:
+  label: cartwheel
+  n_stages: 3
+  sub_act_en_li:
+  - Both hands and both feet are placed on the ground.
+  - As the body rotates, one hand and the opposite foot leave the ground.
+  - The person finishes rotating and lands again on hands and feet.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+eat:
+  label: eat
+  n_stages: 3
+  sub_act_en_li:
+  - The person gets the food ready.
+  - The person lifts the food up to the mouth.
+  - The person chews the food and swallows it.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+golf:
+  label: golf
+  n_stages: 3
+  sub_act_en_li:
+  - The person sets the club in position for the swing.
+  - The person swings the golf club.
+  - The club keeps moving through the follow-through.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+hit:
+  label: hit
+  n_stages: 2
+  sub_act_en_li:
+  - The person lifts a hand or an object.
+  - The hand or object strikes the target forcefully.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+laugh:
+  label: laugh
+  n_stages: 3
+  sub_act_en_li:
+  - The person lets out a small chuckle.
+  - The person laughs heartily, smiling broadly.
+  - As the laughter turns uncontrollable, tears appear in the person's eyes.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_02.json
+shoot ball:
+  label: shoot ball
+  n_stages: 3
+  sub_act_en_li:
+  - The person gets into position to take the shot.
+  - The person directs the ball toward the target.
+  - The ball is propelled forcefully at the target.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+shoot gun:
+  label: shoot gun
+  n_stages: 2
+  sub_act_en_li:
+  - The gun is aimed in a single direction.
+  - A bullet is fired from the gun.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+smile:
+  label: smile
+  n_stages: 3
+  sub_act_en_li:
+  - The edges of the lips turn slightly upward.
+  - The smile broadens and shows more of the teeth.
+  - The lips remain curved in a wide smile.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+somersault:
+  label: somersault
+  n_stages: 3
+  sub_act_en_li:
+  - The person curls the body forward.
+  - The body rotates through one full turn.
+  - The person comes down on their feet.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+swing baseball:
+  label: swing baseball
+  n_stages: 3
+  sub_act_en_li:
+  - The hands hold the baseball bat tightly.
+  - The person lifts the baseball bat up.
+  - The baseball bat moves through the full swing.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+fencing:
+  label: fencing
+  n_stages: 3
+  sub_act_en_li:
+  - The fencer assumes a ready stance.
+  - The fencer thrusts forward in a lunge at the opponent.
+  - The fencer blocks the opponent's attack with a parry.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+kick:
+  label: kick
+  n_stages: 3
+  sub_act_en_li:
+  - The person raises one leg.
+  - The foot drives outward forcefully.
+  - The foot hits the target.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+kick ball:
+  label: kick ball
+  n_stages: 3
+  sub_act_en_li:
+  - The person approaches the ball.
+  - The foot gets into place for the kick.
+  - The foot hits the ball and propels it forward.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+pick:
+  label: pick
+  n_stages: 3
+  sub_act_en_li:
+  - The hand extends toward the object.
+  - The fingers wrap tightly around the object.
+  - The hand raises the object from where it was resting.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+pour:
+  label: pour
+  n_stages: 3
+  sub_act_en_li:
+  - The person grasps the container.
+  - The container tips and the contents start flowing out.
+  - The person repositions the container to guide the flow and control its rate.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+pushup:
+  label: pushup
+  n_stages: 3
+  sub_act_en_li:
+  - The body is held above the ground by the hands and feet.
+  - The body descends toward the ground while the back stays straight.
+  - The person presses back up into the starting position.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+run:
+  label: run
+  n_stages: 2
+  sub_act_en_li:
+  - The legs start to move rapidly.
+  - The person keeps running at a quick pace without pausing.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_03.json
+sit:
+  label: sit
+  n_stages: 2
+  sub_act_en_li:
+  - The person lowers themselves down onto the seat.
+  - The person stays sitting on the seat.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_04.json
+smoke:
+  label: smoke
+  n_stages: 4
+  sub_act_en_li:
+  - The person pulls out a cigarette or another smoking device.
+  - The person sets the cigarette or device alight.
+  - The person breathes in smoke through the cigarette or device.
+  - The person breathes out a visible plume of smoke.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_04.json
+talk:
+  label: talk
+  n_stages: 3
+  sub_act_en_li:
+  - The person's lips move while they are speaking.
+  - The person's lips go still while they listen.
+  - The person's lips start moving again as they reply.
+  meta:
+    prompt_id: prompt_v2_alt_tv
+    source: hmdb51_llm2_alt-tv_04.json

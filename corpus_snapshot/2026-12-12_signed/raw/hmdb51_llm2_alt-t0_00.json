@@ -1,0 +1,29 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-t0",
+ "batch": 0,
+ "keys": [
+  "brush hair",
+  "catch",
+  "chew",
+  "clap",
+  "climb",
+  "climb stairs",
+  "dive",
+  "draw sword",
+  "dribble",
+  "drink",
+  "fall floor",
+  "flic flac"
+ ],
+ "prompt_id": "prompt_v2_alt_t0",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence,\nabout the same number of words, even when the original is very short.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"brush hair\" | stages: [\"Taking the brush.\", \"Starting to brush from the roots.\", \"Moving the brush through the hair to the ends.\"]\n- key: \"catch\" | stages: [\"Preparing to catch, getting into position.\", \"Reaching out to grasp the object.\", \"Closing hands or using a tool to secure the catch.\"]\n- key: \"chew\" | stages: [\"Putting food in the mouth.\", \"Biting and grinding the food with the teeth.\", \"Swallowing the chewed food after sufficient mastication.\"]\n- key: \"clap\" | stages: [\"Raising hands to chest level.\", \"Bringing hands together forcefully.\", \"Repeating the motion for multiple claps.\"]\n- key: \"climb\" | stages: [\"Preparing to climb.\", \"Reaching for a handhold or foothold.\", \"Pulling oneself up.\"]\n- key: \"climb stairs\" | stages: [\"Starting at the bottom of the stairs.\", \"Reaching for the next step.\", \"Continuously ascending the stairs.\"]\n- key: \"dive\" | stages: [\"Preparing to dive by getting into position.\", \"Taking a leap forward and beginning the descent.\", \"Entering the water smoothly.\"]\n- key: \"draw sword\" | stages: [\"Reaching for the sword hilt.\", \"Grasping the sword hilt firmly.\", \"Pulling the sword out of its sheath.\"]\n- key: \"dribble\" | stages: [\"Controlling the ball with the feet.\", \"Moving the ball in different directions.\", \"Maintaining a rhythm while dribbling.\"]\n- key: \"drink\" | stages: [\"Picking up the drink container.\", \"Bringing the container to the mouth.\", \"Inhaling the liquid from the container.\"]\n- key: \"fall floor\" | stages: [\"Losing balance.\", \"Beginning to descend towards the floor.\", \"Making contact with the floor.\"]\n- key: \"flic flac\" | stages: [\"Starting the flic flac movement.\", \"Executing the body rotation.\", \"Completing the flic flac and landing.\"]",
+ "reply_text": "{\"brush hair\": {\"stages\": [\"Picking up the brush.\", \"Beginning to brush at the roots.\", \"Running the brush down the hair to its ends.\"]}, \"catch\": {\"stages\": [\"Getting set to catch, moving into position.\", \"Extending the arms to grab the object.\", \"Closing the hands or using a tool to hold the catch.\"]}, \"chew\": {\"stages\": [\"Placing food into the mouth.\", \"Biting and grinding the food using the teeth.\", \"Swallowing the chewed food after enough chewing.\"]}, \"clap\": {\"stages\": [\"Lifting hands up to chest height.\", \"Striking the hands together with force.\", \"Repeating the movement for several claps.\"]}, \"climb\": {\"stages\": [\"Getting ready to climb.\", \"Grabbing for a handhold or foothold.\", \"Hauling oneself upward.\"]}, \"climb stairs\": {\"stages\": [\"Beginning at the foot of the stairs.\", \"Stepping toward the next stair.\", \"Steadily going up the stairs.\"]}, \"dive\": {\"stages\": [\"Getting ready to dive by taking position.\", \"Leaping forward and starting to drop downward.\", \"Entering the water in a smooth way.\"]}, \"draw sword\": {\"stages\": [\"Reaching toward the hilt of the sword.\", \"Gripping the hilt of the sword tightly.\", \"Drawing the sword out from its sheath.\"]}, \"dribble\": {\"stages\": [\"Keeping control of the ball with the feet.\", \"Moving the ball around in various directions.\", \"Keeping a steady rhythm while dribbling.\"]}, \"drink\": {\"stages\": [\"Lifting up the drink container.\", \"Raising the container to the mouth.\", \"Drawing in the liquid from the container.\"]}, \"fall floor\": {\"stages\": [\"Losing one's balance.\", \"Starting to drop toward the floor.\", \"Hitting the floor.\"]}, \"flic flac\": {\"stages\": [\"Beginning the flic flac movement.\", \"Performing the body rotation.\", \"Finishing the flic flac and landing.\"]}}",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-t0_00.txt"
+}

@@ -1,0 +1,29 @@
+{
+ "dataset": "hmdb51",
+ "llm": "llm2",
+ "step": "alt-tv",
+ "batch": 3,
+ "keys": [
+  "shoot ball",
+  "shoot gun",
+  "smile",
+  "somersault",
+  "swing baseball",
+  "fencing",
+  "kick",
+  "kick ball",
+  "pick",
+  "pour",
+  "pushup",
+  "run"
+ ],
+ "prompt_id": "prompt_v2_alt_tv",
+ "prompt": "Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.\nKeep negations, failure/pretending states, directions and object names.\nDo not add or remove objects, actions or details.\nReword every sentence (do not copy it unchanged). Keep each paraphrase close to the length of its original sentence;\n5-18 words per sentence is the recommended range.\nOutput JSON only: {\"<key>\": {\"stages\": [\"...\", ...]}, ...}\n\n- key: \"shoot ball\" | stages: [\"The person takes position for the shot.\", \"The person aims the ball at the target.\", \"The ball shoots forcefully toward the target.\"]\n- key: \"shoot gun\" | stages: [\"The gun is pointed in one direction.\", \"The gun fires a bullet.\"]\n- key: \"smile\" | stages: [\"The corners of the lips curve slightly upward.\", \"The smile widens to reveal more teeth.\", \"The lips stay curved in a broad smile.\"]\n- key: \"somersault\" | stages: [\"The person bends the body forward.\", \"The body turns through one complete rotation.\", \"The person lands on their feet.\"]\n- key: \"swing baseball\" | stages: [\"The hands grip the baseball bat.\", \"The person raises the baseball bat.\", \"The baseball bat sweeps through the swing.\"]\n- key: \"fencing\" | stages: [\"The fencer settles into a stance.\", \"The fencer lunges toward the opponent.\", \"The fencer parries the opponent's attack.\"]\n- key: \"kick\" | stages: [\"The person lifts one leg.\", \"The foot thrusts outward with force.\", \"The foot makes contact with the target.\"]\n- key: \"kick ball\" | stages: [\"The person moves toward the ball.\", \"The foot moves into position for the kick.\", \"The foot strikes the ball and sends it forward.\"]\n- key: \"pick\" | stages: [\"The hand reaches toward the object.\", \"The fingers close firmly around the object.\", \"The hand lifts the object from its original position.\"]\n- key: \"pour\" | stages: [\"The person holds the container.\", \"The container tilts and the contents begin to flow out.\", \"The person adjusts the container to direct the flow and regulate its speed.\"]\n- key: \"pushup\" | stages: [\"The hands and feet support the body above the ground.\", \"The body lowers toward the ground with the back straight.\", \"The person pushes back up to the starting position.\"]\n- key: \"run\" | stages: [\"The legs begin moving quickly.\", \"The person continues to run at a fast pace without stopping.\"]",
+ "reply_text": "{\"shoot ball\": {\"stages\": [\"The person gets into position to take the shot.\", \"The person directs the ball toward the target.\", \"The ball is propelled forcefully at the target.\"]}, \"shoot gun\": {\"stages\": [\"The gun is aimed in a single direction.\", \"A bullet is fired from the gun.\"]}, \"smile\": {\"stages\": [\"The edges of the lips turn slightly upward.\", \"The smile broadens and shows more of the teeth.\", \"The lips remain curved in a wide smile.\"]}, \"somersault\": {\"stages\": [\"The person curls the body forward.\", \"The body rotates through one full turn.\", \"The person comes down on their feet.\"]}, \"swing baseball\": {\"stages\": [\"The hands hold the baseball bat tightly.\", \"The person lifts the baseball bat up.\", \"The baseball bat moves through the full swing.\"]}, \"fencing\": {\"stages\": [\"The fencer assumes a ready stance.\", \"The fencer thrusts forward in a lunge at the opponent.\", \"The fencer blocks the opponent's attack with a parry.\"]}, \"kick\": {\"stages\": [\"The person raises one leg.\", \"The foot drives outward forcefully.\", \"The foot hits the target.\"]}, \"kick ball\": {\"stages\": [\"The person approaches the ball.\", \"The foot gets into place for the kick.\", \"The foot hits the ball and propels it forward.\"]}, \"pick\": {\"stages\": [\"The hand extends toward the object.\", \"The fingers wrap tightly around the object.\", \"The hand raises the object from where it was resting.\"]}, \"pour\": {\"stages\": [\"The person grasps the container.\", \"The container tips and the contents start flowing out.\", \"The person repositions the container to guide the flow and control its rate.\"]}, \"pushup\": {\"stages\": [\"The body is held above the ground by the hands and feet.\", \"The body descends toward the ground while the back stays straight.\", \"The person presses back up into the starting position.\"]}, \"run\": {\"stages\": [\"The legs start to move rapidly.\", \"The person keeps running at a quick pace without pausing.\"]}}\n",
+ "product": "Claude Code sub-agent (one fresh context per batch)",
+ "model": "Claude Opus 5.5",
+ "date": "2026-12-12",
+ "path": "agent",
+ "effort": "medium",
+ "reply_file": "hmdb51_llm2_alt-tv_03.txt"
+}
