@@ -7,8 +7,13 @@
 
 Loads inits/<ds>_s916.pt, forwards ``val`` episodes, and stores C[q,c,:, :S] for S in {2,3,4} and
 M in {7, 15} (T = 8 / 16) in $PROJ/params/cost_matrices_<ds>[_<tag>].npz (keys S<S>_M<M>).
-S = 3 uses T0. S = 2 / 4 use Tv when corpus_v/QC_PASS exists, otherwise temporary texts that are used
-only for this numerical check (marked in the file's metadata).
+S = 3 uses T0. S = 2 / 4 use the frozen Tv (corpus_v/QC_PASS) first and temporary texts only to complete a
+group (counts per source in the file's metadata). The export keeps going until every group that real Tv
+can fill from the ``val`` classes is full, so temporary texts are used only where Tv has no such class.
+Recorded exception (2026-12-12): the signed Tv has no four-stage class in any train or val split (the only
+S = 4 class is HMDB51 ``smoke``, test split), so S = 4 is checked with temporary four-sentence texts even
+after freezing. Those texts serve the numerical check and timing only, never training or evaluation, and
+test classes are never used to fill a group.
 """
 from __future__ import annotations
 
@@ -17,6 +22,18 @@ import json
 import os
 import sys
 from pathlib import Path
+
+
+def tv_reachable(tv_stages: dict, val_keys: list[str]) -> set[int]:
+    """Stage counts that real Tv can contribute from the val classes."""
+    return {len(tv_stages[k]) for k in val_keys}
+
+
+def export_done(buckets: dict, buckets_tv: dict, reachable: set[int], per_group: int) -> bool:
+    """Stop only when the T0 / temporary pools are full AND every Tv-reachable S = 2 / 4 pool is full."""
+    if not all(len(v) >= per_group for v in buckets.values()):
+        return False
+    return all(len(buckets_tv[S]) >= per_group for S in (2, 4) if S in reachable)
 
 
 def temp_corpus(t0, S):
@@ -48,7 +65,7 @@ def main():
     import torch
 
     from tapp import paths
-    from tapp.classnames import canonical_dataset
+    from tapp.classnames import CLASSNAMES, SPLIT_LABELS, canonical_dataset
     from tapp.config import base_config
     from tapp.corpus import load_corpus
     from tapp.data.episodes import load_manifest
@@ -69,6 +86,9 @@ def main():
     corpora = {3: t0}
     meta = {"dataset": ds, "init": cfg["init"], "checkpoint": args.checkpoint, "texts": {"3": "T0"}}
     tv = load_corpus(ds, "Tv") if tv_frozen else None
+    lo, hi = SPLIT_LABELS[ds]["val"]
+    reachable = tv_reachable(tv.stages, [CLASSNAMES[ds][i] for i in range(lo, hi + 1)]) if tv else set()
+    meta["tv_reachable_S_in_val"] = sorted(reachable)
     for S in (2, 4):
         corpora[S] = temp_corpus(t0, S)
         meta["texts"][str(S)] = "temporary"
@@ -96,8 +116,9 @@ def main():
                             dst = buckets_tv if S == "tv" else buckets
                             for q in range(cos.shape[0]):
                                 dst[s].append(cos[q, c, :, :s])
-                if all(len(v) >= args.per_group for v in buckets.values()):
+                if export_done(buckets, buckets_tv, reachable, args.per_group):
                     break
+            counts_ep = e + 1
             for S in buckets:
                 # real Tv matrices first (S = 2 / 4), temporary ones only to complete the group
                 lst = (buckets_tv[S] + buckets[S]) if S != 3 else buckets[S]
@@ -105,9 +126,12 @@ def main():
                 n_tv = min(len(buckets_tv[S]), args.per_group) if S != 3 else 0
                 n_kept = len(out[f"S{S}_M{M_}"])
                 counts[f"S{S}_M{M_}"] = {"T0": n_kept if S == 3 else 0, "Tv": n_tv,
-                                         "temporary": n_kept - n_tv if S != 3 else 0}
+                                         "temporary": n_kept - n_tv if S != 3 else 0, "episodes_used": counts_ep}
     if tv is not None:
         meta["texts"].update({"2": "Tv first, temporary to complete", "4": "Tv first, temporary to complete"})
+        if 4 not in reachable:
+            meta["texts"]["4"] = ("temporary (recorded exception: Tv has no four-stage class in the val split; "
+                                  "numerics / timing only, never training or evaluation)")
     meta["counts"] = counts  # how many matrices per group came from T0 / Tv / temporary numerics-only texts
     name = f"cost_matrices_{ds}" + (f"_{args.tag}" if args.tag else "")
     p = paths.params_dir() / f"{name}.npz"

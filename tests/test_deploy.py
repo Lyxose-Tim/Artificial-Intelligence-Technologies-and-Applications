@@ -65,3 +65,82 @@ def test_decisions_must_cover_every_anomaly():
     assert any("only 'keep'" in p for p in decision_problems(
         audit, dict(good, videos={"a": {"decision": "keep"}, "b": {"decision": "exclude"}})))
     assert any("dataset" in p for p in decision_problems(audit, dict(good, dataset="ssv2")))
+
+
+# ------------------------------------------------------------------ G1 fixes (2026-12-12 review)
+def test_export_waits_for_reachable_tv_groups():
+    from export_cost_matrices import export_done, tv_reachable
+
+    tv = {"a": [1, 2], "b": [1, 2, 3], "c": [1, 2, 3, 4]}
+    assert tv_reachable(tv, ["a", "b"]) == {2, 3}
+    full = {2: [0] * 5, 3: [0] * 5, 4: [0] * 5}
+    # temporary / T0 pools full but real Tv S=2 only 1 of 5: keep going (old rule stopped here)
+    assert not export_done(full, {2: [0], 3: [], 4: []}, {2, 3}, 5)
+    assert export_done(full, {2: [0] * 5, 3: [], 4: []}, {2, 3}, 5)  # S=4 unreachable in val: not awaited
+    assert not export_done({2: [0] * 5, 3: [0] * 4, 4: [0] * 5}, {2: [0] * 5, 3: [], 4: []}, {2}, 5)
+
+
+def test_signed_tv_has_no_four_stage_class_outside_test():
+    from tapp.classnames import CLASSNAMES, SPLIT_LABELS
+    from tapp.corpus import parse_corpus_dict
+    from tapp.fileio import read_yaml
+
+    snap = CODE / "corpus_snapshot" / "2026-12-12_signed" / "corpus_v"
+    for ds in ("hmdb51", "ssv2"):
+        tv = parse_corpus_dict(read_yaml(snap / f"classes_{ds}.yml"))
+        for split in ("train", "val"):
+            lo, hi = SPLIT_LABELS[ds][split]
+            assert all(len(tv[CLASSNAMES[ds][i]]) != 4 for i in range(lo, hi + 1)), (ds, split)
+
+
+def _fake_calib(proj):
+    import json
+
+    calib = {"train": {ds: {"B0": 0.5, "C": 0.6, "A-M": 0.6, "V1": 0.65, "B3": 0.55} for ds in ("ssv2", "hmdb51")},
+             "eval": {ds: {f"{f}_{k}": 0.15 for f in ("B0", "C") for k in ("T8", "T16", "r7a")}
+                      for ds in ("ssv2", "hmdb51")}}
+    (proj / "params").mkdir(exist_ok=True)
+    (proj / "params" / "calib.json").write_text(json.dumps(calib), encoding="utf-8")
+
+
+def test_budget_times_need_utc_offset():
+    import pytest
+
+    from budget import TimeError, parse_time, ts
+
+    with pytest.raises(TimeError):
+        parse_time("2026-12-20T23:59")
+    assert ts("2026-12-20T15:59Z") == ts("2026-12-20T23:59+08:00")
+
+
+def test_budget_first_batch_flows_from_comparison_to_simulation_and_submit(proj, monkeypatch):
+    import subprocess
+
+    import yaml
+
+    _fake_calib(proj)
+    env = dict(__import__("os").environ, TAPP_PROJ=str(proj), PYTHONUTF8="1")
+    py = sys.executable
+    t = ["--h0", "2026-12-13T08:00+08:00", "--submit", "2027-01-30T23:59+08:00"]
+    r = subprocess.run([py, "tools/budget.py", "--simulate", "--h0", "2026-12-13T08:00", "--submit", t[3]],
+                       cwd=CODE, env=env, capture_output=True, text=True)
+    assert r.returncode != 0 and "UTC offset" in r.stderr
+    r = subprocess.run([py, "tools/budget.py", "--compare-first-batch", *t], cwd=CODE, env=env,
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    choice = __import__("json").loads((proj / "reports" / "budget_first_batch.json").read_text())["choice"]
+    other = "B" if choice == "A" else "A"
+    r = subprocess.run([py, "tools/budget.py", "--simulate", *t, "--first-batch", other], cwd=CODE, env=env,
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "contradicts" in (r.stderr + r.stdout)
+    r = subprocess.run([py, "tools/budget.py", "--simulate", *t], cwd=CODE, env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert yaml.safe_load((proj / "params" / "schedule_meta.yaml").read_text())["first_batch"] == choice
+    assert f"first batch {choice}" in r.stdout and "E=10k feasible=True" in r.stdout
+    r = subprocess.run([py, "queue/submit.py", "--dry-run", "--first-batch", other], cwd=CODE, env=env,
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "differs" in (r.stderr + r.stdout)
+    # infeasible 10k (freeze before H0 + work) -> exit code 3
+    r = subprocess.run([py, "tools/budget.py", "--simulate", "--h0", "2026-12-13T08:00+08:00",
+                        "--submit", "2026-12-14T08:00+08:00"], cwd=CODE, env=env, capture_output=True, text=True)
+    assert r.returncode == 3 and "E=10k infeasible" in r.stdout

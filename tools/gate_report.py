@@ -60,10 +60,21 @@ def g1() -> list[str]:
     for ds in ("ssv2", "hmdb51"):
         p = paths.params_dir() / f"cost_matrices_{ds}.npz"
         md.append(f"- ② cost matrices {ds}: {'present' if p.exists() else 'MISSING'}")
+        if p.exists():
+            import json
+
+            import numpy as np
+
+            meta = json.loads(str(np.load(p)["meta"]))
+            md.append(f"  texts {meta.get('texts')}; Tv-reachable S in val {meta.get('tv_reachable_S_in_val')}")
+            for g, c in sorted(meta.get("counts", {}).items()):
+                md.append(f"  - {g}: {c}")
     kg = paths.params_dir() / "ot_grad.yaml"
     if kg.exists():
         md.append(f"- ③ K_grad = {read_yaml(kg)['k_grad']}")
         rep = read_json(paths.proj("reports", "numerics_kgrad.json"))
+        md.append(f"  reference_ok {rep.get('reference_ok')}; cells {rep.get('n_distinct_cells')}/"
+                  f"{rep.get('expected_cells')}; matrices {rep.get('n_matrices')}")
         md += ["", "| method | source | S | M | ref fail | K10 | K30 | K50 | K100 |", "|---|---|---|---|---|---|---|---|---|"]
         for c in rep["cells"]:
             md.append(f"| {c['method']} | {c['source']} | {c['S']} | {c['M']} | {c['ref_fail']} | "
@@ -71,7 +82,8 @@ def g1() -> list[str]:
     nr = paths.params_dir() / "numerics_report.json"
     if nr.exists():
         r = read_json(nr)
-        md += ["", f"- ④ numerics acceptance: {'PASS' if r['PASS'] else 'FAIL'} (K_grad {r['k_grad']})", "",
+        md += ["", f"- ④ numerics acceptance: {'PASS' if r['PASS'] else 'FAIL'} (K_grad {r['k_grad']}; cells "
+               f"{r.get('n_distinct_cells')}/{r.get('expected_cells')}; matrices {r.get('n_matrices')})", "",
                "| method | source | S | M | max dP | max dsem | grad rel | iters med/max | fwd+bwd s | pass |",
                "|---|---|---|---|---|---|---|---|---|---|"]
         for c in r["cells"]:
@@ -80,8 +92,18 @@ def g1() -> list[str]:
     cal = paths.params_dir() / "calib.json"
     if cal.exists():
         c = read_json(cal)
-        md += ["", f"- ⑤ calibration ({c['device']}): train s/episode {c['train']}", f"  eval s/episode {c['eval']}",
+        md += ["", f"- ⑤ calibration ({c.get('device')}): train s/episode {c['train']}", f"  eval s/episode {c['eval']}",
                f"  concurrency {c.get('concurrency')}"]
+    bs = paths.proj("reports", "budget_simulate.json")
+    if bs.exists():
+        b = read_json(bs)
+        md += ["", f"- ⑥ H0 {b.get('h0')}  submit {b.get('submit')}  freeze {b.get('freeze')}  first batch {b.get('first_batch')}"]
+        for E in ("E10000", "E20000"):
+            if E in b:
+                v = b[E]
+                md.append(f"  - {E}: ok={v['ok']} (train before freeze {v['c1_train_before_freeze']}, eval within 4 h "
+                          f"{v['c2_eval_within_4h']}, GPU hours {v['gpu_hours_needed']:.0f}/{v['gpu_hours_available']:.0f} "
+                          f"<= 80% {v['c3_gpu_hours']}); late {v['late_train_jobs']}")
     for f in ("budget_simulate.json", "budget_first_batch.json"):
         p = paths.proj("reports", f)
         if p.exists():

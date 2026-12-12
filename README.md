@@ -88,11 +88,12 @@ python tools/export_cost_matrices.py --dataset ssv2 && python tools/export_cost_
 python tools/numerics.py --select-kgrad      # -> params/ot_grad.yaml
 python tools/numerics.py --accept            # -> params/numerics_report.json，必须 PASS
 python calibrate.py --gpu 0                  # -> params/calib.json
-python tools/budget.py --simulate --h0 <G1 时刻> --submit <提交时刻>
-python tools/budget.py --compare-first-batch --h0 ... --submit ...
+# 时间必须带 UTC 偏移（如 2026-12-20T23:59+08:00）；H0 = G1 通过时刻（报告时用预计确认时刻，确认后用实际时刻重跑这两条）
+python tools/budget.py --compare-first-batch --h0 <H0> --submit <截止>   # 先比较首批 A/B
+python tools/budget.py --simulate --h0 <H0> --submit <截止>              # 自动沿用比较选定的首批；10k 不可行时退出码 3
 # 启动
 tmux new -d -s w0 'python queue/worker.py --gpu 0'; tmux new -d -s w1 'python queue/worker.py --gpu 1'
-python queue/submit.py --tiers standard [--first-batch B]
+python queue/submit.py --tiers standard   # 首批取 params/schedule_meta.yaml
 python queue/status.py --brief               # 每 30–60 分钟巡检
 # 结束
 python tools/summarize.py && python tools/plots.py --alignment --r6 --r7a --curves

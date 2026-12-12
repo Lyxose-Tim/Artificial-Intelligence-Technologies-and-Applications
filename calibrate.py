@@ -34,6 +34,12 @@ def variants():
 
 
 def four_stage_corpus(ds):
+    """Four-stage texts for timing V1 only (never training or evaluation).
+
+    Tv classes with S = 4 keep their Tv text; every other class gets T0's three sentences plus a fourth.
+    The signed Tv has no S = 4 class in the train split (only HMDB51 ``smoke``, test), so the timed train
+    episodes use the temporary texts throughout: recorded exception, same as export_cost_matrices.py.
+    """
     from tapp import paths
     from tapp.corpus import Corpus, load_corpus
 

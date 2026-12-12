@@ -2,7 +2,7 @@
 
     python queue/submit.py --tiers standard                 # 20 formal runs + tuning + evals
     python queue/submit.py --tiers standard priority_ext   # + seed 3407 / G0
-    python queue/submit.py --tiers standard --first-batch B
+    python queue/submit.py --tiers standard --first-batch B   # must match params/schedule_meta.yaml
     python queue/submit.py --only B0_ssv2_s916 --dry-run
     python queue/submit.py --cancel <id> [...]
 
@@ -20,14 +20,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tapp import jobqueue as Q  # noqa: E402
 from tapp import paths  # noqa: E402
-from tapp.fileio import write_yaml  # noqa: E402
+from tapp.fileio import read_yaml, write_yaml  # noqa: E402
 from tapp.registry import build_jobs  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tiers", nargs="+", default=["standard"], choices=["standard", "priority_ext", "other_ext"])
-    ap.add_argument("--first-batch", default="A", choices=["A", "B"])
+    ap.add_argument("--first-batch", default=None, choices=["A", "B"],
+                    help="default: first_batch of params/schedule_meta.yaml (written by budget.py --simulate)")
     ap.add_argument("--only", nargs="*", default=None, help="run ids to submit")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true")
@@ -39,7 +40,13 @@ def main():
         print(f"cancelled {len(args.cancel)} job(s)")
         return
 
-    jobs = build_jobs(tuple(args.tiers), args.first_batch)
+    meta_p = paths.params_dir() / "schedule_meta.yaml"
+    recorded = read_yaml(meta_p).get("first_batch") if meta_p.exists() else None
+    if args.first_batch and recorded and args.first_batch != recorded:
+        sys.exit(f"--first-batch {args.first_batch} differs from the simulated schedule ({recorded}, {meta_p})")
+    first_batch = args.first_batch or recorded or "A"
+    print(f"first batch: {first_batch}" + ("" if recorded else " (no schedule_meta.yaml: run budget.py --simulate)"))
+    jobs = build_jobs(tuple(args.tiers), first_batch)
     if args.only:
         jobs = [j for j in jobs if j["run_id"] in set(args.only)]
     existing = Q.load_jobs()
