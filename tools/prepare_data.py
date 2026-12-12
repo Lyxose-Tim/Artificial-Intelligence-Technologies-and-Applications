@@ -110,12 +110,16 @@ def cmd_unpack(args, droot: Path):
     print(f"{n} .avi files under {raw / 'videos'} (official description: 6,849 clips)")
 
 
+def raw_video_dir(args, droot: Path, ds: str) -> Path:
+    return Path(args.videos) if args.videos else droot / "raw" / ("videos" if ds == "hmdb51" else "ssv2_cmn_10k")
+
+
 def video_index(vdir: Path) -> dict[str, Path]:
     return {p.stem: p for p in vdir.rglob("*") if p.suffix.lower() in VIDEO_EXTS}
 
 
 def cmd_check_list(args, droot: Path, ds: str):
-    vids = video_index(Path(args.videos) if args.videos else droot / "raw" / "videos")
+    vids = video_index(raw_video_dir(args, droot, ds))
     lists = split_videos(ds, args.cmn)
     total = sum(len(v) for v in lists.values())
     missing = [n for rows in lists.values() for n, _ in rows if n not in vids]
@@ -131,6 +135,7 @@ def decode_video(video: str, out_dir: str, ext: str = "jpg") -> dict:
     """Decode every frame with OpenCV and write img_{:05d}.jpg (as tools/extract_frames.py)."""
     import cv2
 
+    cv2.setNumThreads(1)  # one decoder thread per worker process (--jobs processes in parallel)
     cap = cv2.VideoCapture(video)
     if not cap.isOpened():
         return {"video": video, "status": "open_failed", "decoded": 0}
@@ -160,7 +165,7 @@ def decode_video(video: str, out_dir: str, ext: str = "jpg") -> dict:
 
 
 def cmd_extract(args, droot: Path, ds: str):
-    vdir = Path(args.videos) if args.videos else (droot / "raw" / ("videos" if ds == "hmdb51" else "ssv2_cmn_10k"))
+    vdir = raw_video_dir(args, droot, ds)
     out = Path(args.out) if args.out else droot / "frames"
     status_dir = (Path(args.out) if args.out else droot) / ("_status" if args.out else "audit/decode")
     vids = video_index(vdir)
@@ -227,23 +232,26 @@ def cmd_annotate(args, droot: Path, ds: str):
 
 
 def cmd_audit(args, droot: Path, ds: str):
-    vdir = Path(args.videos) if args.videos else (droot / "raw" / ("videos" if ds == "hmdb51" else "ssv2_cmn_10k"))
+    from concurrent.futures import ThreadPoolExecutor
+
+    vdir = raw_video_dir(args, droot, ds)
     vids = video_index(vdir) if vdir.exists() else {}
     listed = {}
     if ds == "hmdb51":
         listed = {n: c for rows in hmdb_official_lists().values() for n, c, _ in rows}
+    rows_all = [(split, name) for split, rows in split_videos(ds, args.cmn).items() for name, _ in rows]
+    with ThreadPoolExecutor(max_workers=args.jobs) as ex:  # ffprobe subprocesses run in parallel
+        ffs = list(ex.map(lambda r: ffprobe_count(vids[r[1]]) if r[1] in vids else None, rows_all))
     items, anomalies = [], []
-    for split, rows in split_videos(ds, args.cmn).items():
-        for name, lab in rows:
-            ff = ffprobe_count(vids[name]) if name in vids else None
-            dec = decoded_count(droot / "frames" / name)
-            lst = listed.get(name)
-            rec = {"video": name, "split": split, "ffprobe": ff, "decoded": dec, "listed": lst}
-            counts = [c for c in (ff, dec, lst) if c is not None]
-            if dec == 0 or len(set(counts)) > 1:
-                rec["anomaly"] = "no_frames" if dec == 0 else "count_mismatch"
-                anomalies.append(rec)
-            items.append(rec)
+    for (split, name), ff in zip(rows_all, ffs):
+        dec = decoded_count(droot / "frames" / name)
+        lst = listed.get(name)
+        rec = {"video": name, "split": split, "ffprobe": ff, "decoded": dec, "listed": lst}
+        counts = [c for c in (ff, dec, lst) if c is not None]
+        if dec == 0 or len(set(counts)) > 1:
+            rec["anomaly"] = "no_frames" if dec == 0 else "count_mismatch"
+            anomalies.append(rec)
+        items.append(rec)
     rep = {"dataset": ds, "n_videos": len(items), "n_anomalies": len(anomalies), "ffprobe_available": bool(shutil.which("ffprobe")),
            "anomalies": anomalies, "items": items,
            "note": "lists are never rewritten automatically; the user records decisions in audit/decisions.yaml"}

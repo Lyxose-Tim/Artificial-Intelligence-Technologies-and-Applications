@@ -60,14 +60,18 @@ python -m pytest                                     # 单元测试（CPU）
 
 ## 服务器步骤（GPT 运维，§9.9；按 ①→⑥ 顺序）
 
+部署到 G0 的完整步骤（环境变量、代码检出、语料 `raw/`、CMN 清单、只读预检 `tools/server_preflight.py`、
+抽帧到 G0）见 **`DEPLOY_SERVER.md`**；下面是总览。
+
 ```bash
 cd $PROJ/code
-# 数据（§5.1-5.2）
-python tools/prepare_data.py --dataset hmdb51 --unpack --outer $PROJ/data/hmdb51/raw/hmdb51_org.rar
+python tools/server_preflight.py --expect-commit <commit>   # 必须 0 FAIL
+# 数据（§5.1-5.2）；HMDB51 视频已解压时跳过 --unpack
 python tools/prepare_data.py --dataset hmdb51 --check-list
-python tools/prepare_data.py --dataset hmdb51 --extract --jobs $(nproc)
-python tools/prepare_data.py --dataset ssv2   --extract --videos $PROJ/data/ssv2_small/raw/ssv2_cmn_10k
-for d in hmdb51 ssv2; do python tools/prepare_data.py --dataset $d --annotate --audit; done
+python tools/prepare_data.py --dataset ssv2   --check-list
+python tools/prepare_data.py --dataset hmdb51 --extract --jobs 18
+python tools/prepare_data.py --dataset ssv2   --extract --jobs 18
+for d in hmdb51 ssv2; do python tools/prepare_data.py --dataset $d --annotate --audit --jobs 18; done
 for d in hmdb51 ssv2; do python tools/make_episodes.py --dataset $d --all; done
 python tools/make_overlap.py --propose      # 用户确认后保存为 params/overlap.yaml（confirmed: true）
 python tools/make_episodes.py --r7b
