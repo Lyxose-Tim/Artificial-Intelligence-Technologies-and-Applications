@@ -245,8 +245,25 @@ def test_llm2_prompts_per_step():
     t0 = llm2_prompt(src, ["k"], "alt-t0")
     tv = llm2_prompt(src, ["k"], "alt-tv")
     assert "5-18" not in t0 and "close to the length" in t0 and "do not copy" in t0
+    assert "same level of generality" in t0 and "same level of generality" in tv
     assert "5-18 words per sentence is the recommended range" in tv and "close to the length" in tv
     assert '"Losing balance."' in t0 and t0.endswith('stages: ["Losing balance.", "Falling down."]')
     assert prompt_id("tv") == "prompt_v1" and prompt_id("alt-t0") != prompt_id("alt-tv")
     with pytest.raises(KeyError):
         llm2_prompt(src, ["k"], "tv")
+
+
+def test_redo_batch_supersedes_selected_classes_only():
+    from tapp.corpus_gen import merge_raw
+
+    ref = {"a": ["x y", "z w"], "b": ["p q", "r s"]}
+    first = {"file": "f00.json", "keys": ["a", "b"],
+             "reply_text": json.dumps({"a": {"stages": ["a1", "a2"]}, "b": {"stages": ["b1", "b2"]}})}
+    redo = {"file": "f90.json", "keys": ["b"], "redo": True, "redo_reason": "narrowed",
+            "reply_text": json.dumps({"b": {"stages": ["B1", "B2"]}})}
+    stages, problems, where, sup = merge_raw([redo, first], "llm2", ref)   # order does not matter
+    assert problems == [] and stages == {"a": ["a1", "a2"], "b": ["B1", "B2"]}
+    assert where == {"a": "f00.json", "b": "f90.json"} and sup == {"b": ["f00.json"]}
+    dup = dict(redo, redo=False)
+    _, problems, _, _ = merge_raw([first, dup], "llm2", ref)
+    assert any("not a redo batch" in p for p in problems)

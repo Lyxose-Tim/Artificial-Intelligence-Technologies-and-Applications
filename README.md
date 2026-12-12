@@ -132,10 +132,12 @@ python tools/summarize.py && python tools/plots.py --alignment --r6 --r7a --curv
   77 token 硬检查仍对加前缀的完整输入执行。Tᵥ′ 另与直接来源 Tᵥ 比较否定/方向/状态/顺序（`vs Tv:` 条目），
   并提示方向词顺序互换（如 right→left 改成 left→right）。
 * LLM-2（2026-12-12 用户决定）：本机 Qwen2.5-7B 的改写降为预实验并归档；正式 T₀′/Tᵥ′ 由 Claude Opus 5.5
-  子代理（medium，每批一个全新上下文）生成，与 LLM-1（GPT）属不同模型家族。改写提示词改为按步骤区分：
-  `prompt_v2_alt_t0` 取消 5–18 词限制、要求接近原句长度；`prompt_v2_alt_tv` 保留 5–18 词为建议范围、
-  接近 Tᵥ 原句长度；两者都要求每句换词改写、不得照抄。LLM-1 仍为 `prompt_v1`。导入时校验提示文件与
-  当前代码重建的提示逐字一致。
+  子代理（medium，每批一个全新上下文）生成，与 LLM-1（GPT）属不同模型家族。改写提示词按步骤区分，当前为
+  `prompt_v3_alt_t0`（不设 5–18 词，接近原句长度）与 `prompt_v3_alt_tv`（5–18 词为建议范围，接近 Tᵥ 原句长度）；
+  两者都要求每句换词改写、不得照抄，并保持与原句相同的概括程度（不换成更窄的词，不添加方式/力度等细节）。
+  v2（无概括程度规则）的产物因语义收窄被取代并归档，提示词保留为 `LLM2_PROMPTS_V2`。LLM-1 仍为 `prompt_v1`。
+  导入时校验提示文件与当前代码重建的提示逐字一致。个别类别可用 `gen_corpus.py --keys-file --batch-id` 导出重做批、
+  `import_web_corpus.py --redo-batches --redo-reason` 导入；被取代的来源记录在 YAML `_meta.superseded`。
 * 回复解析：重复 JSON 键、空句、非字符串、多余类别键都算错误。`gen_corpus.py` 先带 `seed=0` 请求，仅当服务因
   `seed` 参数拒绝时才不带 seed 重发，每次尝试记录 `seed_sent` / 回退原因 / 网络错误。
 * 校准：计时包装在每次测量后恢复（不会层层叠加）；`ot_forward_share` 只含求解器前向。并发测试检查两个子进程

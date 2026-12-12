@@ -7,7 +7,8 @@ LLM-2 prompts (2026-12-12, user decision): ``prompt_v2_alt_t0`` drops the 5-18 w
 paraphrases close to the original length (T0 sentences are often 2-4 words); ``prompt_v2_alt_tv`` keeps
 5-18 words as the recommended range, also close to the Tv sentence length. Both ask to reword every
 sentence. The env-doc prompt (``prompt_v1`` for LLM-2, ``LLM2_PROMPT_V1``) was used only in the archived
-Qwen pre-experiment.
+Qwen pre-experiment. ``prompt_v3_*`` (current) adds a same-generality rule after the user's review found narrowed
+meanings in the v2 output (kept as ``LLM2_PROMPTS_V2``; its corpus is archived as superseded).
 """
 from __future__ import annotations
 
@@ -52,7 +53,7 @@ _LLM2_TAIL = """Output JSON only: {{"<key>": {{"stages": ["...", ...]}}, ...}}
 
 {classes}"""
 
-LLM2_PROMPTS = {
+LLM2_PROMPTS_V2 = {  # 2026-12-12 first Opus run; superseded (narrowed word meanings, e.g. move -> slide)
     "alt-t0": _LLM2_HEAD + "Reword every sentence (do not copy it unchanged). Keep each paraphrase close to the length "
                            "of its original sentence,\nabout the same number of words, even when the original is very short.\n"
               + _LLM2_TAIL,
@@ -60,7 +61,21 @@ LLM2_PROMPTS = {
                            "of its original sentence;\n5-18 words per sentence is the recommended range.\n"
               + _LLM2_TAIL,
 }
-PROMPT_IDS = {"tv": PROMPT_ID, "alt-t0": "prompt_v2_alt_t0", "alt-tv": "prompt_v2_alt_tv"}
+
+_GENERALITY = ("Keep the same level of generality as the original: do not replace a word with a narrower or more\n"
+               "specific one (for example 'move' -> 'slide', 'drink' -> 'sip', 'seat' -> 'chair', 'push' -> 'shove'),\n"
+               "and do not add manner, force, speed or other detail the original does not state.\n"
+               "Prefer close synonyms and changes of sentence structure (word order, voice) over new verbs.\n")
+
+LLM2_PROMPTS = {
+    "alt-t0": _LLM2_HEAD + _GENERALITY + "Reword every sentence (do not copy it unchanged). Keep each paraphrase close "
+                                         "to the length of its original sentence,\nabout the same number of words, "
+                                         "even when the original is very short.\n" + _LLM2_TAIL,
+    "alt-tv": _LLM2_HEAD + _GENERALITY + "Reword every sentence (do not copy it unchanged). Keep each paraphrase close "
+                                         "to the length of its original sentence;\n5-18 words per sentence is the "
+                                         "recommended range.\n" + _LLM2_TAIL,
+}
+PROMPT_IDS = {"tv": PROMPT_ID, "alt-t0": "prompt_v3_alt_t0", "alt-tv": "prompt_v3_alt_tv"}
 
 
 def prompt_id(step: str) -> str:
@@ -185,10 +200,15 @@ def build_corpus_yaml(dataset: str, stages: dict[str, list[str]], meta: dict, wi
     return out
 
 
-def merge_raw(raw_files: list[dict], kind: str, ref: Optional[dict] = None) -> tuple[dict, list[str], dict]:
-    """raw_files: [{'batch', 'keys', 'reply_text', 'file'}] -> stages, problems, key->file."""
-    stages, problems, where = {}, [], {}
-    for rf in raw_files:
+def merge_raw(raw_files: list[dict], kind: str, ref: Optional[dict] = None) -> tuple[dict, list[str], dict, dict]:
+    """raw_files: [{'batch', 'keys', 'reply_text', 'file', 'redo'?}] -> stages, problems, key->file, superseded.
+
+    Redo batches (``redo: True``: a fresh conversation for selected classes after a semantic review) are
+    applied after the regular batches; for each of their keys the earlier source file is listed in
+    ``superseded`` (key -> [files]) and stays in raw/ as evidence.
+    """
+    stages, problems, where, superseded = {}, [], {}, {}
+    for rf in sorted(raw_files, key=lambda r: bool(r.get("redo"))):  # stable: regular batches first
         try:
             rep = extract_json(rf["reply_text"])
         except Exception as e:  # noqa: BLE001
@@ -198,6 +218,11 @@ def merge_raw(raw_files: list[dict], kind: str, ref: Optional[dict] = None) -> t
         problems += [f"{rf['file']}: {e}" for e in errs]
         for k in rf["keys"]:
             if k in rep and isinstance(rep[k], dict) and isinstance(rep[k].get("stages"), list):
+                if k in where:
+                    if not rf.get("redo"):
+                        problems.append(f"{rf['file']}: {k} already generated in {where[k]} (not a redo batch)")
+                        continue
+                    superseded.setdefault(k, []).append(where[k])
                 stages[k] = [str(s).strip() for s in rep[k]["stages"]]
                 where[k] = rf["file"]
-    return stages, problems, where
+    return stages, problems, where, superseded

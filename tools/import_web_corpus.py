@@ -43,6 +43,9 @@ def main():
     ap.add_argument("--path", default="web", choices=["web", "agent"],
                     help="web = pasted chat replies; agent = one fresh sub-agent conversation per batch")
     ap.add_argument("--effort", default=None, help="reasoning effort shown / requested, recorded as is")
+    ap.add_argument("--redo-batches", nargs="*", type=int, default=[],
+                    help="batch numbers that regenerate already generated classes (they replace those classes)")
+    ap.add_argument("--redo-reason", default=None, help="why the redo batches were generated (recorded)")
     args = ap.parse_args()
     ds = canonical_dataset(args.dataset)
     root = Path(args.root) if args.root else paths.proj_root()
@@ -77,6 +80,8 @@ def main():
                "prompt_id": prompt_id(args.step), "prompt": prompt_text,
                "reply_text": text, "product": args.product, "model": args.model_name, "date": args.date,
                "path": args.path, "effort": args.effort, "reply_file": src.name}
+        if int(b) in args.redo_batches:
+            rec.update(redo=True, redo_reason=args.redo_reason)
         out = root / "raw" / f"{ds}_{args.llm}_{args.step}_{b}.json"
         if out.exists() and out.resolve() == src.resolve():
             out = out.with_name(out.stem + ".record.json")  # keep the user's reply file untouched

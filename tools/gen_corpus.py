@@ -65,6 +65,9 @@ def main():
     ap.add_argument("--batch-size", type=int, default=12)
     ap.add_argument("--root", default=None)
     ap.add_argument("--dump-prompts", default=None, help="only write the batch prompts (web path)")
+    ap.add_argument("--keys-file", default=None,
+                    help="with --dump-prompts: one redo batch of these class keys (JSON list) instead of all batches")
+    ap.add_argument("--batch-id", type=int, default=None, help="with --keys-file: batch number of the redo batch")
     ap.add_argument("--max-retries", type=int, default=2)
     args = ap.parse_args()
     ds = canonical_dataset(args.dataset)
@@ -78,13 +81,20 @@ def main():
         ref = src.stages if hasattr(src, "stages") else src
         make = lambda ks: llm2_prompt(ref, ks, args.step)  # noqa: E731
     bl = batches(keys, args.batch_size)
+    ids = list(range(len(bl)))
+    if args.keys_file:
+        sel = json.loads(Path(args.keys_file).read_text(encoding="utf-8"))
+        unknown = [k for k in sel if k not in keys]
+        if unknown or not args.dump_prompts or args.batch_id is None or args.batch_id < len(bl):
+            sys.exit(f"--keys-file needs --dump-prompts and --batch-id >= {len(bl)}; unknown keys: {unknown}")
+        bl, ids = [sel], [args.batch_id]
 
     if args.dump_prompts:
         out = Path(args.dump_prompts)
         out.mkdir(parents=True, exist_ok=True)
-        for b, ks in enumerate(bl):
-            (out / f"{ds}_{args.step}_{b:02d}.txt").write_text(make(ks), encoding="utf-8")
-            (out / f"{ds}_{args.step}_{b:02d}.keys.json").write_text(json.dumps(ks, ensure_ascii=False), encoding="utf-8")
+        for b, ks in zip(ids, bl):
+            (out / f"{ds}_{args.step}_{b:02d}.txt").write_text(make(ks), encoding="utf-8", newline="\n")
+            (out / f"{ds}_{args.step}_{b:02d}.keys.json").write_text(json.dumps(ks, ensure_ascii=False), encoding="utf-8", newline="\n")
         print(f"{len(bl)} prompts written to {out}; paste each, save the full reply as raw/{ds}_<llm>_{args.step}_<batch>.json")
         return
 
@@ -136,10 +146,13 @@ def _load_tv(root: Path, ds: str):
 
 
 def finalize(root: Path, ds: str, step: str, llm: str, model: str, raws: list[dict], ref) -> None:
-    stages, problems, where = merge_raw(raws, "llm1" if ref is None else "llm2", ref)
+    stages, problems, where, superseded = merge_raw(raws, "llm1" if ref is None else "llm2", ref)
     meta = {"generator": llm, "model": model, "prompt_id": prompt_id(step), "date": dt.date.today().isoformat(),
             "method": raws[0].get("path", "api") if raws else None, "step": step,
             "raw_files": sorted({r["file"] for r in raws}), "raw_files_by_key": where, "problems": problems}
+    if superseded:
+        meta["superseded"] = superseded
+        meta["redo_reasons"] = {r["file"]: r.get("redo_reason") for r in raws if r.get("redo")}
     if problems:
         write_json(root / "raw" / f"{ds}_{llm}_{step}_problems.json", problems)
         print(f"{len(problems)} problem(s); fix the listed batches before writing the corpus:")
