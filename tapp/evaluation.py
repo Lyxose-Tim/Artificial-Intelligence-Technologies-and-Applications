@@ -66,12 +66,26 @@ def run_manifest(model, ds: EpisodeDataset, corpus: Corpus, spec, device, cache:
         if "ot_iters_max" in d:
             iters.append(d["ot_iters_max"])
             hits.append(d["ot_hit_max"])
+    if out_l["P"]:
+        out_l["P"] = pad_last(out_l["P"])
     res = {k: np.stack(v) for k, v in out_l.items() if v and k not in ("episode",)}
     res["episode"] = np.asarray(out_l["episode"])
     res["latency"] = np.asarray(lat)
     res["ot_iters"] = np.asarray(iters)
     res["ot_hit_max"] = np.asarray(hits)
     return res
+
+
+def pad_last(arrs: list[np.ndarray]) -> list[np.ndarray]:
+    """Zero-pad the stage axis (last) of per-episode P to a common width before stacking.
+
+    V1 episodes differ in S_max (max stages of the 5 sampled classes: 2, 3 or 4). Padding happens after
+    solving and scoring, so the padded columns never reach the solver, the score or the entropy
+    normalisation; consumers slice with ``n_stages`` of the class.
+    """
+    w = max(a.shape[-1] for a in arrs)
+    return [a if a.shape[-1] == w else np.concatenate(
+        [a, np.zeros(a.shape[:-1] + (w - a.shape[-1],), a.dtype)], -1) for a in arrs]
 
 
 def closed_metrics(res: dict) -> dict:
@@ -188,12 +202,14 @@ def eval_r6(cfg, run_dir, device):
     return out
 
 
-def _open_scores(res: dict, uses_P: bool) -> dict:
-    """Per query: MSP, predictive entropy, matching entropy (P of the predicted class)."""
+def _open_scores(res: dict, match_entropy: bool) -> dict:
+    """Per query: MSP, predictive entropy, and (V1 only, §8.1) matching entropy of the predicted class."""
     prob = M.softmax(res["fused"].astype(np.float64), -1)          # [N, Nq, n_way]
     pred = prob.argmax(-1)
     sc = {"msp": prob.max(-1), "pred_entropy": M.normalized_entropy(prob, -1), "pred": pred}
-    if uses_P and "P" in res and len(res["P"]):
+    if match_entropy:
+        if "P" not in res or not len(res["P"]):
+            raise ValueError("matching entropy requested but P was not kept")
         N, Nq = pred.shape
         H = np.zeros((N, Nq))
         for e in range(N):
@@ -204,39 +220,51 @@ def _open_scores(res: dict, uses_P: bool) -> dict:
     return sc
 
 
+# unknown score per signal (higher = more likely unknown); the accept score is its negative (§8.1)
+R7A_SIGNALS = {"MSP": lambda sc: -sc["msp"], "pred_entropy": lambda sc: sc["pred_entropy"],
+               "match_entropy": lambda sc: sc["match_entropy"]}
+
+
 def eval_r7a(cfg, run_dir, device):
     model, scfg = load_trained(cfg["source_run"], device, cfg.get("checkpoint", "best"))
     if scfg["score_layout"] == "legacy_transposed":
         raise ValueError("B0-T does not take part in R7 (§4.1)")
     spec = method_spec(scfg)
     corpus = load_corpus(scfg["dataset"], scfg["corpus"])
-    uses_P = scfg["alignment"] in ("fixed", "lga", "ot")
+    # §8.1 defines matching entropy for V1 only: its OT rows carry mass 1/M, so W = M*P is a conditional
+    # distribution. B0's shared window boundaries give uneven row mass (e.g. 7/9, 14/9 at M=7, S=3).
+    use_me = scfg.get("method") == "V1"
     cache: dict = {}
     allres = {}
     for split in ("r7a_val", "r7a_test"):
         res = run_manifest(model, _dataset(cfg, split), corpus, spec, device, cache, cfg["num_workers"],
-                           cfg["prefetch_factor"], keep_P=uses_P)
-        save_preds(run_dir, f"r7a_{split}", {k: v for k, v in res.items() if k != "P"})
-        allres[split] = (res, _open_scores(res, uses_P))
-    # thresholds fitted on r7a_val only
+                           cfg["prefetch_factor"], keep_P=use_me)
+        sc = _open_scores(res, use_me)
+        keep = dict(res)
+        keep.update({f"signal_{k}": v for k, v in sc.items() if k != "pred"})
+        save_preds(run_dir, f"r7a_{split}", keep)
+        allres[split] = (res, sc)
+    names = [n for n in R7A_SIGNALS if n != "match_entropy" or use_me]
+    # thresholds (95% known acceptance) fitted on r7a_val only, one per signal, on its accept score
     vres, vsc = allres["r7a_val"]
     vknown = vres["y"] >= 0
-    thr = {"msp": M.threshold_at_tpr(vsc["msp"][vknown], 0.95)}
+    thr = {n: M.threshold_at_tpr(-R7A_SIGNALS[n](vsc)[vknown], 0.95) for n in names}
     tres, tsc = allres["r7a_test"]
     y = tres["y"]
     known, unk = y >= 0, y < 0
     correct = tsc["pred"] == np.where(known, y, -99)
-    out = {"threshold_from": "r7a_val", "thresholds": thr}
-    signals = {"MSP": -tsc["msp"], "pred_entropy": tsc["pred_entropy"]}
-    if "match_entropy" in tsc:
-        signals["match_entropy"] = tsc["match_entropy"]
-    for name, unknown_score in signals.items():
+    out = {"threshold_from": "r7a_val", "thresholds": thr, "signals": names,
+           "note": "accept score = MSP, -pred_entropy, -match_entropy; AUROC with unknown as positive"}
+    ops = {}
+    for name in names:
+        unknown_score = R7A_SIGNALS[name](tsc)
         out[name] = {"auroc": M.auroc(unknown_score.ravel(), unk.ravel()),
                      "oscr": M.oscr(-unknown_score[known], correct[known], -unknown_score[unk])}
-    acc_msp = tsc["msp"] >= thr["msp"]
-    out["operating_point_msp"] = {"known_accept": float(acc_msp[known].mean()),
-                                  "unknown_reject": float((~acc_msp[unk]).mean()),
-                                  "ccr": float((acc_msp & correct)[known].mean())}
+        acc = -unknown_score >= thr[name]
+        ops[name] = {"known_accept": float(acc[known].mean()), "unknown_reject": float((~acc[unk]).mean()),
+                     "ccr": float((acc & correct)[known].mean())}
+    out["operating_point_msp"] = ops["MSP"]
+    out["operating_points"] = ops
     for b in ("vis", "sem", "fused"):
         p = tres[b].argmax(-1)
         out[f"known_acc_{b}"] = M.mean_ci(np.array([(p[e][known[e]] == y[e][known[e]]).mean()

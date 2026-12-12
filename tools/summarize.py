@@ -159,11 +159,13 @@ def table_r7(md, js):
         p = d / "metrics_r7a.json"
         if p.exists():
             r = read_json(p)
+            is_v1 = d.name[9:].startswith("V1_")
             for sig in ("MSP", "match_entropy", "pred_entropy"):
-                if sig in r:
+                if sig in r and (sig != "match_entropy" or is_v1):  # §8.1: matching entropy is V1 only
                     md.append(f"| {d.name[9:]} | {sig} | {r[sig]['auroc']:.4f} | {r[sig]['oscr']:.4f} | "
                               f"{r['known_acc_fused']['mean']:.2f} |")
-    md.append("")
+    md.append("\nThe 95%-known-acceptance operating point is fitted per signal on r7a_val "
+              "(metrics_r7a.json: operating_points); the table reports threshold-free AUROC / OSCR.\n")
 
 
 def appendix(md, js):

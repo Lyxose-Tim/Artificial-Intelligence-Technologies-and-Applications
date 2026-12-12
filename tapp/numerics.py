@@ -18,6 +18,31 @@ from .scoring.ot import OTConfig, solve, solve_reference
 
 FD_STEP = 1e-5
 K_CANDIDATES = (10, 30, 50, 100)
+SHAPES = tuple((S, M) for S in (2, 3, 4) for M in (7, 15))
+
+
+class NumericsInputError(ValueError):
+    """Real cost matrices are missing or too few for a formal step ③ / ④ run."""
+
+
+def ref_fail_ok(ok: torch.Tensor) -> bool:
+    """§4.4: a cell passes when at most 5% of its references fail (exactly 5% passes).
+
+    Integer comparison (20 * n_fail <= n_total), never a float ratio: 1/20 in FP32 is 0.05000000074.
+    """
+    n_total = int(ok.numel())
+    n_fail = int((~ok).sum().item())
+    return n_total > 0 and 20 * n_fail <= n_total
+
+
+def check_real(real: dict | None, n: int) -> None:
+    """Formal mode: every (S, M) group must exist and allow n draws without replacement."""
+    if real is None:
+        raise NumericsInputError("no real cost matrices")
+    bad = [f"S{S}_M{M}: {len(real.get(f'S{S}_M{M}', []))}" for S, M in SHAPES
+           if len(real.get(f"S{S}_M{M}", [])) < n]
+    if bad:
+        raise NumericsInputError(f"real cost-matrix groups missing or with fewer than {n} matrices: {bad}")
 
 
 def method_grid() -> list[tuple[str, OTConfig]]:
@@ -65,35 +90,41 @@ def rel_err(g: torch.Tensor, g_ref: torch.Tensor) -> torch.Tensor:
     return (g - g_ref).flatten(1).norm(dim=1) / g_ref.flatten(1).norm(dim=1).clamp_min(1e-300)
 
 
-def cell_iter(real: dict | None, n: int = 20, seed: int = 0):
-    """Yields (source, S, M, C[n,M,S]) for synthetic (a) and real (b) matrices."""
-    for S in (2, 3, 4):
-        for M in (7, 15):
-            yield "synthetic", S, M, synthetic(n, M, S, seed + 100 * S + M)
-            if real is not None:
-                key = f"S{S}_M{M}"
-                if key in real:
-                    arr = real[key]
-                    rng = np.random.default_rng(seed + S * 31 + M)
-                    idx = rng.choice(len(arr), size=min(n, len(arr)), replace=False)
-                    yield "real", S, M, torch.from_numpy(np.asarray(arr[idx], dtype=np.float64))
+def cell_iter(real: dict | None, n: int = 20, seed: int = 0, strict: bool = True):
+    """Yields (source, S, M, C[n,M,S]) for synthetic (a) and real (b) matrices.
+
+    ``strict`` (formal runs): every real group must hold >= n matrices (raises NumericsInputError);
+    with ``strict=False`` (tests only) missing groups are skipped and small groups are drawn whole.
+    """
+    if strict:
+        check_real(real, n)
+    for S, M in SHAPES:
+        yield "synthetic", S, M, synthetic(n, M, S, seed + 100 * S + M)
+        if real is not None:
+            key = f"S{S}_M{M}"
+            if key in real and len(real[key]):
+                arr = real[key]
+                rng = np.random.default_rng(seed + S * 31 + M)
+                idx = rng.choice(len(arr), size=min(n, len(arr)), replace=False)
+                yield "real", S, M, torch.from_numpy(np.asarray(arr[idx], dtype=np.float64))
 
 
-def select_kgrad(real: dict | None, device, n: int = 20, log=print) -> dict:
+def select_kgrad(real: dict | None, device, n: int = 20, log=print, strict: bool = True) -> dict:
     cells = []
     for name, cfg in method_grid():
-        for src, S, M, C in cell_iter(real, n):
+        for src, S, M, C in cell_iter(real, n, strict=strict):
             C = C.to(device)
             sem_r, P_r, g_r, ok = reference_grad(C, cfg)
             rec = {"method": name, "source": src, "S": S, "M": M, "n": int(C.shape[0]),
-                   "ref_fail": int((~ok).sum()), "ref_fail_frac": float((~ok).float().mean())}
+                   "ref_fail": int((~ok).sum()), "ref_fail_frac": int((~ok).sum()) / int(ok.numel()),
+                   "reference_ok": ref_fail_ok(ok)}
             for K in K_CANDIDATES:
                 _, _, g, _ = autograd_grad(C, replace(cfg, grad_iters=K))
                 e = rel_err(g, g_r)[ok]
                 rec[f"max_rel_err_K{K}"] = float(e.max()) if e.numel() else float("nan")
             cells.append(rec)
             log(rec)
-    ref_ok = all(c["ref_fail_frac"] <= 0.05 for c in cells)
+    ref_ok = all(c["reference_ok"] for c in cells)
     chosen = None
     for K in K_CANDIDATES:
         if all(c[f"max_rel_err_K{K}"] <= 0.01 for c in cells):
@@ -102,14 +133,21 @@ def select_kgrad(real: dict | None, device, n: int = 20, log=print) -> dict:
     return {"k_grad": chosen if chosen is not None else "full", "reference_ok": ref_ok,
             "rule": "smallest K in {10,30,50,100} with max relative gradient error <= 1% in every cell "
                     "(successful references only); any cell with > 5% reference failures -> step fails; "
-                    "none -> full unroll from f=g=0 (max 1000)", "cells": cells}
+                    "none -> full unroll from f=g=0 (max 1000)", "cells": cells, **coverage(cells, n)}
 
 
-def accept(real: dict | None, k_grad, device, n: int = 20, log=print) -> dict:
+def coverage(cells: list[dict], n: int) -> dict:
+    """Distinct (method, source, S, M) records and matrices checked (8 x 2 x 3 x 2 = 96 x n expected)."""
+    combos = {(c["method"], c["source"], c["S"], c["M"]) for c in cells}
+    return {"n_cells": len(cells), "n_distinct_cells": len(combos), "n_matrices": int(sum(c["n"] for c in cells)),
+            "expected_cells": len(method_grid()) * 2 * len(SHAPES), "n_per_cell": n}
+
+
+def accept(real: dict | None, k_grad, device, n: int = 20, log=print, strict: bool = True) -> dict:
     cells, ok_all = [], True
     for name, base in method_grid():
         cfg = replace(base, grad_iters=k_grad)
-        for src, S, M, C in cell_iter(real, n, seed=7):
+        for src, S, M, C in cell_iter(real, n, seed=7, strict=strict):
             C = C.to(device)
             sem_r, P_r, g_r, ok = reference_grad(C, base)
             sem, P, g, info = autograd_grad(C, cfg)
@@ -136,14 +174,17 @@ def accept(real: dict | None, k_grad, device, n: int = 20, log=print) -> dict:
                 torch.cuda.synchronize()
             dt = time.time() - t0
             passed = (dP <= 1e-7 and dsem <= 1e-7 and ge <= 0.01 and row < cfg.tol_row
-                      and (not cfg.strict_col or col < cfg.tol_col) and float((~ok).float().mean()) <= 0.05
+                      and (not cfg.strict_col or col < cfg.tol_col) and ref_fail_ok(ok)
                       and not info.hit_max)
-            rec = {"method": name, "source": src, "S": S, "M": M, "max_dP": dP, "max_dsem": dsem, "max_grad_rel": ge,
+            rec = {"method": name, "source": src, "S": S, "M": M, "n": int(C.shape[0]), "max_dP": dP, "max_dsem": dsem, "max_grad_rel": ge,
                    "row_res": row, "col_res": col, "ref_fail": int((~ok).sum()), "hit_max": info.hit_max,
                    "iters_min": int(min(iters)), "iters_median": float(np.median(iters)), "iters_max": int(max(iters)),
                    "episode_fwd_bwd_s": dt, "PASS": passed}
             ok_all &= passed
             cells.append(rec)
             log(rec)
-    return {"k_grad": k_grad, "PASS": ok_all, "cells": cells,
+    cov = coverage(cells, n)
+    if strict and cov["n_distinct_cells"] != cov["expected_cells"]:
+        ok_all = False
+    return {"k_grad": k_grad, "PASS": ok_all, "cells": cells, **cov,
             "thresholds": {"P": 1e-7, "sem": 1e-7, "grad_rel": 0.01, "row": 1e-9, "col_A-M": 1e-6}}

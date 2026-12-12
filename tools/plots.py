@@ -102,21 +102,32 @@ def r6(args):
 
 
 def r7a(args):
+    """ROC per run and signal from the saved per-query signals (MSP for all; matching entropy for V1)."""
     from sklearn.metrics import roc_curve
 
     plt = _plt()
-    from tapp.metrics import softmax
+    from tapp.metrics import normalized_entropy, softmax
 
-    fig, ax = plt.subplots(figsize=(4, 4))
+    fig, ax = plt.subplots(figsize=(4.5, 4.5))
+    style = {"MSP": "-", "match_entropy": "--", "pred_entropy": ":"}
     for d in sorted(paths.proj("runs").glob("eval-r7a_*")):
         p = d / "preds_r7a_r7a_test.npz"
         if not p.exists():
             continue
         z = np.load(p)
-        msp = softmax(z["fused"].astype(np.float64)).max(-1).ravel()
         unk = (z["y"] < 0).ravel()
-        fpr, tpr, _ = roc_curve(unk, -msp)
-        ax.plot(fpr, tpr, label=d.name[9:] + " MSP")
+        if "signal_msp" in z.files:
+            sig = {"MSP": -z["signal_msp"], "pred_entropy": z["signal_pred_entropy"]}
+            if "signal_match_entropy" in z.files:
+                sig["match_entropy"] = z["signal_match_entropy"]
+        else:  # files written before per-query signals were saved
+            prob = softmax(z["fused"].astype(np.float64))
+            sig = {"MSP": -prob.max(-1), "pred_entropy": normalized_entropy(prob, -1)}
+        for name, score in sig.items():
+            if name == "pred_entropy" and not args.supplementary:
+                continue
+            fpr, tpr, _ = roc_curve(unk, score.ravel())
+            ax.plot(fpr, tpr, style[name], label=f"{d.name[9:]} {name}")
     ax.plot([0, 1], [0, 1], "k:", lw=0.8)
     ax.set_xlabel("FPR (known flagged unknown)")
     ax.set_ylabel("TPR (unknown detected)")
@@ -151,6 +162,7 @@ def main():
     ap.add_argument("--alignment", action="store_true")
     ap.add_argument("--r6", action="store_true")
     ap.add_argument("--r7a", action="store_true")
+    ap.add_argument("--supplementary", action="store_true", help="R7-A: also plot predictive entropy")
     ap.add_argument("--curves", action="store_true")
     ap.add_argument("--gpu", type=int, default=0)
     args = ap.parse_args()

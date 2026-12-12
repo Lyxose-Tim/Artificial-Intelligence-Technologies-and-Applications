@@ -67,9 +67,21 @@ def _labels(dataset: str) -> dict:
     return {k: v.get("label", k) for k, v in raw.items() if isinstance(v, dict)}
 
 
+def _unique_pairs(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise ValueError(f"duplicate JSON key {k!r}")
+        out[k] = v
+    return out
+
+
 def extract_json(text: str) -> dict:
-    """Parse a reply that should be JSON only (tolerates a ```json fence)."""
-    t = text.strip()
+    """Parse a reply that should be JSON only (tolerates a ```json fence and a BOM).
+
+    Duplicate keys are an error (json.loads would silently keep the last one).
+    """
+    t = text.strip().lstrip("\ufeff").strip()
     m = re.search(r"```(?:json)?\s*(.*?)```", t, re.S)
     if m:
         t = m.group(1).strip()
@@ -78,7 +90,17 @@ def extract_json(text: str) -> dict:
         if i < 0 or j < 0:
             raise ValueError("no JSON object in reply")
         t = t[i: j + 1]
-    return json.loads(t)
+    obj = json.loads(t, object_pairs_hook=_unique_pairs)
+    if not isinstance(obj, dict):
+        raise ValueError("reply is not a JSON object")
+    return obj
+
+
+def _stage_errors(k: str, st) -> list[str]:
+    if not isinstance(st, list):
+        return [f"{k}: stages is not a list"]
+    bad = [i + 1 for i, x in enumerate(st) if not isinstance(x, str) or not x.strip()]
+    return [f"{k}: stage(s) {bad} empty or not text"] if bad else []
 
 
 def validate_llm1(reply: dict, keys: list[str]) -> list[str]:
@@ -90,8 +112,10 @@ def validate_llm1(reply: dict, keys: list[str]) -> list[str]:
         v = reply[k]
         st = v.get("stages") if isinstance(v, dict) else None
         n = v.get("n_stages") if isinstance(v, dict) else None
-        if not isinstance(st, list) or n not in (2, 3, 4) or len(st) != n:
-            errs.append(f"{k}: n_stages={n} stages={None if st is None else len(st)}")
+        if not isinstance(st, list) or type(n) is not int or n not in (2, 3, 4) or len(st) != n:
+            errs.append(f"{k}: n_stages={n!r} stages={None if not isinstance(st, list) else len(st)}")
+        else:
+            errs += _stage_errors(k, st)
     extra = set(reply) - set(keys)
     if extra:
         errs.append(f"unexpected keys {sorted(extra)[:3]}")
@@ -101,9 +125,15 @@ def validate_llm1(reply: dict, keys: list[str]) -> list[str]:
 def validate_llm2(reply: dict, ref: dict[str, list[str]], keys: list[str]) -> list[str]:
     errs = []
     for k in keys:
-        st = reply.get(k, {}).get("stages") if isinstance(reply.get(k), dict) else None
+        v = reply.get(k)
+        st = v.get("stages") if isinstance(v, dict) else None
         if not isinstance(st, list) or len(st) != len(ref[k]):
-            errs.append(f"{k}: stage count {None if st is None else len(st)} != {len(ref[k])}")
+            errs.append(f"{k}: stage count {None if not isinstance(st, list) else len(st)} != {len(ref[k])}")
+        else:
+            errs += _stage_errors(k, st)
+    extra = set(reply) - set(keys)
+    if extra:
+        errs.append(f"unexpected keys {sorted(extra)[:3]}")
     return errs
 
 

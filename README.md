@@ -114,7 +114,23 @@ python tools/summarize.py && python tools/plots.py --alignment --r6 --r7a --curv
 
 ## 与方案的实现说明
 
-* OSCR 的接受分数：MSP 取最大概率，熵类信号取负熵；匹配熵对所有基于 P 的方法都会计算，主表只报告方案规定的 V1。
-* 梯度相对误差定义为逐矩阵 ‖g−g_ref‖₂/‖g_ref‖₂，有限差分步长 1e-5。
-* `check_corpus.py` 的 CLIP 余弦复核使用原始 CLIP 文本编码器、逐句（不加 prompt 前缀）计算。
-* 校准中 Soft-DTW 的评测速度按 C 族计（只在排程模拟中使用）。
+* OSCR 的接受分数：MSP 取最大概率，熵类信号取负熵；AUROC 以未知为正类（−MSP 或熵）。匹配熵只对 V1 计算
+  （方案 §8.1；B0 的共享窗口边界使行质量不等于 1/M，W=MP 不是条件分布），表 5 也只为 V1 列出。
+  R7-A 的每查询 MSP、预测熵、（V1）匹配熵与补零后的 P 都存入 `preds_r7a_*.npz`；95% 已知接收率的工作点
+  对每个信号分别用 `r7a_val` 拟合阈值（`metrics_r7a.json: operating_points`）。
+* V1 各 episode 的最大阶段数不同（2/3/4），保存的 P 在求解与评分**之后**按最后一维补零再拼接；补零列不进入
+  求解器、评分或熵归一化，熵按预测类别的实际 S 切片。
+* 梯度相对误差定义为逐矩阵 ‖g−g_ref‖_F/‖g_ref‖_F（展平后二范数），FP64 中心差分步长 1e-5；每格取最坏样本。
+* 数值验收（第 ③④ 步）：参照失败比例按整数比较（20·n_fail ≤ n_total，恰好 5% 通过）；两套真实矩阵文件
+  必须都在、6 个形状分组非空，混合后每组可无放回抽足 `--n` 个，否则立即停止；报告写入
+  `n_distinct_cells / expected_cells (96) / n_matrices (1,920)` 与 `real_sources`。
+* `check_corpus.py`：CLIP 加载失败直接停止（不再跳过余弦复核）；`--no-clip`、单文件检查的报告不可签字。
+  报告记录检查时全部输入（六份 YAML、raw、T₀）的 sha256；`--sign` 要求六份齐全、无硬错误、CLIP 复核已跑、
+  输入哈希未变、`QC_review.md` 条目与报告一致且全部打勾。CLIP 余弦复核用原始 CLIP、逐句（不加 prompt 前缀），
+  77 token 硬检查仍对加前缀的完整输入执行。Tᵥ′ 另与直接来源 Tᵥ 比较否定/方向/状态/顺序（`vs Tv:` 条目），
+  并提示方向词顺序互换（如 right→left 改成 left→right）。
+* 回复解析：重复 JSON 键、空句、非字符串、多余类别键都算错误。`gen_corpus.py` 先带 `seed=0` 请求，仅当服务因
+  `seed` 参数拒绝时才不带 seed 重发，每次尝试记录 `seed_sent` / 回退原因 / 网络错误。
+* 校准：计时包装在每次测量后恢复（不会层层叠加）；`ot_forward_share` 只含求解器前向。并发测试检查两个子进程
+  都成功并完成指定 episode 数，否则记为失败、不放行打包。Soft-DTW（B3）的评测速度按 C 族代估，只用于排程；
+  B3 训练速度单独实测，表 3 用 B3 实际评测延迟。

@@ -8,7 +8,8 @@
     python tools/gen_corpus.py --dataset hmdb51 --llm llm2 --step alt-tv  # LLM-2 paraphrase of Tv
     python tools/gen_corpus.py --dataset hmdb51 --step tv --dump-prompts prompts/   # web path: prompts only
 
-temperature = 0, seed set when the service accepts it, JSON-only replies; a batch whose JSON fails to
+temperature = 0, seed = 0 sent first; only a request the service rejects *because of* 'seed' is resent
+without it (recorded per attempt: service.request.seed_sent / seed_fallback_reason); JSON-only replies; a batch whose JSON fails to
 parse or breaks a hard rule is retried at most twice (every attempt is saved). Output dir: --root
 (default $PROJ): raw/{ds}_{llm}_{step}_{batch}.json, corpus_v/classes_{ds}.yml, corpus_alt/{T0,Tv}_{ds}.yml.
 LLM-1 and LLM-2 must come from different model families (otherwise R6.3(c) is a cross-prompt test).
@@ -33,14 +34,27 @@ from tapp.corpus_gen import (PROMPT_ID, all_keys, batches, build_corpus_yaml, ex
 from tapp.fileio import read_yaml, write_json, write_yaml  # noqa: E402
 
 
+def _rejects_seed(e: Exception) -> bool:
+    """Only a request the service rejected because of the 'seed' parameter falls back to no seed."""
+    status = getattr(e, "status_code", None)
+    return (status in (400, 422) or isinstance(e, TypeError)) and "seed" in str(e).lower()
+
+
 def call_llm(client, model: str, prompt: str, seed: int = 0) -> tuple[str, dict]:
+    """temperature 0; seed sent first. Returns (text, request/response record)."""
     kw = dict(model=model, messages=[{"role": "user", "content": prompt}], temperature=0)
+    req = {"temperature": 0, "seed_requested": seed, "seed_sent": True, "seed_fallback_reason": None}
     try:
         r = client.chat.completions.create(seed=seed, **kw)
-    except Exception:  # some services reject 'seed'
+    except Exception as e:  # noqa: BLE001
+        if not _rejects_seed(e):
+            raise
+        req.update(seed_sent=False, seed_fallback_reason=f"{type(e).__name__}: {str(e)[:300]}")
         r = client.chat.completions.create(**kw)
     return r.choices[0].message.content, {"model": getattr(r, "model", model), "id": getattr(r, "id", None),
-                                          "system_fingerprint": getattr(r, "system_fingerprint", None)}
+                                          "system_fingerprint": getattr(r, "system_fingerprint", None),
+                                          "finish_reason": getattr(r.choices[0], "finish_reason", None),
+                                          "request": req}
 
 
 def main():
@@ -84,20 +98,29 @@ def main():
     for b, ks in enumerate(bl):
         prompt = make(ks)
         for attempt in range(args.max_retries + 1):
-            text, info = call_llm(client, model, prompt)
             f = raw_dir / f"{ds}_{args.llm}_{args.step}_{b:02d}_try{attempt}.json"
+            try:
+                text, info = call_llm(client, model, prompt)
+                call_error = None
+            except Exception as e:  # noqa: BLE001  (network / service error: recorded, counts as an attempt)
+                text, info, call_error = "", {}, f"{type(e).__name__}: {str(e)[:500]}"
             rec = {"dataset": ds, "llm": args.llm, "step": args.step, "batch": b, "attempt": attempt, "keys": ks,
                    "prompt_id": PROMPT_ID, "prompt": prompt, "reply_text": text, "model": model, "service": info,
                    "base_url": os.environ["LLM_BASE_URL"], "temperature": 0,
+                   "seed_sent": info.get("request", {}).get("seed_sent"), "call_error": call_error,
                    "date": dt.datetime.now().isoformat(timespec="seconds"), "path": "api"}
             write_json(f, rec)
-            try:
-                rep = extract_json(text)
-                errs = validate_llm1(rep, ks) if ref is None else validate_llm2(rep, ref, ks)
-            except Exception as e:  # noqa: BLE001
-                errs = [f"parse: {e}"]
+            if call_error:
+                errs = [f"call: {call_error}"]
+            else:
+                try:
+                    rep = extract_json(text)
+                    errs = validate_llm1(rep, ks) if ref is None else validate_llm2(rep, ref, ks)
+                except Exception as e:  # noqa: BLE001
+                    errs = [f"parse: {e}"]
             rec["file"] = f.name
-            print(f"batch {b} try {attempt}: {'OK' if not errs else errs[:3]}")
+            print(f"batch {b} try {attempt}: {'OK' if not errs else errs[:3]}"
+                  + ("" if rec["seed_sent"] in (True, None) else "  (seed rejected by the service; sent without seed)"))
             if not errs:
                 raws.append(rec)
                 break

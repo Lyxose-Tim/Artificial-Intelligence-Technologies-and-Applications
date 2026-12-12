@@ -14,6 +14,7 @@ with and without the text cache. Concurrency: total throughput of 1 vs 2 process
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import subprocess
@@ -62,15 +63,20 @@ def make_cfg(ds, key, k_grad):
     return cfg
 
 
+@contextlib.contextmanager
 def timed_ot():
-    """Wrap OT / DTW solvers to accumulate synchronised time."""
+    """Temporarily wrap the OT / Soft-DTW solvers to accumulate synchronised *forward* solver time.
+
+    The originals are restored on exit, so repeated measurements never stack wrappers. The backward pass
+    through the unrolled iterations is not included (``ot_forward_share`` = solver forward / whole episode).
+    """
     import torch
 
     import tapp.scoring.ot as ot_mod
     import tapp.scoring.sdtw as sd_mod
-    import tapp.scoring.semantic as sem
 
     acc = {"t": 0.0}
+    orig = (ot_mod.solve, sd_mod.sdtw_score)
 
     def wrap(f):
         def g(*a, **k):
@@ -82,11 +88,14 @@ def timed_ot():
                 torch.cuda.synchronize()
             acc["t"] += time.time() - t0
             return r
+        g.__wrapped__ = f
         return g
 
-    sem.ot_mod.solve = wrap(ot_mod.solve)
-    sem.sdtw_mod.sdtw_score = wrap(sd_mod.sdtw_score)
-    return acc
+    ot_mod.solve, sd_mod.sdtw_score = wrap(orig[0]), wrap(orig[1])
+    try:
+        yield acc
+    finally:
+        ot_mod.solve, sd_mod.sdtw_score = orig
 
 
 def measure_train(ds, key, n, k_grad, dev, num_workers):
@@ -109,33 +118,33 @@ def measure_train(ds, key, n, k_grad, dev, num_workers):
     lf = torch.nn.CrossEntropyLoss()
     m = load_manifest(paths.resolve(cfg["episodes"]["train"]))
     dset = EpisodeDataset(m, paths.frames_root(ds), paths.resolve(m["annotation"]), train_aug=True, count=n)
-    acc = timed_ot()
-    times, ot_times, iters = [], [], []
-    if dev.type == "cuda":
-        torch.cuda.reset_peak_memory_stats()
-    it = iter(make_loader(dset, num_workers, 2, pin_memory=dev.type == "cuda"))
-    for e in range(n):
+    with timed_ot() as acc:
+        times, ot_times, iters = [], [], []
         if dev.type == "cuda":
-            torch.cuda.synchronize()
-        t0 = time.time()
-        b = next(it)
-        acc["t"] = 0.0
-        o = episode_forward(model, b, corpus, spec, dev)
-        loss = lf(o["logits"], b["y"].to(dev))
-        opt.zero_grad(set_to_none=True)
-        loss.backward()
-        opt.step()
-        if dev.type == "cuda":
-            torch.cuda.synchronize()
-        if e >= 10:
-            times.append(time.time() - t0)
-            ot_times.append(acc["t"])
-            d = ot_diag(o["aux"])
-            if "ot_iters_max" in d:
-                iters.append(d["ot_iters_max"])
+            torch.cuda.reset_peak_memory_stats()
+        it = iter(make_loader(dset, num_workers, 2, pin_memory=dev.type == "cuda"))
+        for e in range(n):
+            if dev.type == "cuda":
+                torch.cuda.synchronize()
+            t0 = time.time()
+            b = next(it)
+            acc["t"] = 0.0
+            o = episode_forward(model, b, corpus, spec, dev)
+            loss = lf(o["logits"], b["y"].to(dev))
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            opt.step()
+            if dev.type == "cuda":
+                torch.cuda.synchronize()
+            if e >= 10:
+                times.append(time.time() - t0)
+                ot_times.append(acc["t"])
+                d = ot_diag(o["aux"])
+                if "ot_iters_max" in d:
+                    iters.append(d["ot_iters_max"])
     del model
     return {"s_per_episode": float(np.mean(times)), "s_std": float(np.std(times)),
-            "ot_share": float(np.sum(ot_times) / np.sum(times)),
+            "ot_forward_share": float(np.sum(ot_times) / np.sum(times)),
             "peak_memory_gb": torch.cuda.max_memory_allocated() / 2**30 if dev.type == "cuda" else 0.0,
             "ot_iters_mean": float(np.mean(iters)) if iters else None,
             "ot_iters_max": int(max(iters)) if iters else None, "n_timed": len(times)}
@@ -228,17 +237,34 @@ def main():
         n = min(args.n, 100)
         cmd = [sys.executable, __file__, "--gpu", str(args.gpu), "--n", str(n), "--throughput-only", ds,
                "--num-workers", str(max(1, args.num_workers // 2))]
-        t0 = time.time()
-        subprocess.run(cmd, check=True, capture_output=True)
-        one = time.time() - t0
-        t0 = time.time()
-        ps = [subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE) for _ in range(2)]
-        for p in ps:
-            p.wait()
-        two = time.time() - t0
-        ratio = (2 * n / two) / (n / one)
-        out["concurrency"] = {"one_process_s": one, "two_processes_s": two, "throughput_ratio": ratio,
-                              "packing_allowed": ratio >= 1.3}
+
+        def child_ok(rc, stdout, stderr):
+            try:
+                r = json.loads(stdout.strip().splitlines()[-1])
+            except Exception:  # noqa: BLE001
+                r = None
+            if rc != 0 or r is None or r.get("n_timed", 0) < n - 10:
+                tail = stderr.decode("utf-8", "replace")[-2000:] if isinstance(stderr, bytes) else str(stderr)[-2000:]
+                raise RuntimeError(f"concurrency child failed (rc={rc}, result={r}):\n{tail}")
+            return r
+
+        one = None
+        try:
+            t0 = time.time()
+            p1 = subprocess.run(cmd, capture_output=True, text=True)
+            one = time.time() - t0
+            child_ok(p1.returncode, p1.stdout, p1.stderr)
+            t0 = time.time()
+            ps = [subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) for _ in range(2)]
+            outs = [p.communicate() for p in ps]
+            two = time.time() - t0
+            for p, (so, se) in zip(ps, outs):
+                child_ok(p.returncode, so, se)
+            ratio = (2 * n / two) / (n / one)
+            out["concurrency"] = {"one_process_s": one, "two_processes_s": two, "throughput_ratio": ratio,
+                                  "packing_allowed": ratio >= 1.3}
+        except RuntimeError as e:  # a failed / OOM child means the test failed: never allow packing
+            out["concurrency"] = {"one_process_s": one, "error": str(e)[:2000], "packing_allowed": False}
         print("concurrency", out["concurrency"])
     write_json(paths.params_dir() / "calib.json", out)
     print("->", paths.params_dir() / "calib.json")
