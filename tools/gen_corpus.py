@@ -30,7 +30,7 @@ from tapp import paths  # noqa: E402
 from tapp.classnames import canonical_dataset  # noqa: E402
 from tapp.corpus import load_corpus, parse_corpus_dict  # noqa: E402
 from tapp.corpus_gen import (all_keys, batches, build_corpus_yaml, extract_json, llm1_prompt,  # noqa: E402
-                             llm2_prompt, merge_raw, prompt_id, validate_llm1, validate_llm2)
+                             llm2_prompt, llm2_repair_prompt, merge_raw, prompt_id, validate_llm1, validate_llm2)
 from tapp.fileio import read_yaml, write_json, write_yaml  # noqa: E402
 
 
@@ -67,7 +67,10 @@ def main():
     ap.add_argument("--dump-prompts", default=None, help="only write the batch prompts (web path)")
     ap.add_argument("--keys-file", default=None,
                     help="with --dump-prompts: one redo batch of these class keys (JSON list) instead of all batches")
-    ap.add_argument("--batch-id", type=int, default=None, help="with --keys-file: batch number of the redo batch")
+    ap.add_argument("--batch-id", type=int, default=None, help="with --keys-file / --repair-file: batch number")
+    ap.add_argument("--repair-file", default=None,
+                    help="with --dump-prompts (LLM-2 only): JSON {key: [stage numbers]} -> one stage-repair batch "
+                         "built from the current corpus_alt/ paraphrases (writes .txt, .keys.json, .fix.json)")
     ap.add_argument("--max-retries", type=int, default=2)
     args = ap.parse_args()
     ds = canonical_dataset(args.dataset)
@@ -88,6 +91,24 @@ def main():
         if unknown or not args.dump_prompts or args.batch_id is None or args.batch_id < len(bl):
             sys.exit(f"--keys-file needs --dump-prompts and --batch-id >= {len(bl)}; unknown keys: {unknown}")
         bl, ids = [sel], [args.batch_id]
+    if args.repair_file:
+        fix = json.loads(Path(args.repair_file).read_text(encoding="utf-8"))
+        if args.step == "tv" or not args.dump_prompts or args.batch_id is None or args.batch_id < len(bl):
+            sys.exit(f"--repair-file needs an LLM-2 step, --dump-prompts and --batch-id >= {len(bl)}")
+        cur = parse_corpus_dict(read_yaml(root / "corpus_alt" / f"{'T0' if args.step == 'alt-t0' else 'Tv'}_{ds}.yml"))
+        unknown = [k for k in fix if k not in keys]
+        if unknown:
+            sys.exit(f"unknown keys: {unknown}")
+        before = {k: cur[k] for k in fix}
+        out = Path(args.dump_prompts)
+        out.mkdir(parents=True, exist_ok=True)
+        stem = out / f"{ds}_{args.step}_{args.batch_id:02d}"
+        stem.with_suffix(".txt").write_text(llm2_repair_prompt(ref, before, fix, args.step), encoding="utf-8", newline="\n")
+        stem.with_suffix(".keys.json").write_text(json.dumps(list(fix), ensure_ascii=False), encoding="utf-8", newline="\n")
+        stem.with_suffix(".fix.json").write_text(json.dumps({"fix": fix, "before": before}, ensure_ascii=False, indent=1),
+                                                 encoding="utf-8", newline="\n")
+        print(f"repair prompt written: {stem}.txt ({len(fix)} classes)")
+        return
 
     if args.dump_prompts:
         out = Path(args.dump_prompts)
@@ -153,6 +174,8 @@ def finalize(root: Path, ds: str, step: str, llm: str, model: str, raws: list[di
     if superseded:
         meta["superseded"] = superseded
         meta["redo_reasons"] = {r["file"]: r.get("redo_reason") for r in raws if r.get("redo")}
+        meta["repairs"] = {r["file"]: {"fix": r["repair"]["fix"], "reason": r.get("repair_reason")}
+                           for r in raws if r.get("repair")}
     if problems:
         write_json(root / "raw" / f"{ds}_{llm}_{step}_problems.json", problems)
         print(f"{len(problems)} problem(s); fix the listed batches before writing the corpus:")

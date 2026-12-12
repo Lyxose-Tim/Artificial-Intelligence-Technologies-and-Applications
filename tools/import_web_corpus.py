@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tapp import paths  # noqa: E402
 from tapp.classnames import canonical_dataset  # noqa: E402
 from tapp.corpus import load_corpus  # noqa: E402
-from tapp.corpus_gen import llm2_prompt, llm1_prompt, prompt_id  # noqa: E402
+from tapp.corpus_gen import llm2_prompt, llm2_repair_prompt, llm1_prompt, prompt_id, repair_prompt_id  # noqa: E402
 from tapp.fileio import write_json  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -46,6 +46,8 @@ def main():
     ap.add_argument("--redo-batches", nargs="*", type=int, default=[],
                     help="batch numbers that regenerate already generated classes (they replace those classes)")
     ap.add_argument("--redo-reason", default=None, help="why the redo batches were generated (recorded)")
+    ap.add_argument("--repair-reason", default=None,
+                    help="why the stage-repair batches (prompts with a .fix.json) were generated (recorded)")
     args = ap.parse_args()
     ds = canonical_dataset(args.dataset)
     root = Path(args.root) if args.root else paths.proj_root()
@@ -72,16 +74,26 @@ def main():
         except json.JSONDecodeError:
             pass
         prompt_text = (pdir / kf.name.replace(".keys.json", ".txt")).read_text(encoding="utf-8")
-        expected = llm1_prompt(ds, keys) if args.step == "tv" else llm2_prompt(ref, keys, args.step)
+        fixf = pdir / kf.name.replace(".keys.json", ".fix.json")
+        repair = json.loads(fixf.read_text(encoding="utf-8")) if fixf.exists() else None
+        if repair is not None:
+            if args.step == "tv" or not args.repair_reason or list(repair["fix"]) != keys:
+                sys.exit(f"batch {b}: stage repair needs an LLM-2 step, --repair-reason and matching keys")
+            expected, pid = llm2_repair_prompt(ref, repair["before"], repair["fix"], args.step), repair_prompt_id(args.step)
+        else:
+            expected = llm1_prompt(ds, keys) if args.step == "tv" else llm2_prompt(ref, keys, args.step)
+            pid = prompt_id(args.step)
         if prompt_text != expected:
             sys.exit(f"batch {b}: {kf.name.replace('.keys.json', '.txt')} differs from the checkout's "
-                     f"{prompt_id(args.step)} prompt; re-export with gen_corpus.py --dump-prompts")
+                     f"{pid} prompt; re-export with gen_corpus.py --dump-prompts")
         rec = {"dataset": ds, "llm": args.llm, "step": args.step, "batch": int(b), "keys": keys,
-               "prompt_id": prompt_id(args.step), "prompt": prompt_text,
+               "prompt_id": pid, "prompt": prompt_text,
                "reply_text": text, "product": args.product, "model": args.model_name, "date": args.date,
                "path": args.path, "effort": args.effort, "reply_file": src.name}
         if int(b) in args.redo_batches:
             rec.update(redo=True, redo_reason=args.redo_reason)
+        if repair is not None:
+            rec.update(repair=repair, repair_reason=args.repair_reason)
         out = root / "raw" / f"{ds}_{args.llm}_{args.step}_{b}.json"
         if out.exists() and out.resolve() == src.resolve():
             out = out.with_name(out.stem + ".record.json")  # keep the user's reply file untouched

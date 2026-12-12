@@ -132,13 +132,13 @@ python tools/summarize.py && python tools/plots.py --alignment --r6 --r7a --curv
   77 token 硬检查仍对加前缀的完整输入执行。Tᵥ′ 另与直接来源 Tᵥ 比较否定/方向/状态/顺序（`vs Tv:` 条目），
   并提示方向词顺序互换（如 right→left 改成 left→right）。
 * LLM-2（2026-12-12 用户决定）：本机 Qwen2.5-7B 的改写降为预实验并归档；正式 T₀′/Tᵥ′ 由 Claude Opus 5.5
-  子代理（medium，每批一个全新上下文）生成，与 LLM-1（GPT）属不同模型家族。改写提示词按步骤区分，当前为
-  `prompt_v4_alt_t0`（不设 5–18 词，接近原句长度）与 `prompt_v4_alt_tv`（5–18 词为建议范围，接近 Tᵥ 原句长度）；
-  v4 以用户给出的措辞为主体：自然地道的英语、保持语义与概括程度、保留最准确的原词、避免强行换词/倒装/
-  不必要的被动，语义忠实与自然优先于表面差异；另加"原句不寻常或不精确时照其所说改写，不纠正"，
-  以及收窄示例（move→slide、throw→toss、push→shove、grasp→grab；无示例的草稿试跑仍出现这些收窄，已归档）。
-  v2（语义收窄）与 v3（"相同概括程度"规则过度约束，出现生硬被动与前置短语）的产物均被取代并归档，
-  提示词保留为 `LLM2_PROMPTS_V2` / `LLM2_PROMPTS_V3`。LLM-1 仍为 `prompt_v1`。
+  子代理（medium，每批一个全新上下文）生成，与 LLM-1（GPT）属不同模型家族。正式改写为 `prompt_v2_alt_t0`
+  （不设 5–18 词，接近原句长度）与 `prompt_v2_alt_tv`（5–18 词为建议范围，接近 Tᵥ 原句长度）的产物：v3（相同概括程度
+  规则，过度约束）与 v4（用户措辞）被用户否决后恢复 v2，提示词保留为 `LLM2_PROMPTS_V3` / `LLM2_PROMPTS_V4`。
+  复核点名的阶段用逐句修复：`gen_corpus.py --repair-file fix.json --batch-id 91 --dump-prompts` 按
+  `{类名: [阶段号]}` 导出修复提示（`repair_v1_*`，展示原句与当前改写，只重写所列阶段、其余逐字照抄）与 `.fix.json`；
+  `import_web_corpus.py --repair-reason` 导入，`merge_raw` 与 `v5_check.py` 核对修复前状态一致且只有所列阶段改变。
+  LLM-1 仍为 `prompt_v1`。
   导入时校验提示文件与当前代码重建的提示逐字一致。个别类别可用 `gen_corpus.py --keys-file --batch-id` 导出重做批、
   `import_web_corpus.py --redo-batches --redo-reason` 导入；被取代的来源记录在 YAML `_meta.superseded`。
 * 回复解析：重复 JSON 键、空句、非字符串、多余类别键都算错误。`gen_corpus.py` 先带 `seed=0` 请求，仅当服务因

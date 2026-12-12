@@ -239,23 +239,46 @@ def test_direction_order_swap_is_flagged_against_direct_source():
 
 
 def test_llm2_prompts_per_step():
-    from tapp.corpus_gen import llm2_prompt, prompt_id
+    from tapp.corpus_gen import LLM2_PROMPTS, LLM2_PROMPTS_V2, llm2_prompt, prompt_id
 
     src = {"k": ["Losing balance.", "Falling down."]}
     t0 = llm2_prompt(src, ["k"], "alt-t0")
     tv = llm2_prompt(src, ["k"], "alt-tv")
-    assert "5-18" not in t0 and "roughly the length" in t0 and "without copying it verbatim" in t0
-    for p in (t0, tv):
-        assert "level of generality" in p and "natural, idiomatic English" in p
-        assert "unnecessary passive constructions" in p and "do not correct it" in p
-        assert "'move' into 'slide'" in p and "word order, voice" not in p
-        assert "Prioritize semantic fidelity and naturalness" in p
-    assert "5-18 words per sentence is the recommended range" in tv and "roughly the length" in tv
+    assert LLM2_PROMPTS is LLM2_PROMPTS_V2          # v2 restored as the formal prompt (user, 2026-12-12)
+    assert "5-18" not in t0 and "close to the length" in t0 and "do not copy" in t0
+    assert "5-18 words per sentence is the recommended range" in tv and "close to the length" in tv
+    assert "level of generality" not in t0 + tv
     assert '"Losing balance."' in t0 and t0.endswith('stages: ["Losing balance.", "Falling down."]')
-    assert prompt_id("tv") == "prompt_v1" and prompt_id("alt-t0") == "prompt_v4_alt_t0"
-    assert prompt_id("alt-tv") == "prompt_v4_alt_tv"
+    assert prompt_id("tv") == "prompt_v1" and prompt_id("alt-t0") == "prompt_v2_alt_t0"
+    assert prompt_id("alt-tv") == "prompt_v2_alt_tv"
     with pytest.raises(KeyError):
         llm2_prompt(src, ["k"], "tv")
+
+
+def test_stage_repair_prompt_and_merge():
+    from tapp.corpus_gen import llm2_repair_prompt, merge_raw, repair_prompt_id
+
+    ref = {"a": ["Raise the hand.", "Move it back and forth."], "b": ["p q", "r s"]}
+    before = {"a": ["Lift the hand.", "Swing it side to side."]}
+    p = llm2_repair_prompt(ref, before, {"a": [2]}, "alt-tv")
+    assert 'rewrite stages: [2]' in p and '"Swing it side to side."' in p and "5-18 words" in p
+    assert "Copy every other stage" in p and "5-18" not in llm2_repair_prompt(ref, before, {"a": [2]}, "alt-t0")
+    assert repair_prompt_id("alt-t0") == "repair_v1_alt_t0"
+    first = {"file": "f00.json", "batch": 0, "keys": ["a", "b"],
+             "reply_text": json.dumps({"a": {"stages": before["a"]}, "b": {"stages": ["b1", "b2"]}})}
+    fix = {"file": "f91.json", "batch": 91, "keys": ["a"], "repair": {"fix": {"a": [2]}, "before": before},
+           "reply_text": json.dumps({"a": {"stages": ["Lift the hand.", "Move it to and fro."]}})}
+    stages, problems, where, sup = merge_raw([fix, first], "llm2", ref)
+    assert problems == [] and stages["a"] == ["Lift the hand.", "Move it to and fro."]
+    assert stages["b"] == ["b1", "b2"] and where["a"] == "f91.json" and sup == {"a": ["f00.json"]}
+    # a stage that was not listed must not change
+    bad = dict(fix, reply_text=json.dumps({"a": {"stages": ["Raise the hand.", "Move it to and fro."]}}))
+    stages, problems, _, _ = merge_raw([first, bad], "llm2", ref)
+    assert any("stage(s) [1] changed but not listed" in x for x in problems) and stages["a"] == before["a"]
+    # 'before' must be the current merged state
+    stale = dict(fix, repair={"fix": {"a": [2]}, "before": {"a": ["old", "older"]}})
+    _, problems, _, _ = merge_raw([first, stale], "llm2", ref)
+    assert any("'before' differs" in x for x in problems)
 
 
 def test_redo_batch_supersedes_selected_classes_only():

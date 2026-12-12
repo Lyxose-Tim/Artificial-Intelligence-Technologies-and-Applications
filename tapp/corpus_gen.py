@@ -7,10 +7,11 @@ LLM-2 prompts (2026-12-12, user decision): ``prompt_v2_alt_t0`` drops the 5-18 w
 paraphrases close to the original length (T0 sentences are often 2-4 words); ``prompt_v2_alt_tv`` keeps
 5-18 words as the recommended range, also close to the Tv sentence length. Both ask to reword every
 sentence. The env-doc prompt (``prompt_v1`` for LLM-2, ``LLM2_PROMPT_V1``) was used only in the archived
-Qwen pre-experiment. ``prompt_v3_*`` added a same-generality rule after the user's review found narrowed
-meanings in the v2 output (kept as ``LLM2_PROMPTS_V2``); v3 over-constrained the wording (forced passives,
-fronted phrases) and is kept as ``LLM2_PROMPTS_V3``. ``prompt_v4_*`` (current, user-supplied wording) puts
-semantic fidelity and natural English first. Superseded runs are archived.
+Qwen pre-experiment. ``prompt_v3_*`` (same-generality rule; over-constrained: forced passives, fronted
+phrases) and ``prompt_v4_*`` (user wording; still narrowed or drifted) were tried and rejected by the user, who
+restored the v2 output as the formal LLM-2 corpus (kept as ``LLM2_PROMPTS_V3`` / ``LLM2_PROMPTS_V4``).
+Stages the user flags in review are fixed one by one with ``llm2_repair_prompt`` (``repair_v1_*``): only the
+listed stages may change, every other stage must be copied unchanged (checked in ``merge_raw``).
 """
 from __future__ import annotations
 
@@ -55,7 +56,7 @@ _LLM2_TAIL = """Output JSON only: {{"<key>": {{"stages": ["...", ...]}}, ...}}
 
 {classes}"""
 
-LLM2_PROMPTS_V2 = {  # 2026-12-12 first Opus run; superseded (narrowed word meanings, e.g. move -> slide)
+LLM2_PROMPTS_V2 = {  # 2026-12-12 first Opus run; the formal LLM-2 prompt (flagged stages repaired, see below)
     "alt-t0": _LLM2_HEAD + "Reword every sentence (do not copy it unchanged). Keep each paraphrase close to the length "
                            "of its original sentence,\nabout the same number of words, even when the original is very short.\n"
               + _LLM2_TAIL,
@@ -69,7 +70,7 @@ _GENERALITY = ("Keep the same level of generality as the original: do not replac
                "and do not add manner, force, speed or other detail the original does not state.\n"
                "Prefer close synonyms and changes of sentence structure (word order, voice) over new verbs.\n")
 
-LLM2_PROMPTS_V3 = {  # superseded: over-constrained, produced forced passives / fronted phrases
+LLM2_PROMPTS_V3 = {  # rejected: over-constrained, produced forced passives / fronted phrases
     "alt-t0": _LLM2_HEAD + _GENERALITY + "Reword every sentence (do not copy it unchanged). Keep each paraphrase close "
                                          "to the length of its original sentence,\nabout the same number of words, "
                                          "even when the original is very short.\n" + _LLM2_TAIL,
@@ -109,17 +110,47 @@ of surface-level difference.
 
 """ + _LLM2_TAIL
 
-LLM2_PROMPTS = {
+LLM2_PROMPTS_V4 = {  # rejected by the user (2026-12-12); archived run
     "alt-t0": _V4_BODY + "Keep each paraphrase roughly the length of its original sentence, even when it is very short.\n"
               + _V4_TAIL,
     "alt-tv": _V4_BODY + "Keep each paraphrase roughly the length of its original sentence;\n"
                          "5-18 words per sentence is the recommended range.\n" + _V4_TAIL,
 }
-PROMPT_IDS = {"tv": PROMPT_ID, "alt-t0": "prompt_v4_alt_t0", "alt-tv": "prompt_v4_alt_tv"}
+LLM2_PROMPTS = LLM2_PROMPTS_V2
+PROMPT_IDS = {"tv": PROMPT_ID, "alt-t0": "prompt_v2_alt_t0", "alt-tv": "prompt_v2_alt_tv"}
+
+# Stage-level repair of paraphrases flagged in the human review (2026-12-12, user decision): the whole class is
+# shown for context, only the listed stages are rewritten, the rest must be copied unchanged.
+REPAIR_PROMPT_IDS = {"alt-t0": "repair_v1_alt_t0", "alt-tv": "repair_v1_alt_tv"}
+_REPAIR = """Some paraphrases below were rejected in a human review because they do not keep the meaning or the
+level of generality of the original sentence (for example, a narrower or more specific word, or an added or
+dropped detail).
+For each class you get the original stage sentences, the current paraphrases, and the stage numbers to rewrite.
+Rewrite only those stages: paraphrase the original sentence again in natural English. Keep its meaning, its
+level of generality, negations, failure/pretending states, directions and object names. Do not add or remove
+objects, actions or details. Reword the sentence (do not copy it unchanged) and keep it close to the length of
+the original{length}.
+Copy every other stage of the current paraphrase exactly, character for character.
+Output JSON only, with all stages of each class in order: {{"<key>": {{"stages": ["...", ...]}}, ...}}
+
+{classes}"""
+_REPAIR_LENGTH = {"alt-t0": "", "alt-tv": "; 5-18 words per sentence is the recommended range"}
 
 
 def prompt_id(step: str) -> str:
     return PROMPT_IDS[step]
+
+
+def repair_prompt_id(step: str) -> str:
+    return REPAIR_PROMPT_IDS[step]
+
+
+def llm2_repair_prompt(src: dict[str, list[str]], before: dict[str, list[str]], fix: dict[str, list[int]],
+                       step: str) -> str:
+    """fix: key -> 1-based stage numbers to rewrite; before: the current paraphrase of each key."""
+    lines = [f'- key: "{k}" | original: {json.dumps(src[k], ensure_ascii=False)} | current: '
+             f'{json.dumps(before[k], ensure_ascii=False)} | rewrite stages: {json.dumps(fix[k])}' for k in fix]
+    return _REPAIR.format(length=_REPAIR_LENGTH[step], classes="\n".join(lines))
 
 
 def batches(keys: list[str], size: int = 12) -> list[list[str]]:
@@ -241,14 +272,17 @@ def build_corpus_yaml(dataset: str, stages: dict[str, list[str]], meta: dict, wi
 
 
 def merge_raw(raw_files: list[dict], kind: str, ref: Optional[dict] = None) -> tuple[dict, list[str], dict, dict]:
-    """raw_files: [{'batch', 'keys', 'reply_text', 'file', 'redo'?}] -> stages, problems, key->file, superseded.
+    """raw_files: [{'batch', 'keys', 'reply_text', 'file', 'redo'?, 'repair'?}] -> stages, problems, key->file, superseded.
 
     Redo batches (``redo: True``: a fresh conversation for selected classes after a semantic review) are
     applied after the regular batches; for each of their keys the earlier source file is listed in
     ``superseded`` (key -> [files]) and stays in raw/ as evidence.
+    Repair batches (``repair: {'fix': key -> [stage numbers], 'before': key -> stages}``) come last, in batch
+    order: ``before`` must equal the merged stages so far, and only the listed stages may differ in the reply.
     """
     stages, problems, where, superseded = {}, [], {}, {}
-    for rf in sorted(raw_files, key=lambda r: bool(r.get("redo"))):  # stable: regular batches first
+    order = lambda r: (2 if r.get("repair") else 1 if r.get("redo") else 0, int(r.get("batch", 0)))  # noqa: E731
+    for rf in sorted(raw_files, key=order):
         try:
             rep = extract_json(rf["reply_text"])
         except Exception as e:  # noqa: BLE001
@@ -256,13 +290,40 @@ def merge_raw(raw_files: list[dict], kind: str, ref: Optional[dict] = None) -> t
             continue
         errs = validate_llm1(rep, rf["keys"]) if kind == "llm1" else validate_llm2(rep, ref, rf["keys"])
         problems += [f"{rf['file']}: {e}" for e in errs]
+        rp = rf.get("repair")
+        if rp is not None:
+            problems += [f"{rf['file']}: {e}" for e in repair_errors(rep, rp, stages, rf["keys"])]
+            if errs or any(p.startswith(rf["file"]) for p in problems):
+                continue
         for k in rf["keys"]:
             if k in rep and isinstance(rep[k], dict) and isinstance(rep[k].get("stages"), list):
                 if k in where:
-                    if not rf.get("redo"):
+                    if not (rf.get("redo") or rp is not None):
                         problems.append(f"{rf['file']}: {k} already generated in {where[k]} (not a redo batch)")
                         continue
                     superseded.setdefault(k, []).append(where[k])
                 stages[k] = [str(s).strip() for s in rep[k]["stages"]]
                 where[k] = rf["file"]
     return stages, problems, where, superseded
+
+
+def repair_errors(rep: dict, repair: dict, current: dict, keys: list[str]) -> list[str]:
+    """Only the listed stages may change; the record's 'before' must be the current merged state."""
+    fix, before, errs = repair.get("fix", {}), repair.get("before", {}), []
+    if set(fix) != set(keys) or set(before) != set(keys):
+        return [f"repair keys {sorted(fix)} / before {sorted(before)} differ from batch keys"]
+    for k in keys:
+        if current.get(k) != before[k]:
+            errs.append(f"{k}: 'before' differs from the current stages")
+            continue
+        new = rep.get(k, {}).get("stages") if isinstance(rep.get(k), dict) else None
+        nums = fix[k]
+        if not nums or any(type(i) is not int or not 1 <= i <= len(before[k]) for i in nums):
+            errs.append(f"{k}: bad stage numbers {nums}")
+            continue
+        if not isinstance(new, list) or len(new) != len(before[k]):
+            continue  # reported by validate_llm2
+        moved = [i + 1 for i, (a, b) in enumerate(zip(before[k], new)) if (i + 1) not in nums and a != str(b).strip()]
+        if moved:
+            errs.append(f"{k}: stage(s) {moved} changed but not listed for repair")
+    return errs
