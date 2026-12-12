@@ -279,6 +279,13 @@ def test_stage_repair_prompt_and_merge():
     stale = dict(fix, repair={"fix": {"a": [2]}, "before": {"a": ["old", "older"]}})
     _, problems, _, _ = merge_raw([first, stale], "llm2", ref)
     assert any("'before' differs" in x for x in problems)
+    # a second repair of the same class builds on the first one (batch order)
+    fix2 = {"file": "f92.json", "batch": 92, "keys": ["a"],
+            "repair": {"fix": {"a": [2]}, "before": {"a": ["Lift the hand.", "Move it to and fro."]}},
+            "reply_text": json.dumps({"a": {"stages": ["Lift the hand.", "Move it back and forth again."]}})}
+    stages, problems, where, sup = merge_raw([fix2, first, fix], "llm2", ref)
+    assert problems == [] and stages["a"][1] == "Move it back and forth again."
+    assert where["a"] == "f92.json" and sup == {"a": ["f00.json", "f91.json"]}
 
 
 def test_redo_batch_supersedes_selected_classes_only():
