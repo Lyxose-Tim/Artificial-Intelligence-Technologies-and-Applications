@@ -1,7 +1,13 @@
 """Shared logic of the corpus tools (env doc §5; plan §5.3).
 
-prompt_v1 (LLM-1: decide n_stages and write stages) and the LLM-2 paraphrase prompt are fixed here;
-raw replies are stored per batch as ``raw/{ds}_{llm}_{batch}.json`` with metadata.
+prompt_v1 (LLM-1: decide n_stages and write stages) and the LLM-2 paraphrase prompts are fixed here;
+raw replies are stored per batch as ``raw/{ds}_{llm}_{step}_{batch}.json`` with metadata.
+
+LLM-2 prompts (2026-12-12, user decision): ``prompt_v2_alt_t0`` drops the 5-18 word rule and asks for
+paraphrases close to the original length (T0 sentences are often 2-4 words); ``prompt_v2_alt_tv`` keeps
+5-18 words as the recommended range, also close to the Tv sentence length. Both ask to reword every
+sentence. The env-doc prompt (``prompt_v1`` for LLM-2, ``LLM2_PROMPT_V1``) was used only in the archived
+Qwen pre-experiment.
 """
 from __future__ import annotations
 
@@ -31,12 +37,34 @@ Rules:
 Classes:
 {classes}"""
 
-LLM2_PROMPT = """Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.
+LLM2_PROMPT_V1 = """Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.
 Keep negations, failure/pretending states, directions and object names.
 Do not add or remove objects, actions or details. 5-18 words per sentence.
 Output JSON only: {{"<key>": {{"stages": ["...", ...]}}, ...}}
 
 {classes}"""
+
+_LLM2_HEAD = """Paraphrase each stage sentence below. Keep the number of stages, their order and their meaning.
+Keep negations, failure/pretending states, directions and object names.
+Do not add or remove objects, actions or details.
+"""
+_LLM2_TAIL = """Output JSON only: {{"<key>": {{"stages": ["...", ...]}}, ...}}
+
+{classes}"""
+
+LLM2_PROMPTS = {
+    "alt-t0": _LLM2_HEAD + "Reword every sentence (do not copy it unchanged). Keep each paraphrase close to the length "
+                           "of its original sentence,\nabout the same number of words, even when the original is very short.\n"
+              + _LLM2_TAIL,
+    "alt-tv": _LLM2_HEAD + "Reword every sentence (do not copy it unchanged). Keep each paraphrase close to the length "
+                           "of its original sentence;\n5-18 words per sentence is the recommended range.\n"
+              + _LLM2_TAIL,
+}
+PROMPT_IDS = {"tv": PROMPT_ID, "alt-t0": "prompt_v2_alt_t0", "alt-tv": "prompt_v2_alt_tv"}
+
+
+def prompt_id(step: str) -> str:
+    return PROMPT_IDS[step]
 
 
 def batches(keys: list[str], size: int = 12) -> list[list[str]]:
@@ -53,9 +81,10 @@ def llm1_prompt(dataset: str, keys: list[str]) -> str:
     return LLM1_PROMPT.format(classes="\n".join(lines))
 
 
-def llm2_prompt(stages: dict[str, list[str]], keys: list[str]) -> str:
+def llm2_prompt(stages: dict[str, list[str]], keys: list[str], step: str) -> str:
+    """step: 'alt-t0' (source T0) or 'alt-tv' (source Tv); see LLM2_PROMPTS."""
     lines = [f'- key: "{k}" | stages: {json.dumps(stages[k], ensure_ascii=False)}' for k in keys]
-    return LLM2_PROMPT.format(classes="\n".join(lines))
+    return LLM2_PROMPTS[step].format(classes="\n".join(lines))
 
 
 def _labels(dataset: str) -> dict:

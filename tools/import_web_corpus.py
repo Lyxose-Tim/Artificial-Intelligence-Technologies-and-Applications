@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tapp import paths  # noqa: E402
 from tapp.classnames import canonical_dataset  # noqa: E402
 from tapp.corpus import load_corpus  # noqa: E402
-from tapp.corpus_gen import PROMPT_ID  # noqa: E402
+from tapp.corpus_gen import llm2_prompt, llm1_prompt, prompt_id  # noqa: E402
 from tapp.fileio import write_json  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -40,10 +40,18 @@ def main():
     ap.add_argument("--model-name", required=True)
     ap.add_argument("--date", required=True)
     ap.add_argument("--root", default=None)
+    ap.add_argument("--path", default="web", choices=["web", "agent"],
+                    help="web = pasted chat replies; agent = one fresh sub-agent conversation per batch")
+    ap.add_argument("--effort", default=None, help="reasoning effort shown / requested, recorded as is")
     args = ap.parse_args()
     ds = canonical_dataset(args.dataset)
     root = Path(args.root) if args.root else paths.proj_root()
     pdir, rdir = Path(args.prompts), Path(args.raw)
+    ref = None
+    if args.step == "alt-t0":
+        ref = load_corpus(ds, "T0").stages
+    elif args.step == "alt-tv":
+        ref = _load_tv(root, ds)
     raws = []
     for kf in sorted(pdir.glob(f"{ds}_{args.step}_*.keys.json")):
         b = kf.name.split("_")[-1].split(".")[0]
@@ -60,21 +68,21 @@ def main():
                 text = obj["reply_text"]
         except json.JSONDecodeError:
             pass
+        prompt_text = (pdir / kf.name.replace(".keys.json", ".txt")).read_text(encoding="utf-8")
+        expected = llm1_prompt(ds, keys) if args.step == "tv" else llm2_prompt(ref, keys, args.step)
+        if prompt_text != expected:
+            sys.exit(f"batch {b}: {kf.name.replace('.keys.json', '.txt')} differs from the checkout's "
+                     f"{prompt_id(args.step)} prompt; re-export with gen_corpus.py --dump-prompts")
         rec = {"dataset": ds, "llm": args.llm, "step": args.step, "batch": int(b), "keys": keys,
-               "prompt_id": PROMPT_ID, "prompt": (pdir / kf.name.replace(".keys.json", ".txt")).read_text(encoding="utf-8"),
+               "prompt_id": prompt_id(args.step), "prompt": prompt_text,
                "reply_text": text, "product": args.product, "model": args.model_name, "date": args.date,
-               "path": "web"}
+               "path": args.path, "effort": args.effort, "reply_file": src.name}
         out = root / "raw" / f"{ds}_{args.llm}_{args.step}_{b}.json"
         if out.exists() and out.resolve() == src.resolve():
             out = out.with_name(out.stem + ".record.json")  # keep the user's reply file untouched
         write_json(out, rec)
         rec["file"] = out.name
         raws.append(rec)
-    ref = None
-    if args.step == "alt-t0":
-        ref = load_corpus(ds, "T0").stages
-    elif args.step == "alt-tv":
-        ref = _load_tv(root, ds)
     finalize(root, ds, args.step, args.llm, f"{args.product} / {args.model_name}", raws, ref)
 
 

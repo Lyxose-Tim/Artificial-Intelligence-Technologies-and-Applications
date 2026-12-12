@@ -236,3 +236,17 @@ def test_direction_order_swap_is_flagged_against_direct_source():
     items = [i for i in review("ssv2", swapped, src, None) if any(w in i for w in SOURCE_KINDS)]
     assert any("direction word order changed" in i for i in items)
     assert not [i for i in review("ssv2", kept, src, None) if "direction" in i]
+
+
+def test_llm2_prompts_per_step():
+    from tapp.corpus_gen import llm2_prompt, prompt_id
+
+    src = {"k": ["Losing balance.", "Falling down."]}
+    t0 = llm2_prompt(src, ["k"], "alt-t0")
+    tv = llm2_prompt(src, ["k"], "alt-tv")
+    assert "5-18" not in t0 and "close to the length" in t0 and "do not copy" in t0
+    assert "5-18 words per sentence is the recommended range" in tv and "close to the length" in tv
+    assert '"Losing balance."' in t0 and t0.endswith('stages: ["Losing balance.", "Falling down."]')
+    assert prompt_id("tv") == "prompt_v1" and prompt_id("alt-t0") != prompt_id("alt-tv")
+    with pytest.raises(KeyError):
+        llm2_prompt(src, ["k"], "tv")

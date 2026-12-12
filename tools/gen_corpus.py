@@ -29,8 +29,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tapp import paths  # noqa: E402
 from tapp.classnames import canonical_dataset  # noqa: E402
 from tapp.corpus import load_corpus, parse_corpus_dict  # noqa: E402
-from tapp.corpus_gen import (PROMPT_ID, all_keys, batches, build_corpus_yaml, extract_json, llm1_prompt,  # noqa: E402
-                             llm2_prompt, merge_raw, validate_llm1, validate_llm2)
+from tapp.corpus_gen import (all_keys, batches, build_corpus_yaml, extract_json, llm1_prompt,  # noqa: E402
+                             llm2_prompt, merge_raw, prompt_id, validate_llm1, validate_llm2)
 from tapp.fileio import read_yaml, write_json, write_yaml  # noqa: E402
 
 
@@ -76,7 +76,7 @@ def main():
     else:
         src = load_corpus(ds, "T0") if args.step == "alt-t0" else _load_tv(root, ds)
         ref = src.stages if hasattr(src, "stages") else src
-        make = lambda ks: llm2_prompt(ref, ks)  # noqa: E731
+        make = lambda ks: llm2_prompt(ref, ks, args.step)  # noqa: E731
     bl = batches(keys, args.batch_size)
 
     if args.dump_prompts:
@@ -105,7 +105,7 @@ def main():
             except Exception as e:  # noqa: BLE001  (network / service error: recorded, counts as an attempt)
                 text, info, call_error = "", {}, f"{type(e).__name__}: {str(e)[:500]}"
             rec = {"dataset": ds, "llm": args.llm, "step": args.step, "batch": b, "attempt": attempt, "keys": ks,
-                   "prompt_id": PROMPT_ID, "prompt": prompt, "reply_text": text, "model": model, "service": info,
+                   "prompt_id": prompt_id(args.step), "prompt": prompt, "reply_text": text, "model": model, "service": info,
                    "base_url": os.environ["LLM_BASE_URL"], "temperature": 0,
                    "seed_sent": info.get("request", {}).get("seed_sent"), "call_error": call_error,
                    "date": dt.datetime.now().isoformat(timespec="seconds"), "path": "api"}
@@ -137,7 +137,7 @@ def _load_tv(root: Path, ds: str):
 
 def finalize(root: Path, ds: str, step: str, llm: str, model: str, raws: list[dict], ref) -> None:
     stages, problems, where = merge_raw(raws, "llm1" if ref is None else "llm2", ref)
-    meta = {"generator": llm, "model": model, "prompt_id": PROMPT_ID, "date": dt.date.today().isoformat(),
+    meta = {"generator": llm, "model": model, "prompt_id": prompt_id(step), "date": dt.date.today().isoformat(),
             "method": raws[0].get("path", "api") if raws else None, "step": step,
             "raw_files": sorted({r["file"] for r in raws}), "raw_files_by_key": where, "problems": problems}
     if problems:

@@ -50,7 +50,9 @@ python tools\select_ssv2_subset.py --parts <SSv2 分卷目录> --cmn <CMN>\smsm-
 python tools\gen_corpus.py --dataset hmdb51 --step tv --dump-prompts prompts\      # 网页路径：生成分批 prompt
 python tools\import_web_corpus.py --dataset hmdb51 --step tv --llm llm1 --raw raw\ --prompts prompts\ ^
        --product "<产品>" --model-name "<界面显示的模型>" --date 2026-12-12
-python tools\gen_corpus.py --dataset hmdb51 --llm llm2 --step alt-t0               # API 路径（LLM_BASE_URL 等）
+python tools\gen_corpus.py --dataset hmdb51 --llm llm2 --step alt-t0 --dump-prompts prompts_llm2\  # LLM-2 改写 prompt
+python tools\import_web_corpus.py --dataset hmdb51 --step alt-t0 --llm llm2 --raw replies\ --prompts prompts_llm2\ ^
+       --path agent --product "Claude Code sub-agent" --model-name "Claude Opus 5.5" --effort medium --date 2026-12-12
 python tools\check_corpus.py --dataset all          # 硬性检查 + corpus_v\QC_review.md 复核清单
 python tools\check_corpus.py --sign --reviewer <姓名> # 全部复核项打勾后冻结，写 corpus_v\QC_PASS
 python -m pytest                                     # 单元测试（CPU）
@@ -129,6 +131,11 @@ python tools/summarize.py && python tools/plots.py --alignment --r6 --r7a --curv
   输入哈希未变、`QC_review.md` 条目与报告一致且全部打勾。CLIP 余弦复核用原始 CLIP、逐句（不加 prompt 前缀），
   77 token 硬检查仍对加前缀的完整输入执行。Tᵥ′ 另与直接来源 Tᵥ 比较否定/方向/状态/顺序（`vs Tv:` 条目），
   并提示方向词顺序互换（如 right→left 改成 left→right）。
+* LLM-2（2026-12-12 用户决定）：本机 Qwen2.5-7B 的改写降为预实验并归档；正式 T₀′/Tᵥ′ 由 Claude Opus 5.5
+  子代理（medium，每批一个全新上下文）生成，与 LLM-1（GPT）属不同模型家族。改写提示词改为按步骤区分：
+  `prompt_v2_alt_t0` 取消 5–18 词限制、要求接近原句长度；`prompt_v2_alt_tv` 保留 5–18 词为建议范围、
+  接近 Tᵥ 原句长度；两者都要求每句换词改写、不得照抄。LLM-1 仍为 `prompt_v1`。导入时校验提示文件与
+  当前代码重建的提示逐字一致。
 * 回复解析：重复 JSON 键、空句、非字符串、多余类别键都算错误。`gen_corpus.py` 先带 `seed=0` 请求，仅当服务因
   `seed` 参数拒绝时才不带 seed 重发，每次尝试记录 `seed_sent` / 回退原因 / 网络错误。
 * 校准：计时包装在每次测量后恢复（不会层层叠加）；`ot_forward_share` 只含求解器前向。并发测试检查两个子进程
