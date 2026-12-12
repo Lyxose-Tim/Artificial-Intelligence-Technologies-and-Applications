@@ -7,8 +7,10 @@ LLM-2 prompts (2026-12-12, user decision): ``prompt_v2_alt_t0`` drops the 5-18 w
 paraphrases close to the original length (T0 sentences are often 2-4 words); ``prompt_v2_alt_tv`` keeps
 5-18 words as the recommended range, also close to the Tv sentence length. Both ask to reword every
 sentence. The env-doc prompt (``prompt_v1`` for LLM-2, ``LLM2_PROMPT_V1``) was used only in the archived
-Qwen pre-experiment. ``prompt_v3_*`` (current) adds a same-generality rule after the user's review found narrowed
-meanings in the v2 output (kept as ``LLM2_PROMPTS_V2``; its corpus is archived as superseded).
+Qwen pre-experiment. ``prompt_v3_*`` added a same-generality rule after the user's review found narrowed
+meanings in the v2 output (kept as ``LLM2_PROMPTS_V2``); v3 over-constrained the wording (forced passives,
+fronted phrases) and is kept as ``LLM2_PROMPTS_V3``. ``prompt_v4_*`` (current, user-supplied wording) puts
+semantic fidelity and natural English first. Superseded runs are archived.
 """
 from __future__ import annotations
 
@@ -67,7 +69,7 @@ _GENERALITY = ("Keep the same level of generality as the original: do not replac
                "and do not add manner, force, speed or other detail the original does not state.\n"
                "Prefer close synonyms and changes of sentence structure (word order, voice) over new verbs.\n")
 
-LLM2_PROMPTS = {
+LLM2_PROMPTS_V3 = {  # superseded: over-constrained, produced forced passives / fronted phrases
     "alt-t0": _LLM2_HEAD + _GENERALITY + "Reword every sentence (do not copy it unchanged). Keep each paraphrase close "
                                          "to the length of its original sentence,\nabout the same number of words, "
                                          "even when the original is very short.\n" + _LLM2_TAIL,
@@ -75,7 +77,45 @@ LLM2_PROMPTS = {
                                          "to the length of its original sentence;\n5-18 words per sentence is the "
                                          "recommended range.\n" + _LLM2_TAIL,
 }
-PROMPT_IDS = {"tv": PROMPT_ID, "alt-t0": "prompt_v3_alt_t0", "alt-tv": "prompt_v3_alt_tv"}
+
+# prompt_v4 (2026-12-12): the user's wording, plus a per-step length line, a do-not-correct line and the narrowing
+# examples seen in the v4 draft pilot (archived; the draft without examples still produced move -> slide, throw -> toss);
+# semantic fidelity and natural English first.
+_V4_BODY = """Paraphrase each stage sentence below in natural, idiomatic English,
+as if independently describing the same visible action.
+
+Preserve the number and order of stages, the original meaning,
+and the level of generality.
+
+Keep negations, failure and pretending states, directions,
+object identities, and action outcomes unchanged.
+
+Do not introduce or remove actions, objects, or details.
+Do not make the original meaning more specific or more general
+(for example, do not turn 'move' into 'slide', 'throw' into 'toss', 'push' into 'shove', or 'grasp' into 'grab').
+
+Use natural wording and sentence structures.
+Retain original words whenever they are the most accurate choice.
+Reword each sentence without copying it verbatim.
+If an original sentence is unusual or imprecise, paraphrase what it says; do not correct it.
+
+Avoid forced synonym substitutions, unnatural word order,
+and unnecessary passive constructions.
+
+"""
+_V4_TAIL = """
+Prioritize semantic fidelity and naturalness over the degree
+of surface-level difference.
+
+""" + _LLM2_TAIL
+
+LLM2_PROMPTS = {
+    "alt-t0": _V4_BODY + "Keep each paraphrase roughly the length of its original sentence, even when it is very short.\n"
+              + _V4_TAIL,
+    "alt-tv": _V4_BODY + "Keep each paraphrase roughly the length of its original sentence;\n"
+                         "5-18 words per sentence is the recommended range.\n" + _V4_TAIL,
+}
+PROMPT_IDS = {"tv": PROMPT_ID, "alt-t0": "prompt_v4_alt_t0", "alt-tv": "prompt_v4_alt_tv"}
 
 
 def prompt_id(step: str) -> str:

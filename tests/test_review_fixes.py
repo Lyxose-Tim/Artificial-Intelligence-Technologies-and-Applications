@@ -244,11 +244,16 @@ def test_llm2_prompts_per_step():
     src = {"k": ["Losing balance.", "Falling down."]}
     t0 = llm2_prompt(src, ["k"], "alt-t0")
     tv = llm2_prompt(src, ["k"], "alt-tv")
-    assert "5-18" not in t0 and "close to the length" in t0 and "do not copy" in t0
-    assert "same level of generality" in t0 and "same level of generality" in tv
-    assert "5-18 words per sentence is the recommended range" in tv and "close to the length" in tv
+    assert "5-18" not in t0 and "roughly the length" in t0 and "without copying it verbatim" in t0
+    for p in (t0, tv):
+        assert "level of generality" in p and "natural, idiomatic English" in p
+        assert "unnecessary passive constructions" in p and "do not correct it" in p
+        assert "'move' into 'slide'" in p and "word order, voice" not in p
+        assert "Prioritize semantic fidelity and naturalness" in p
+    assert "5-18 words per sentence is the recommended range" in tv and "roughly the length" in tv
     assert '"Losing balance."' in t0 and t0.endswith('stages: ["Losing balance.", "Falling down."]')
-    assert prompt_id("tv") == "prompt_v1" and prompt_id("alt-t0") != prompt_id("alt-tv")
+    assert prompt_id("tv") == "prompt_v1" and prompt_id("alt-t0") == "prompt_v4_alt_t0"
+    assert prompt_id("alt-tv") == "prompt_v4_alt_tv"
     with pytest.raises(KeyError):
         llm2_prompt(src, ["k"], "tv")
 
