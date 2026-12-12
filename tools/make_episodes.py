@@ -43,8 +43,37 @@ def check_audit(ds: str, allow: bool) -> None:
     rep = read_json(a)
     if rep["n_anomalies"]:
         dec = paths.data_dir(ds) / "audit" / "decisions.yaml"
-        if not dec.exists() and not allow:
-            sys.exit(f"{rep['n_anomalies']} audit anomalies without {dec}; the user must decide first")
+        if not dec.exists():
+            msg = f"{rep['n_anomalies']} audit anomalies without {dec}; the user must decide first"
+            if allow:
+                print("WARNING:", msg)
+                return
+            sys.exit(msg)
+        problems = decision_problems(rep, read_yaml(dec))
+        if problems:
+            sys.exit(f"{dec} does not settle the audit:\n  - " + "\n  - ".join(problems))
+        print(f"{ds}: {rep['n_anomalies']} audit anomalies covered by {dec.name}")
+
+
+def decision_problems(audit: dict, dec: dict) -> list[str]:
+    """decisions.yaml must name the dataset, the decider and a decision for every anomalous video.
+
+    Only "keep" is implemented (the video stays; sampling uses the decoded count in annotations/*.txt).
+    """
+    probs = []
+    if dec.get("dataset") != audit.get("dataset"):
+        probs.append(f"dataset {dec.get('dataset')!r} != audit {audit.get('dataset')!r}")
+    if not dec.get("decided_by") or str(dec.get("decided_by")).startswith("<"):
+        probs.append("decided_by missing")
+    vids = dec.get("videos") or {}
+    missing = [a["video"] for a in audit["anomalies"] if a["video"] not in vids]
+    if missing:
+        probs.append(f"{len(missing)} anomalous video(s) without a decision, e.g. {missing[:3]}")
+    bad = sorted({str(v.get("decision")) if isinstance(v, dict) else "<not a mapping>"
+                  for v in vids.values() if not (isinstance(v, dict) and v.get("decision") == "keep")})
+    if bad:
+        probs.append(f"unsupported decision(s) {bad}: only 'keep' is implemented")
+    return probs
 
 
 def write(m: dict, ds: str, name: str, force: bool) -> None:

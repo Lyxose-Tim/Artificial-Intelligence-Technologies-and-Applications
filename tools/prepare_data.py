@@ -13,8 +13,11 @@ Layout under $PROJ/data/<hmdb51|ssv2_small>/ : raw/, frames/<video>/img_00001.jp
     # trial run on a few videos (local frame extraction option, env doc §4)
     python tools/prepare_data.py --dataset hmdb51 --extract --limit 5 --dry-check --out <tmp dir>
 
-The audit never rewrites the official lists. Videos whose ffprobe count, decoded count and listed count
-disagree are reported in audit/data_audit.json ("anomalies"); the user decides (audit/decisions.yaml).
+The audit never rewrites the official lists. It compares, per video, the decoded jpg count (used for
+training), the listed count (HMDB51 official lists) and ffprobe's decoded frame count (-count_frames);
+disagreements are reported in audit/data_audit.json ("anomalies"). The user decides: --draft-decisions
+writes audit/decisions.proposed.yaml (every anomaly "keep"), which the user reviews and saves as
+audit/decisions.yaml; make_episodes.py refuses to run unless it covers every anomaly.
 """
 from __future__ import annotations
 
@@ -200,10 +203,13 @@ def decoded_count(frames_dir: Path) -> int:
 
 
 def ffprobe_count(video: Path):
+    """Decoded frame count (``-count_frames`` / ``nb_read_frames``), not the packet count: AVI files carry
+    one more packet than frames, so packet counts flag every HMDB51 video."""
     if not shutil.which("ffprobe"):
         return None
-    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_packets", "-show_entries",
-                        "stream=nb_read_packets", "-of", "csv=p=0", str(video)], capture_output=True, text=True)
+    r = subprocess.run(["ffprobe", "-v", "error", "-threads", "1", "-select_streams", "v:0", "-count_frames",
+                        "-show_entries", "stream=nb_read_frames", "-of", "csv=p=0", str(video)],
+                       capture_output=True, text=True)
     try:
         return int(r.stdout.strip().split(",")[0])
     except ValueError:
@@ -231,6 +237,34 @@ def cmd_annotate(args, droot: Path, ds: str):
             write_json(droot / "audit" / f"no_frames_{split}.json", absent)
 
 
+def classify(decoded: int, listed, ffprobe_frames) -> list[str]:
+    """Anomaly kinds of one video (empty = consistent). Training uses the decoded count."""
+    if decoded == 0:
+        return ["no_frames"]
+    kinds = []
+    if listed is not None and listed != decoded:
+        kinds.append("listed_zero" if listed == 0 else "listed_mismatch")
+    if ffprobe_frames is not None and ffprobe_frames != decoded:
+        kinds.append("ffprobe_frames_mismatch")
+    return kinds
+
+
+def cmd_draft_decisions(args, droot: Path, ds: str):
+    """Write audit/decisions.proposed.yaml (every anomaly: keep, decoded count) for the user to review."""
+    import yaml
+
+    rep = read_json(droot / "audit" / "data_audit.json")
+    vids = {a["video"]: {"decision": "keep", "anomaly": a["anomaly"], "split": a["split"], "listed": a["listed"],
+                         "decoded": a["decoded"], "ffprobe_frames": a["ffprobe_frames"]} for a in rep["anomalies"]}
+    doc = {"dataset": ds, "decided_by": "<name>", "date": "<YYYY-MM-DD>",
+           "policy": "keep every listed video; sample from the decoded (OpenCV) frame count in annotations/*.txt; "
+                     "official lists unchanged",
+           "audit_anomalies": rep["n_anomalies"], "videos": vids}
+    out = droot / "audit" / "decisions.proposed.yaml"
+    out.write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=1000), encoding="utf-8")
+    print(f"{len(vids)} anomalies -> {out}  (review, fill decided_by / date, save as decisions.yaml)")
+
+
 def cmd_audit(args, droot: Path, ds: str):
     from concurrent.futures import ThreadPoolExecutor
 
@@ -246,17 +280,23 @@ def cmd_audit(args, droot: Path, ds: str):
     for (split, name), ff in zip(rows_all, ffs):
         dec = decoded_count(droot / "frames" / name)
         lst = listed.get(name)
-        rec = {"video": name, "split": split, "ffprobe": ff, "decoded": dec, "listed": lst}
-        counts = [c for c in (ff, dec, lst) if c is not None]
-        if dec == 0 or len(set(counts)) > 1:
-            rec["anomaly"] = "no_frames" if dec == 0 else "count_mismatch"
+        rec = {"video": name, "split": split, "ffprobe_frames": ff, "decoded": dec, "listed": lst}
+        kinds = classify(dec, lst, ff)
+        if kinds:
+            rec["anomaly"] = kinds
             anomalies.append(rec)
         items.append(rec)
-    rep = {"dataset": ds, "n_videos": len(items), "n_anomalies": len(anomalies), "ffprobe_available": bool(shutil.which("ffprobe")),
+    by_kind: dict = {}
+    for a in anomalies:
+        for k in a["anomaly"]:
+            by_kind[k] = by_kind.get(k, 0) + 1
+    rep = {"dataset": ds, "n_videos": len(items), "n_anomalies": len(anomalies), "anomalies_by_kind": by_kind,
+           "ffprobe_available": bool(shutil.which("ffprobe")), "ffprobe_method": "count_frames (nb_read_frames)",
+           "frame_counts_used": "decoded (OpenCV jpg files; annotations/*.txt)",
            "anomalies": anomalies, "items": items,
            "note": "lists are never rewritten automatically; the user records decisions in audit/decisions.yaml"}
     write_json(droot / "audit" / "data_audit.json", rep)
-    print(f"audit: {len(items)} videos, {len(anomalies)} anomalies -> {droot / 'audit' / 'data_audit.json'}")
+    print(f"audit: {len(items)} videos, {len(anomalies)} anomalies {by_kind} -> {droot / 'audit' / 'data_audit.json'}")
 
 
 def main():
@@ -270,6 +310,7 @@ def main():
     ap.add_argument("--extract", action="store_true")
     ap.add_argument("--annotate", action="store_true")
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--draft-decisions", action="store_true", help="audit/decisions.proposed.yaml from the audit")
     ap.add_argument("--videos", default=None)
     ap.add_argument("--out", default=None)
     ap.add_argument("--cmn", default=None)
@@ -289,6 +330,8 @@ def main():
         cmd_annotate(args, droot, ds)
     if args.audit:
         cmd_audit(args, droot, ds)
+    if args.draft_decisions:
+        cmd_draft_decisions(args, droot, ds)
 
 
 if __name__ == "__main__":

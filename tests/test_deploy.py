@@ -42,3 +42,26 @@ def test_raw_video_dir_defaults():
     assert raw_video_dir(a, Path("/d"), "hmdb51") == Path("/d/raw/videos")
     assert raw_video_dir(a, Path("/d"), "ssv2") == Path("/d/raw/ssv2_cmn_10k")
     assert raw_video_dir(argparse.Namespace(videos="/v"), Path("/d"), "ssv2") == Path("/v")
+
+
+def test_audit_classification_uses_decoded_frames():
+    from prepare_data import classify
+
+    assert classify(405, 405, 405) == []                       # packet count (406) no longer matters
+    assert classify(317, 0, 317) == ["listed_zero"]            # official list says 0 (bracket names)
+    assert classify(412, 412, 414) == ["ffprobe_frames_mismatch"]
+    assert classify(0, 10, 10) == ["no_frames"]
+    assert classify(48, None, None) == []                      # SSv2: no listed count; no ffprobe
+
+
+def test_decisions_must_cover_every_anomaly():
+    from make_episodes import decision_problems
+
+    audit = {"dataset": "hmdb51", "anomalies": [{"video": "a"}, {"video": "b"}]}
+    good = {"dataset": "hmdb51", "decided_by": "Y", "videos": {"a": {"decision": "keep"}, "b": {"decision": "keep"}}}
+    assert decision_problems(audit, good) == []
+    assert any("without a decision" in p for p in decision_problems(audit, dict(good, videos={"a": {"decision": "keep"}})))
+    assert any("decided_by" in p for p in decision_problems(audit, dict(good, decided_by="<name>")))
+    assert any("only 'keep'" in p for p in decision_problems(
+        audit, dict(good, videos={"a": {"decision": "keep"}, "b": {"decision": "exclude"}})))
+    assert any("dataset" in p for p in decision_problems(audit, dict(good, dataset="ssv2")))

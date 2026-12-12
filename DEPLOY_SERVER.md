@@ -114,9 +114,17 @@ for d in hmdb51 ssv2; do python tools/prepare_data.py --dataset $d --annotate --
 
 - 抽帧日志里没有 `FAIL` 行；`annotations/{train,val,test}.txt` 的行数：HMDB51 为官方清单数，SSv2 为 6400 / 1200 / 2400，
   `without frames` 都是 0。
-- `data/<ds>/audit/data_audit.json` 的 `n_anomalies`。本机试抽时 HMDB51 解码帧数与官方清单逐一相同。**有异常时
-  不要自行处理**：把异常列表发给用户，由用户写 `data/<ds>/audit/decisions.yaml`；`make_episodes.py` 在没有该文件时
-  会拒绝运行。官方清单永不改写。
+- `data/<ds>/audit/data_audit.json` 的 `n_anomalies` 与 `anomalies_by_kind`。审计逐视频比较三种帧数：实际 jpg 数
+  （训练使用）、官方清单（仅 HMDB51）、ffprobe 解码帧数（`-count_frames`；早期版本误用包数，AVI 比帧数多 1 个包）。
+  **有异常时不要自行处理**：把异常列表发给用户。用户同意后：
+
+  ```bash
+  python tools/prepare_data.py --dataset hmdb51 --draft-decisions   # -> audit/decisions.proposed.yaml（全部 keep）
+  # 用户审阅；填 decided_by / date 后另存为 audit/decisions.yaml
+  ```
+
+  `make_episodes.py` 要求 `decisions.yaml` 覆盖审计中的每一条异常（目前只支持 `keep`），否则拒绝运行。
+  官方清单永不改写。
 
 ## 3 episode 清单与初始化文件
 
