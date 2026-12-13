@@ -249,6 +249,8 @@ class Trainer:
             t_data0 = time.time()
             if done >= self.target:
                 break
+        # the validation / saving after the last episode is not covered by any later episode's delta
+        self.state["train_seconds"] += time.time() - t_last
         self._final_flags()
         self.save_trainable("last_trainable.pt")
         self.save_resume()

@@ -159,6 +159,20 @@ def test_budget_first_batch_flows_from_comparison_to_simulation_and_submit(proj,
     assert r.returncode == 0 and "overridden" in r.stdout
 
 
+def test_n_validations_matches_trainer_rule():
+    from tapp.schedule import n_validations
+
+    assert n_validations(0, 10000, 2000) == 5
+    assert n_validations(9000, 1000, 2000) == 1      # the validation at 10000
+    assert n_validations(8000, 2000, 2000) == 1
+    assert n_validations(10000, 10000, 2000) == 5    # gated continuation 10k -> 20k
+    assert n_validations(0, 5000, 2000) == 3         # 2000, 4000 and the target 5000
+    assert n_validations(4500, 500, 2000) == 1       # only the target 5000
+    for start, n, v in ((0, 23, 10), (7, 13, 10), (20, 10, 10), (3, 1, 5)):
+        end = start + n
+        assert n_validations(start, n, v) == sum(1 for k in range(start + 1, end + 1) if k % v == 0 or k == end)
+
+
 def test_decide_counts_partial_runs_once():
     from budget import remaining_work
     from tapp.registry import GATED_RUN, build_jobs
@@ -181,6 +195,10 @@ def test_decide_counts_partial_runs_once():
     full = job_seconds(dict(r[part], train_episodes=int(target)), calib, 20000)
     left = next(j for j in build_sim_jobs(rem, calib, 20000) if j.id == part).seconds
     assert left < 0.2 * full  # only the remaining 1/10 (+ its validations) is scheduled again
+    # 9000 -> 10000 still contains the validation at 10000 (500 episodes)
+    assert abs(left - (1000 * 0.5 + 500 * 0.15)) < 1e-9
+    gated = next(j for j in build_sim_jobs(rem, calib, 20000) if j.id == GATED_RUN)
+    assert abs(gated.seconds - (10000 * 0.5 + 5 * 500 * 0.15)) < 1e-9
     status[part] = "DONE"
     _, rem = remaining_work(cfgs, lambda rd: status.get(rd.name), lambda rid: timing.get(rid, {}))
     assert part not in {c["run_id"] for c in rem}

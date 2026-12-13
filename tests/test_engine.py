@@ -56,6 +56,32 @@ def test_resume_equals_continuous(proj):
     assert [v["episode"] for v in va1] == [v["episode"] for v in vb] == [10, 20]
 
 
+def test_train_seconds_include_final_validation(proj, monkeypatch):
+    import tapp.engine as engine
+
+    cfg, tr, va = setup(proj)
+    offset = [0.0]
+    real_time, real_validate = engine.time.time, engine.validate
+
+    class Clock:  # wall clock that jumps 100 s during each validation
+        @staticmethod
+        def time():
+            return real_time() + offset[0]
+
+    def slow_validate(*a, **k):
+        r = real_validate(*a, **k)
+        offset[0] += 100.0
+        return r
+
+    monkeypatch.setattr(engine, "time", Clock)
+    monkeypatch.setattr(engine, "validate", slow_validate)
+    t = Trainer(dict(cfg, train_episodes=15), proj / "runs/clock", torch.device("cpu"), model=model(), train_ds=tr,
+                val_ds=va, corpus=load_corpus("hmdb51", "T0"))
+    t.train()  # validations at 10 and at the target 15
+    assert t.state["train_seconds"] >= 200.0
+    assert read_json(proj / "runs/clock/timing.json")["train_seconds"] >= 200.0
+
+
 def test_outputs_and_logs(proj):
     cfg, tr, va = setup(proj, "B2", {"lambda": 0.2, "tau": 1.0, "grad_iters": 10})
     t = Trainer(dict(cfg, train_episodes=10), proj / "runs/c", torch.device("cpu"), model=model(), train_ds=tr,

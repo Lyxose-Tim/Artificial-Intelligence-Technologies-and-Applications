@@ -58,6 +58,13 @@ class SimJob:
 EVENT_FILES = {"params/budget_lock.yaml", "params/ssv2_C.yaml", "params/hmdb51_C.yaml", "params/ssv2_B3.yaml"}
 
 
+def n_validations(start: int, n: int, val_every: int) -> int:
+    """Validations while training episodes (start, start + n]: one at every multiple of ``val_every``
+    plus one at the target if it is not a multiple (same rule as Trainer.train)."""
+    end = start + n
+    return end // val_every - start // val_every + int(end % val_every != 0)
+
+
 def job_seconds(cfg: dict, calib: dict, E_ssv2: int) -> float:
     ds = cfg["dataset"]
     if cfg["run_kind"] in ("train", "tune"):
@@ -66,7 +73,7 @@ def job_seconds(cfg: dict, calib: dict, E_ssv2: int) -> float:
             E = E_ssv2
         E = int(E)
         fam = _family(cfg["alignment"])
-        n_val = E // cfg["val_every"]
+        n_val = n_validations(int(cfg.get("partial_from") or 0), E, cfg["val_every"])
         return E * train_rate(calib, ds, cfg["method"]) + n_val * VAL_EPISODES * eval_rate(calib, ds, fam)
     proto = cfg["protocol"]
     src_method = cfg["source_run"].split("_")[0]
@@ -105,7 +112,8 @@ def build_sim_jobs(cfgs: list[dict], calib: dict, E_ssv2: int, gate: int = 10000
             if E_ssv2 > gate:
                 sj.id = GATED_RUN + "#gate"
                 cont = SimJob(id=GATED_RUN, priority=0, order=n, kind="train", incompressible=True,
-                              seconds=job_seconds(dict(c, train_episodes=E_ssv2 - gate), calib, E_ssv2),
+                              seconds=job_seconds(dict(c, train_episodes=E_ssv2 - gate, partial_from=gate),
+                                                  calib, E_ssv2),
                               deps_runs=[GATED_RUN + "#gate"], deps_events=["params/budget_lock.yaml"])
                 jobs += [sj, cont]
                 continue

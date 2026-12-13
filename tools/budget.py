@@ -218,7 +218,7 @@ def remaining_work(cfgs_all: list[dict], status_of, timing_of) -> tuple[float, l
             continue
         if rid == GATED_RUN:
             # only the extension 10k -> 20k remains (or nothing for E = 10k)
-            c = dict(c, train_episodes=10000, priority=0, requires=[])
+            c = dict(c, train_episodes=10000, partial_from=10000, priority=0, requires=[])
         elif c["run_kind"] in ("train", "tune") and int(t.get("episodes_done", 0)) > 0:
             target = c["train_episodes"]
             if isinstance(target, int) or str(target).isdigit():
