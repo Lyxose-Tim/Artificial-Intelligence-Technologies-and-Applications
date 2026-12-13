@@ -68,7 +68,11 @@ def test_train_seconds_include_final_validation(proj, monkeypatch):
         def time():
             return real_time() + offset[0]
 
+    seen = []
+
     def slow_validate(*a, **k):
+        tm = read_json(proj / "runs/clock/timing.json")  # written before the validation starts
+        seen.append((tm["episodes_done"], tm["val_episode"]))
         r = real_validate(*a, **k)
         offset[0] += 100.0
         return r
@@ -79,7 +83,9 @@ def test_train_seconds_include_final_validation(proj, monkeypatch):
                 val_ds=va, corpus=load_corpus("hmdb51", "T0"))
     t.train()  # validations at 10 and at the target 15
     assert t.state["train_seconds"] >= 200.0
-    assert read_json(proj / "runs/clock/timing.json")["train_seconds"] >= 200.0
+    tm = read_json(proj / "runs/clock/timing.json")
+    assert tm["train_seconds"] >= 200.0 and tm["val_episode"] == 15
+    assert seen == [(10, 0), (15, 10)]  # pending validation visible to a budget decision reading in between
 
 
 def test_outputs_and_logs(proj):

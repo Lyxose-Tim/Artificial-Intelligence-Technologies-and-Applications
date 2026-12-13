@@ -185,7 +185,10 @@ class Trainer:
         peak = torch.cuda.max_memory_allocated() / 2**30 if torch.cuda.is_available() else 0.0
         p = self.run_dir / "timing.json"
         old = read_json(p) if p.exists() else {}
+        hist = self.state["val_history"]
         old.update({"train_seconds": self.state["train_seconds"], "episodes_done": self.state["episodes_done"],
+                    # last episode whose validation is finished and included in train_seconds
+                    "val_episode": hist[-1]["episode"] if hist else 0,
                     "peak_memory_gb": max(peak, old.get("peak_memory_gb", 0.0)), "eta_seconds": eta})
         write_json(p, old)
 
@@ -207,6 +210,7 @@ class Trainer:
         self.model.train()
         win = _Window()
         t_last = time.time()
+        spe = 0.0
         log_every, val_every = cfg.get("log_every", 50), cfg["val_every"]
         resume_every = cfg.get("resume_every", 500)
         t_data0 = time.time()
@@ -243,6 +247,12 @@ class Trainer:
                 self._write_timing(eta=spe * (self.target - done))
             if done % val_every == 0 or done == self.target:
                 self._validate_and_save(val_loader, done)
+                # timing.json at this episode was written before the validation: record it as finished, so a
+                # budget decision reading the file in between knows the validation is still pending
+                now = time.time()
+                self.state["train_seconds"] += now - t_last
+                t_last = now
+                self._write_timing(eta=spe * (self.target - done))
             elif done % resume_every == 0:
                 self.save_trainable("last_trainable.pt")
                 self.save_resume()

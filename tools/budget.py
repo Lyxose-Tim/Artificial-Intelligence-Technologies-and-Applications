@@ -222,10 +222,15 @@ def remaining_work(cfgs_all: list[dict], status_of, timing_of) -> tuple[float, l
         elif c["run_kind"] in ("train", "tune") and int(t.get("episodes_done", 0)) > 0:
             target = c["train_episodes"]
             if isinstance(target, int) or str(target).isdigit():
-                left = max(int(target) - int(t["episodes_done"]), 0)
-                if left == 0:
+                done = int(t["episodes_done"])
+                left = max(int(target) - done, 0)
+                # timing.json is written before the validation at a validation point; until the engine records
+                # it (val_episode), that validation is still to be done and not in train_seconds
+                pending = int((done % c["val_every"] == 0 or done == int(target))
+                              and int(t.get("val_episode", -1)) < done)
+                if left == 0 and not pending:
                     continue
-                c = dict(c, train_episodes=left, partial_from=int(t["episodes_done"]))
+                c = dict(c, train_episodes=left, partial_from=done, pending_val=pending)
                 if st == "RUNNING":
                     c["priority"] = -1
         remaining.append(dict(c))

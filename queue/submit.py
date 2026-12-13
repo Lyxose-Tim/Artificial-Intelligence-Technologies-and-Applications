@@ -13,7 +13,9 @@ Already-registered ids are skipped unless --force.
 Release check before formal jobs are registered (not for --cancel): params/schedule_meta.yaml,
 reports/budget_first_batch.json and reports/budget_simulate.json must come from the same H0 / submit
 (rerun both budget.py commands with the actual G1 confirmation time), E = 10k must be feasible and the
-freeze time must lie ahead. ``--override-schedule "<reason>"`` (user decision, e.g. after --reduce) records
+freeze time must lie ahead. G1 outputs must agree (same K_grad in ot_grad.yaml / numerics reports /
+calib.json, acceptance PASS on every cell) and, while the queue is empty, no budget lock or tuning result
+may be left from an earlier attempt; these two checks cannot be overridden. ``--override-schedule "<reason>"`` (user decision, e.g. after --reduce) records
 the reason in reports/submit_override.json and skips the check.
 """
 from __future__ import annotations
@@ -59,6 +61,41 @@ def schedule_problems(now=None) -> list[str]:
     return probs
 
 
+STATE_FILES = ("params/budget_lock.yaml", "params/ssv2_C.yaml", "params/hmdb51_C.yaml", "params/ssv2_B3.yaml")
+
+
+def g1_problems() -> list[str]:
+    """G1 step 3-5 outputs that every formal run depends on (not overridable)."""
+    probs = []
+    files = {"ot_grad": paths.params_dir() / "ot_grad.yaml", "kgrad": paths.proj("reports", "numerics_kgrad.json"),
+             "accept": paths.params_dir() / "numerics_report.json", "calib": paths.params_dir() / "calib.json"}
+    missing = [str(p) for p in files.values() if not p.exists()]
+    if missing:
+        return [f"missing G1 outputs {missing}"]
+    kg, acc = read_json(files["kgrad"]), read_json(files["accept"])
+    ks = {"ot_grad.yaml": read_yaml(files["ot_grad"]).get("k_grad"), "numerics_kgrad.json": kg.get("k_grad"),
+          "numerics_report.json": acc.get("k_grad"), "calib.json": read_json(files["calib"]).get("k_grad")}
+    if len({str(v) for v in ks.values()}) != 1:
+        probs.append(f"K_grad differs between files: {ks}")
+    if not kg.get("reference_ok"):
+        probs.append("numerics_kgrad.json: reference_ok is not true")
+    if acc.get("PASS") is not True:
+        probs.append("numerics_report.json: numerics acceptance did not PASS")
+    for name, r in (("numerics_kgrad.json", kg), ("numerics_report.json", acc)):
+        exp = r.get("expected_cells")
+        if not exp or r.get("n_distinct_cells") != exp or r.get("n_matrices") != exp * r.get("n_per_cell", 0):
+            probs.append(f"{name}: covers {r.get('n_distinct_cells')}/{exp} cells, {r.get('n_matrices')} matrices")
+    return probs
+
+
+def fresh_state_problems() -> list[str]:
+    """Before the first formal submission: no budget lock or tuning results from an earlier attempt."""
+    if Q.load_jobs():
+        return []
+    stale = [f for f in STATE_FILES if paths.proj(f).exists()]
+    return [f"empty queue but {stale} exist (left from an earlier attempt?): move them away first"] if stale else []
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tiers", nargs="+", default=["standard"], choices=["standard", "priority_ext", "other_ext"])
@@ -77,6 +114,9 @@ def main():
         print(f"cancelled {len(args.cancel)} job(s)")
         return
 
+    hard = g1_problems() + fresh_state_problems()
+    if hard:
+        sys.exit("not released (G1 outputs / state):\n  - " + "\n  - ".join(hard))
     probs = schedule_problems()
     if probs and not args.override_schedule:
         sys.exit("not released:\n  - " + "\n  - ".join(probs))

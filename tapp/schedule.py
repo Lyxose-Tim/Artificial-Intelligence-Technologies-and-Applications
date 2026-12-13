@@ -61,6 +61,8 @@ EVENT_FILES = {"params/budget_lock.yaml", "params/ssv2_C.yaml", "params/hmdb51_C
 def n_validations(start: int, n: int, val_every: int) -> int:
     """Validations while training episodes (start, start + n]: one at every multiple of ``val_every``
     plus one at the target if it is not a multiple (same rule as Trainer.train)."""
+    if n <= 0:
+        return 0
     end = start + n
     return end // val_every - start // val_every + int(end % val_every != 0)
 
@@ -73,7 +75,7 @@ def job_seconds(cfg: dict, calib: dict, E_ssv2: int) -> float:
             E = E_ssv2
         E = int(E)
         fam = _family(cfg["alignment"])
-        n_val = n_validations(int(cfg.get("partial_from") or 0), E, cfg["val_every"])
+        n_val = n_validations(int(cfg.get("partial_from") or 0), E, cfg["val_every"]) + int(cfg.get("pending_val", 0))
         return E * train_rate(calib, ds, cfg["method"]) + n_val * VAL_EPISODES * eval_rate(calib, ds, fam)
     proto = cfg["protocol"]
     src_method = cfg["source_run"].split("_")[0]
@@ -204,8 +206,12 @@ def verdict(jobs: list[SimJob], freeze: float, h0: float, spent_gpu_seconds: flo
     c2 = end_eval <= freeze + 4 * 3600
     c3 = need <= 0.8 * avail
     late = [j.id for j in real if j.incompressible and j.kind in ("train", "tune") and j.end > freeze]
+    # information only (§11.2 condition 1 covers incompressible jobs): every train / tune job
+    late_all = [j.id for j in real if j.kind in ("train", "tune") and j.end > freeze]
+    end_train_all = max((j.end for j in real if j.kind in ("train", "tune")), default=h0)
     return {"ok": c1 and c2 and c3, "c1_train_before_freeze": c1, "c2_eval_within_4h": c2,
             "c3_gpu_hours": c3, "incompressible_train_end_h": (end_train - h0) / 3600,
             "incompressible_eval_end_h": (end_eval - h0) / 3600, "freeze_h": (freeze - h0) / 3600,
             "gpu_hours_needed": need / 3600, "gpu_hours_available": avail / 3600,
-            "late_train_jobs": late, "makespan_h": (max((j.end for j in real), default=h0) - h0) / 3600}
+            "late_train_jobs": late, "all_train_end_h": (end_train_all - h0) / 3600,
+            "late_train_jobs_all": late_all, "makespan_h": (max((j.end for j in real), default=h0) - h0) / 3600}

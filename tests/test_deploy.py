@@ -100,7 +100,35 @@ def _fake_calib(proj):
              "eval": {ds: {f"{f}_{k}": 0.15 for f in ("B0", "C") for k in ("T8", "T16", "r7a")}
                       for ds in ("ssv2", "hmdb51")}}
     (proj / "params").mkdir(exist_ok=True)
-    (proj / "params" / "calib.json").write_text(json.dumps(calib), encoding="utf-8")
+    (proj / "params" / "calib.json").write_text(json.dumps(dict(calib, k_grad=50)), encoding="utf-8")
+
+
+def _fake_g1(proj, k_grad=50, PASS=True, cells=96):
+    import json
+
+    _fake_calib(proj)
+    (proj / "reports").mkdir(exist_ok=True)
+    (proj / "params" / "ot_grad.yaml").write_text(f"k_grad: {k_grad}\n", encoding="utf-8")
+    cov = {"n_distinct_cells": cells, "expected_cells": 96, "n_per_cell": 20, "n_matrices": cells * 20}
+    (proj / "reports" / "numerics_kgrad.json").write_text(json.dumps({"k_grad": 50, "reference_ok": True, **cov}))
+    (proj / "params" / "numerics_report.json").write_text(json.dumps({"k_grad": 50, "PASS": PASS, **cov}))
+
+
+def test_submit_g1_and_fresh_state_checks(proj):
+    sys.path.insert(0, str(CODE / "queue"))
+    import submit
+
+    assert submit.g1_problems() and "missing" in submit.g1_problems()[0]
+    _fake_g1(proj)
+    assert submit.g1_problems() == []
+    _fake_g1(proj, k_grad=30)
+    assert any("K_grad differs" in p for p in submit.g1_problems())
+    _fake_g1(proj, PASS=False, cells=95)
+    probs = submit.g1_problems()
+    assert any("did not PASS" in p for p in probs) and any("95/96" in p for p in probs)
+    assert submit.fresh_state_problems() == []
+    (proj / "params" / "ssv2_C.yaml").write_text("x: 1\n")
+    assert "ssv2_C.yaml" in submit.fresh_state_problems()[0]
 
 
 def test_budget_times_need_utc_offset():
@@ -118,7 +146,7 @@ def test_budget_first_batch_flows_from_comparison_to_simulation_and_submit(proj,
 
     import yaml
 
-    _fake_calib(proj)
+    _fake_g1(proj)
     env = dict(__import__("os").environ, TAPP_PROJ=str(proj), PYTHONUTF8="1")
     py = sys.executable
     import datetime as dt
@@ -146,6 +174,9 @@ def test_budget_first_batch_flows_from_comparison_to_simulation_and_submit(proj,
     assert r.returncode != 0 and "differs" in (r.stderr + r.stdout)
     r = subprocess.run([py, "queue/submit.py", "--dry-run"], cwd=CODE, env=env, capture_output=True, text=True)
     assert r.returncode == 0 and f"first batch: {choice}" in r.stdout, r.stdout + r.stderr
+    from tapp.registry import build_jobs
+
+    assert f"would submit {len(build_jobs(('standard',), choice))} job(s)" in r.stdout
     # infeasible 10k (deadline too close) -> exit code 3, and submit refuses (also: stale comparison H0)
     short = (now + dt.timedelta(hours=20)).isoformat()
     r = subprocess.run([py, "tools/budget.py", "--simulate", "--h0", h0, "--submit", short], cwd=CODE, env=env,
@@ -168,6 +199,7 @@ def test_n_validations_matches_trainer_rule():
     assert n_validations(10000, 10000, 2000) == 5    # gated continuation 10k -> 20k
     assert n_validations(0, 5000, 2000) == 3         # 2000, 4000 and the target 5000
     assert n_validations(4500, 500, 2000) == 1       # only the target 5000
+    assert n_validations(10000, 0, 2000) == 0
     for start, n, v in ((0, 23, 10), (7, 13, 10), (20, 10, 10), (3, 1, 5)):
         end = start + n
         assert n_validations(start, n, v) == sum(1 for k in range(start + 1, end + 1) if k % v == 0 or k == end)
@@ -199,6 +231,17 @@ def test_decide_counts_partial_runs_once():
     assert abs(left - (1000 * 0.5 + 500 * 0.15)) < 1e-9
     gated = next(j for j in build_sim_jobs(rem, calib, 20000) if j.id == GATED_RUN)
     assert abs(gated.seconds - (10000 * 0.5 + 5 * 500 * 0.15)) < 1e-9
+    # the other GPU's run is inside a validation: timing.json already says 10000 / 8000 episodes, the
+    # validation at that point is not finished (val_episode) -> it must still be scheduled
+    for done, val_ep, expect in ((10000, 8000, 500 * 0.15), (10000, 10000, None),
+                                 (8000, 6000, 2000 * 0.5 + 2 * 500 * 0.15), (8000, 8000, 2000 * 0.5 + 500 * 0.15)):
+        timing[part] = {"train_seconds": 4000.0, "episodes_done": done, "val_episode": val_ep}
+        _, rem = remaining_work(cfgs, lambda rd: status.get(rd.name), lambda rid: timing.get(rid, {}))
+        jobs = {j.id: j for j in build_sim_jobs(rem, calib, 20000)}
+        if expect is None:
+            assert part not in jobs
+        else:
+            assert abs(jobs[part].seconds - expect) < 1e-9 and jobs[part].priority == -1
     status[part] = "DONE"
     _, rem = remaining_work(cfgs, lambda rd: status.get(rd.name), lambda rid: timing.get(rid, {}))
     assert part not in {c["run_id"] for c in rem}
