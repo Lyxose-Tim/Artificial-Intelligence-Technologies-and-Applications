@@ -40,6 +40,15 @@ DEFAULT_SWAP = ["B2_ssv2_s916", "B2_ssv2_s2026", "A-O_ssv2_s916"]
 VARIANTS = ("own", "constref", "fixed", "uniform")
 
 
+REPRO_TOL = 1e-5  # percentage points; one query of 500 x 5 is 0.04
+
+
+def val_style_acc(fused: np.ndarray, y: np.ndarray) -> float:
+    """Accuracy exactly as tapp.engine.validate logs it: per-episode FP32 mean, then the mean of those values."""
+    per = (fused.argmax(-1) == y).astype(np.float32).mean(1)
+    return 100 * float(np.mean([float(v) for v in per]))
+
+
 def best_last_differ(paths, read_json) -> list[str]:
     out = []
     for d in sorted(paths.proj("runs").iterdir()):
@@ -127,12 +136,12 @@ def main():
                                    {}, args.num_workers, 2)
                 np.savez_compressed(out_dir / f"{rid}_{ck}_{split}.npz",
                                     **{k: res[k] for k in ("vis", "sem", "fused", "y", "episode")})
-                acc = float(100 * (res["fused"].argmax(-1) == res["y"]).mean())
+                acc = val_style_acc(res["fused"], res["y"])
                 rec = {"acc_fused": acc, "n_episodes": int(len(res["y"])), "manifest": m["name"]}
                 if split == "val":
                     ep = best["episode"] if ck == "best" else h[-1]["episode"]
                     rec["val_history_acc"] = next(r["acc_fused"] for r in h if r["episode"] == ep)
-                    rec["reproduces_val_history"] = abs(rec["val_history_acc"] - acc) < 1e-6
+                    rec["reproduces_val_history"] = abs(rec["val_history_acc"] - acc) < REPRO_TOL
                 summary[rid][ck] = rec
                 print(rid, ck, rec, flush=True)
                 del model
@@ -164,7 +173,7 @@ def main():
             np.savez_compressed(out_dir / f"{rid}_swap_{args.split}.npz", **arr)
             y = arr["y"]
             own_pred = arr["own_fused"].argmax(-1)
-            own_acc = float(100 * (own_pred == y).mean())
+            own_acc = val_style_acc(arr["own_fused"], y)
             rec = {"split": args.split, "manifest": m["name"], "n_episodes": int(len(y))}
             if args.split == "test":
                 ref = np.load(paths.run_dir(f"eval-closed_{rid}") / "preds_closed.npz")
@@ -174,7 +183,7 @@ def main():
                 h = read_json(paths.run_dir(rid) / "val_history.json")
                 best = max(h, key=lambda r: (r["acc_fused"], r["episode"]))
                 rec["val_history_acc"] = best["acc_fused"]
-                rec["reproduces_val_history"] = abs(best["acc_fused"] - own_acc) < 1e-6
+                rec["reproduces_val_history"] = abs(best["acc_fused"] - own_acc) < REPRO_TOL
 
             def margin(f):
                 true = np.take_along_axis(f, y[..., None], -1)[..., 0]

@@ -310,8 +310,6 @@ def fig_curves(st, plt):
                 continue
             e = np.array([h[0] for h in v["history"]]) / 1000
             a = np.array([h[1] for h in v["history"]])
-            ci = v["val_ci95_approx"] or 0
-            ax.fill_between(e, a - ci, a + ci, color=c, alpha=0.12, lw=0)
             ax.plot(e, a, "-", marker=mk, color=c, ms=3, mec="white", mew=0.4, label=f"seed {s}")
             b = v["best_episode"] / 1000
             ax.plot(b, v["best_val"], marker="*", color="black", ms=7, ls="", zorder=4)
@@ -328,13 +326,12 @@ def fig_curves(st, plt):
     fig.legend(handles=h, loc="outside lower center", ncol=3, fontsize=6)
     save(fig, "figS1_validation_curves",
          "Validation accuracy (500 fixed validation episodes) every 2,000 training episodes; star: checkpoint "
-         "selected by the pre-registered rule (highest validation accuracy, ties to the later one). Shaded band: "
-         "approximate 95% CI of a 500-episode validation estimate (per-episode SD of the same run on the test "
-         "manifest). Adjacent checkpoints usually differ by less than this band, so the selected checkpoint is "
-         "partly determined by validation noise (exploratory).",
+         "selected by the pre-registered rule (highest validation accuracy, ties to the later one). Only the best "
+         "and the last checkpoints were saved. The uncertainty of the best-vs-last choice is measured separately "
+         "by the paired re-evaluation on the same validation episodes (tools/posthoc.py ckpt-val).",
          "Small multiples of validation curves for 15 method/dataset cells; panels have their own y-axis range.",
          ["runs/*/val_history.json", "reports/analysis/stats.json (checkpoint_noise)"],
-         "approximate normal 95% CI, n = 500 validation episodes")
+         "none drawn (point values from val_history)")
     plt.close(fig)
 
 

@@ -202,8 +202,9 @@ def seed_consistency() -> dict:
 
 
 def checkpoint_noise() -> dict:
-    """Best-checkpoint rule on 500 validation episodes (D7): how far apart the candidates are,
-    relative to the validation interval (exploratory)."""
+    """Validation history and the checkpoint chosen by the D7 rule (best on 500 validation episodes, ties to
+    the later one). Descriptive only: the paired best-vs-last difference is measured by tools/posthoc.py
+    ckpt-val, not approximated here."""
     out = {}
     for d in sorted(paths.proj("runs").iterdir()):
         vh = d / "val_history.json"
@@ -212,15 +213,10 @@ def checkpoint_noise() -> dict:
         h = read_json(vh)
         best = max(h, key=lambda r: (r["acc_fused"], r["episode"]))
         last = h[-1]
-        # per-episode SD of the same run on the test manifest as the validation SD estimate
-        rid = d.name
-        sd = None
-        if run_exists(rid):
-            sd = 100 * correct(closed_preds(rid), "fused").mean(1).std(ddof=1)
-        n_val = 500
-        out[rid] = {"best_episode": best["episode"], "best_val": best["acc_fused"], "last_val": last["acc_fused"],
-                    "val_ci95_approx": (1.96 * sd / np.sqrt(n_val)) if sd is not None else None,
-                    "history": [(r["episode"], r["acc_fused"]) for r in h]}
+        accs = sorted((r["acc_fused"] for r in h), reverse=True)
+        out[d.name] = {"best_episode": best["episode"], "best_val": best["acc_fused"], "last_val": last["acc_fused"],
+                       "gap_best_to_runner_up": accs[0] - accs[1] if len(accs) > 1 else None,
+                       "history": [(r["episode"], r["acc_fused"]) for r in h]}
     return out
 
 
@@ -470,12 +466,12 @@ def write_md(st: dict, path: Path) -> None:
     for k, v in st["seed_consistency"].items():
         L.append(f"| {k} | {f(v['per_seed'].get('916'))} | {f(v['per_seed'].get('2026'))} | {f(v['mean'])} | "
                  f"{'yes' if v['same_sign'] else 'no'} |")
-    L += ["", "## D. Best-checkpoint rule (exploratory): validation accuracy at each 2k checkpoint", "",
-          "| run | best (episode) | best val | last val | val 95% CI ≈ ± | history |", "|---|---|---|---|---|---|"]
+    L += ["", "## D. Validation history and the D7 checkpoint (descriptive; paired best vs last: posthoc ckpt-val)", "",
+          "| run | best (episode) | best val | last val | gap to runner-up | history |", "|---|---|---|---|---|---|"]
     for k, v in st["checkpoint_noise"].items():
         hist = ", ".join(f"{e // 1000}k {a:.1f}" for e, a in v["history"])
         L.append(f"| {k} | {v['best_episode']} | {f(v['best_val'], 1)} | {f(v['last_val'], 1)} | "
-                 f"{f(v['val_ci95_approx'], 1)} | {hist} |")
+                 f"{f(v['gap_best_to_runner_up'], 2)} | {hist} |")
     L += ["", "## E. Legacy transposed layout under every query order (exploratory, saved scores only)", "",
           "| checkpoint | layout | test acc, query order = class order | all 120 orders: mean [min, max] | by order type |",
           "|---|---|---|---|---|"]

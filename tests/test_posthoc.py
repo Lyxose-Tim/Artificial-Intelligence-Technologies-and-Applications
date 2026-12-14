@@ -34,3 +34,20 @@ def test_alignment_variants_match_semantic_score():
     # lambda = 0: the constant-similarity plan is uniform
     Q0 = alignment_variants(C, vis, mask.sum(1), OTConfig(lam=0.0, tau=1.0, eps=0.05))["constref"][0][0, 0]
     assert torch.allclose(Q0, torch.full((7, 3), 1 / 21), atol=1e-6)
+
+
+def test_val_style_acc_matches_training_log():
+    import numpy as np
+    import torch
+
+    from posthoc import REPRO_TOL, val_style_acc
+
+    y = np.tile(np.arange(5), (500, 1))
+    fused = np.zeros((500, 5, 5))
+    fused[:, np.arange(3), np.arange(3)] = 1.0      # 3 of 5 correct in every episode
+    fused[:, 3, 0] = fused[:, 4, 0] = 1.0
+    logged = 100 * float(np.mean([float(torch.tensor([1., 1., 1., 0., 0.]).mean()) for _ in range(500)]))
+    assert logged != 60.0 and abs(val_style_acc(fused, y) - logged) < 1e-9
+    assert abs(100 * (fused.argmax(-1) == y).mean() - logged) < REPRO_TOL   # plain mean also within tolerance
+    fused[0, 2, 2] = 0.0; fused[0, 2, 1] = 1.0                            # one query wrong: 0.04 pp
+    assert abs(val_style_acc(fused, y) - logged) > REPRO_TOL
