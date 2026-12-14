@@ -107,7 +107,7 @@ def main():
     from tapp.corpus import load_corpus
     from tapp.data.episodes import load_manifest
     from tapp.data.loader import EpisodeDataset, make_loader
-    from tapp.engine import episode_forward
+    from tapp.engine import episode_forward, setup_determinism
     from tapp.evaluation import load_trained, run_manifest
     from tapp.fileio import read_json, write_json
 
@@ -131,6 +131,7 @@ def main():
             summary[rid] = {"best_episode": best["episode"], "last_episode": h[-1]["episode"]}
             for ck in ckpts:
                 model, scfg = load_trained(rid, dev, ck)
+                setup_determinism(scfg.get("seed", 916))  # same settings as evaluate.py / train.py
                 ds, m = dataset(scfg["dataset"], split)
                 res = run_manifest(model, ds, load_corpus(scfg["dataset"], scfg["corpus"]), method_spec(scfg), dev,
                                    {}, args.num_workers, 2)
@@ -150,6 +151,7 @@ def main():
         runs = args.runs or DEFAULT_SWAP
         for rid in runs:
             model, scfg = load_trained(rid, dev, "best")
+            setup_determinism(scfg.get("seed", 916))  # same settings as evaluate.py / train.py
             spec = method_spec(scfg)
             if spec.alignment != "ot":
                 sys.exit(f"{rid}: swap needs an OT method")

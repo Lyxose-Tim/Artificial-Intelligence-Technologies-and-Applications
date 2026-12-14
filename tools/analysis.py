@@ -249,7 +249,8 @@ def query_order_simulation() -> dict:
             sem_p = np.transpose(S_p, (0, 2, 1)) if legacy else S_p
             acc = 100 * float(((vis_p * sem_p).argmax(-1) == pi[None, :]).mean())
             invol = bool((pi[pi] == np.arange(n)).all())
-            # the true class of row r gets S[pi^2(r), r]: the diagonal (own query) iff pi^2(r) = r
+            # the true class of row r gets S[pi^2(r), r]: a diagonal entry iff pi^2(r) = r (a true query-text
+            # match, not necessarily the query at position r)
             key = f"{int((pi[pi] == np.arange(n)).sum())} rows with pi^2(r) = r"
             groups.setdefault(key, []).append(acc)
             rows.append(acc)

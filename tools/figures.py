@@ -327,8 +327,9 @@ def fig_curves(st, plt):
     save(fig, "figS1_validation_curves",
          "Validation accuracy (500 fixed validation episodes) every 2,000 training episodes; star: checkpoint "
          "selected by the pre-registered rule (highest validation accuracy, ties to the later one). Only the best "
-         "and the last checkpoints were saved. The uncertainty of the best-vs-last choice is measured separately "
-         "by the paired re-evaluation on the same validation episodes (tools/posthoc.py ckpt-val).",
+         "and the last checkpoints were saved. The best and last checkpoints are re-evaluated on the same 500 "
+         "validation episodes (tools/posthoc.py ckpt-val); paired differences in fused accuracy are reported "
+         "separately. This does not estimate the full selection effect of choosing among five checkpoints.",
          "Small multiples of validation curves for 15 method/dataset cells; panels have their own y-axis range.",
          ["runs/*/val_history.json", "reports/analysis/stats.json (checkpoint_noise)"],
          "none drawn (point values from val_history)")
