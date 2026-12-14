@@ -1,0 +1,17 @@
+{
+  "hashes": {
+    "T0": "316b1280934f482b4c971a3714125151ee5e754daf52cb8d08ea05f14fb9079a",
+    "Ta": "3759c0de32cb48419518d8aad5b947ed93259f9d86c3ab690116edb13be0c0ab",
+    "Td": "836df2631594438b412626c6b16799ed33dd651d6d230aa77a21d32fa1bfb350"
+  },
+  "records": {
+    "draft.psv": "b5f16ba8a671ad5633d0957d6a6f38655031a31caac2f1c2f575d3943f80df8c",
+    "edits.json": "96e10da4f0bcd74e09fb720a18bfe466a244f7ee817a456e08b6484dfe407875",
+    "generation.md": "66458afb9598ccf85a50eaa542e1f3f753f4cdace85123cd1b0d0a0ba9a06ad0",
+    "comparison.csv": "5822170b6c4b500cf2564841dca824cd7974d9cdfba1e96a2780c269abeff1e6",
+    "qc.json": "6075711fc2d4591f195fbbdacb61843aa0de5572d269f3c1f154f269808599d6"
+  },
+  "prompt": "A video of action about {key}: {sentence}",
+  "date": "2026-12-14",
+  "status": "frozen before E3 diagnostics, no human signature"
+}

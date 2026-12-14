@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "stage": 1,
+    "sentence": "A hand or tool hovers close to the intact stack.",
+    "reason": "Do not impose an upright shape."
+  },
+  {
+    "id": 33,
+    "stage": 1,
+    "sentence": "The object is gripped short of the target surface.",
+    "reason": "Avoid specifying a side."
+  },
+  {
+    "id": 33,
+    "stage": 2,
+    "sentence": "A pull draws the object toward the other thing and onto it.",
+    "reason": "No particular edge is required."
+  },
+  {
+    "id": 60,
+    "stage": 2,
+    "sentence": "The opening comes into view, exposing the interior.",
+    "reason": "Both sources start empty yet remove contents. Show the interior without assuming removal or rotation."
+  },
+  {
+    "id": 65,
+    "stage": 3,
+    "sentence": "Liquid spills over the rim of the container.",
+    "reason": "Do not require a visible trail on the outside."
+  },
+  {
+    "id": 66,
+    "stage": 1,
+    "sentence": "Three objects are held clear of the table.",
+    "reason": "Avoid assuming the initial height."
+  },
+  {
+    "id": 66,
+    "stage": 2,
+    "sentence": "The objects move toward the tabletop.",
+    "reason": "Direction need not be downward."
+  }
+]

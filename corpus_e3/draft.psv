@@ -1,0 +1,76 @@
+0|The person grips the source container with the substance still inside.|A stream flows out of the source container into the target container.|The target container holds the poured substance at a higher level.|source,stream,higher level
+1|A hand or tool hovers close to the upright stack.|A gentle poke makes contact while the stacked items stay together.|The implement pulls back and the stack remains intact.|approach,contact,no collapse
+2|The hand forms a grip as though holding a poking tool.|The hand or tool moves forward in a poking gesture.|The motion stops short of contact with the object.|mimed grip,advance,no contact
+3|One end of the object starts to rise from its resting position.|The raised end is held above the other end.|The object stays tilted without the raised end dropping down.|rise,hold,no drop
+4|A grip forms around the part in its original position.|The part shifts or turns relative to the rest of the object.|The moving part comes to rest in its new position.|part,relative motion,new pose
+5|The two objects sit close together.|The gap widens as the objects move apart.|The objects are separated by a greater distance.|near,widen,apart
+6|The object in front blocks the view behind it.|Part of what lies behind appears as the object moves aside.|The covering object is removed and the hidden item is fully exposed.|occluded,partial,exposed
+7|The end of the object lines up just outside the socket.|The object is pushed partway into the opening.|The plug sits fully inserted in the socket.|alignment,insertion,connection
+8|The object is held with its contents inside.|The opening tilts downward as the object tips over.|The contents fall out through the opening.|inside,tilt,out
+9|Separate items are ready for stacking.|One item is set directly atop another.|The items form a single stack with multiple layers.|separate,place,layers
+10|The object is lowered onto the slanted surface.|It rests at the point of contact without sliding.|The object stays at the same height on the slope.|placement,rest,no descent
+11|The object rests on the supporting surface.|A push moves it across the surface.|The object loses its balance and falls down.|rest,across,fall
+12|The object sits in the hand before the toss.|The object leaves the hand and rises into the air.|The hand catches the object on its way back down.|held,rising,caught
+13|The object is set upright on its end on the table.|It stands unsteadily and begins to lean.|The object tips over and lands on its side.|upright,lean,side
+14|One object is held a short distance from the other.|The gap narrows without the objects touching.|The two objects are held still side by side.|gap,approach,adjacent
+15|The fingers close as though picking up an object.|The hand mimes placing the object beneath another item.|The gesture ends without actually putting anything underneath.|mimed lift,under gesture,no placement
+16|A finger or object reaches toward the stationary target.|A light poke makes brief contact with the target.|The target stays in place or shifts only a tiny amount.|approach,light contact,negligible motion
+17|The camera faces the object from a distance.|The object grows in the frame as the camera moves closer.|The camera shows a close view of the object.|distant,larger,close view
+18|The poking tool approaches the object in view.|A push against the object starts it turning.|The object continues spinning after the poke.|approach,turn,spin
+19|Hands touch the object resting on the table.|The push slides it toward the edge of the table.|The object drops over the edge onto the floor.|contact,edge,fall
+20|The container holding the substance is accidentally knocked over.|The substance pours out and spreads beside the other object.|Some or all of the area beside the object is covered by the spill.|tip,outflow,beside
+21|The hands begin a twisting gesture around the object.|The hands turn while the object itself stays unmoved.|The twisting attempt stops with the object still unchanged.|gesture,no twist,failed attempt
+22|Both ends of the intact object are held apart.|The object stretches and changes shape as the ends are pulled.|The object breaks apart into two separate pieces.|intact,stretch,two pieces
+23|One end of the object is gripped and lifted.|The raised end is held above its original position.|The grip opens and the lifted end drops down.|lift,hold,release
+24|The object is held steady with the items resting on top of it.|One side rises slightly as the supporting object tilts under the items.|The support remains at a slight angle and the items do not fall off.|on top,slight tilt,no fall
+25|The substance is gathered in one area for spreading.|A continuous smearing motion draws the substance across the surface.|An even coating of the substance covers the surface.|local,spread,coating
+26|Contact is made with a part of the object.|The touch remains steady without moving the part.|Contact continues at the same spot with the part still in place.|contact,steady,unchanged
+27|The camera begins a leftward turn while filming the scene.|The view shifts as the camera pans steadily to the left.|Filming continues with the camera facing farther left than before.|start left,pan left,end left
+28|Hands or an object are positioned close to the stationary target.|A push makes the target move a short distance.|The target rests only slightly away from its original position.|near,push,slight shift
+29|The covering conceals the object underneath.|Part of the object appears as the covering comes off.|The covering is removed and the object beneath is fully visible.|covered,partial,uncovered
+30|A steady grip holds the object on the starting surface.|The object moves across the surface while keeping its balance.|The object is set down at its destination without falling.|grip,balanced,no fall
+31|The object is held clear of the other object.|It is carried past the other object toward the space behind it.|The object comes to rest behind the other one.|held,pass,behind
+32|The objects are separate and ready for attachment.|The two surfaces come into contact.|The objects stay securely joined at the contact point.|separate,contact,joined
+33|The object is gripped beside the target surface.|A pull draws the object toward and over the edge of the surface.|The pulled object rests on top of the other thing.|grip,pull,onto
+34|A hole is dug in the ground or another medium.|The object sits inside the open hole.|The excavated material covers the object and hides it from view.|hole,inside,covered
+35|The items are held clear of the surface.|The group of items moves toward the surface.|The given number of items rests on the surface.|held,approach,count retained
+36|The object is set down on the flat surface.|It starts turning and rolling forward.|The object rolls farther along the surface until it stops or reaches its destination.|set down,roll,travel
+37|The intact object begins to bend under pressure.|The bend deepens as the object changes shape.|The object snaps at the bend.|intact,deform,break
+38|The object to be shown is hidden behind another object.|A portion of the rear object comes into view.|The previously hidden object is fully visible.|behind,partial,shown
+39|A hand makes an opening gesture at the closed object.|The gesture continues but no opening appears.|The pretend motion stops and the object remains closed.|closed,mime,no opening
+40|The empty hand forms a grip as if holding an object.|The hand lowers toward another object in a placing motion.|The gesture ends with nothing added on top.|empty grip,lower,no object
+41|The camera starts backing away from the object.|The object occupies less of the frame as the camera retreats.|The camera shows the object from much farther away.|backward,smaller,distant
+42|The wiping tool is held near the substance.|The tool presses against the surface and sweeps the substance away.|The wiped area is clean and clear of the substance.|tool,pressure,removed
+43|The hands form a grip as if holding something above the target.|The hands sweep outward as though spreading air over it.|The spreading gesture lingers briefly with no visible substance deposited.|mime,sweep,no deposit
+44|One object is raised into the space above the other.|The upper object is held steady with a gap below it.|It stays suspended over the lower object without being lowered.|raise,gap,still above
+45|A wiping gesture starts just clear of the surface.|The tool sweeps across without making firm contact.|The attempted wipe ends without removing the substance.|mime,poor contact,no removal
+46|The hand curls as though holding an object above the surface.|The hand moves down toward the surface in a placing gesture.|It stops just above the surface without setting anything down.|mime,downward,stop above
+47|The two objects start apart.|Both objects move toward the narrowing gap.|The objects collide with one another.|apart,converge,collision
+48|The hands make a gesture as if gripping the object to flip it.|The hands rotate in a pretend flipping motion.|They hold the inverted pose briefly without actually flipping the object.|grip gesture,mime,inverted pose only
+49|The object is held ready for display.|It is brought in front of the camera.|The object is clearly visible within the frame.|ready,present,visible
+50|The object is held above the surface with a gap below.|The released object falls through the gap.|The object touches down on the surface.|above,free fall,contact
+51|Pressure on the object starts it moving.|The push brings the object close to losing its balance.|The object stays on the support without falling off.|push,near imbalance,no fall
+52|Loose items are gathered together.|Items are placed atop one another as the pile grows.|The gathered items form a finished pile.|gather,add,pile
+53|Several similar things lie together on the table.|A hand reaches among them and grasps one item.|The hand holds one item apart from the others.|similar group,grasp one,separate one
+54|The object is held away from the other one.|It moves toward the space in front of the other object.|The placed object rests in the foreground ahead of the other.|held,approach,front
+55|The object is held at a tilt above the table.|It is lowered until its side touches the tabletop.|The object remains lying sideways on the table rather than upright.|tilt,side contact,not upright
+56|The surface is gripped with the objects resting on it.|Lifting the surface raises one side above the other.|The objects begin sliding down the raised surface.|rest,raise,slide down
+57|A hand or implement is poised near the object.|A poke makes contact and shifts the object a little.|The object rests slightly displaced from its starting point.|poised,poke,small shift
+58|The object is held outside the container.|It moves toward the opening of the container.|The object is set down inside the container.|outside,opening,inside
+59|A hand reaches for the object on the right.|A pull draws the object leftward across the view.|The object comes to rest in a new spot on the left.|right,pull left,left
+60|The container is held up for inspection.|The opening is turned toward the viewer to expose the interior.|The inside of the container is visible with nothing in it.|display,expose,empty
+61|The container holding the substance is knocked over by accident.|The substance streams out and spreads behind the other object.|The spilled substance covers the area behind the object.|tip,behind,covered
+62|The object rests at the top of the slope.|It begins rolling down the slanted surface.|The rolling object reaches the bottom of the slope.|top,roll down,bottom
+63|The object is held in the hand in view.|The hand carries it behind the other object.|The object stays held out of sight behind the obstruction.|held,behind,obscured
+64|A firm grip forms around the resting object.|The whole object rises steadily clear of its support.|It stays held up without dropping back down.|grip,fully lifted,no drop
+65|A stream of liquid enters the container.|The rising liquid reaches the rim as pouring continues.|Liquid spills over the rim and down the outside.|stream,rim,overflow
+66|Three objects are held above the table.|The objects move down toward the tabletop.|All three objects rest on the table.|three,lower,three on table
+67|Pressure is applied in an attempt to bend the object.|The object stays rigid under the bending force.|The attempt ends with no change in the object's shape.|attempt,rigid,no change
+68|The container is held with liquid inside.|Liquid flows out through the tilted opening.|The container is empty as the flow ends.|inside,outflow,empty
+69|The object is gripped in the throwing hand.|The released object flies through the air toward the surface.|The thrown object lands on the surface.|held,airborne,landing
+70|The object is set onto the unstable support.|The supporting surface begins to give way under the weight.|The object falls down as the support fails.|placement,give way,fall
+71|The empty container is held in a pouring position.|The container tilts forward in a pretend pouring motion.|Nothing flows out of the downward facing opening.|empty,mimed pour,nothing exits
+72|A grip is taken on the object while it is still inside.|A pull draws the object partway out of its enclosure.|The extracted object is completely clear of its original location.|inside,pull,clear
+73|A hand brings the object into the space in front of another object.|The nearer object is held steady with the other one behind it.|The hand keeps it in front without moving it away from that position.|front,steady,held
+74|The object supporting an item is angled to one side.|The tilted support begins to wobble with the item on top.|The item loses contact and drops off the support.|tilt,wobble,fall off
+75|The object is visible in front of the camera at its starting distance.|The object moves away and appears smaller in the frame.|The distant object continues moving farther from the camera.|near,recede,still moving
