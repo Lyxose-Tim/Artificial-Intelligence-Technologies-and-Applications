@@ -342,6 +342,7 @@ def main():
     ap.add_argument("--expect-commit", default=None, help="commit the server checkout must be at")
     ap.add_argument("--skip-gpu", action="store_true")
     ap.add_argument("--skip-data", action="store_true")
+    ap.add_argument("--out", default="preflight.json", help="file name under $PROJ/reports (keep archived reports)")
     args = ap.parse_args()
     sys.path.insert(0, str(CODE / "tools"))
     rep = Report()
@@ -365,7 +366,7 @@ def main():
     if not args.skip_data:
         rep.guard("data", lambda: check_data(rep, cmn))
     rep.guard("resources", lambda: check_resources(rep))
-    out = paths.proj("reports", "preflight.json")
+    out = paths.proj("reports", Path(args.out).name)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M:%S"), "host": platform.node(),
                                "seconds": round(time.time() - t0, 1), "n_fail": len(rep.failed),

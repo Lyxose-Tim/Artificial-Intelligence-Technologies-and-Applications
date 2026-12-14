@@ -232,7 +232,8 @@ def query_order_simulation() -> dict:
     axis, so permuting the queries permutes the rows of vis and S. With query row r holding the query of
     class pi(r), the legacy layout scores (r, c) with S[pi(c), r]; the label of row r is pi(r). All 5! = 120
     orders are enumerated (the test protocol uses the identity). The same on B0 (fixed layout) must leave the
-    accuracy unchanged (control). Orders are grouped by involution (pi = pi^-1) and fixed points.
+    accuracy unchanged (control). Row r (true class pi(r)) receives the semantic score S[pi^2(r), r], i.e. the
+    diagonal entry only where pi^2(r) = r; orders are grouped by that count (5 for the 26 involutions).
     """
     import itertools
 
@@ -252,7 +253,8 @@ def query_order_simulation() -> dict:
             sem_p = np.transpose(S_p, (0, 2, 1)) if legacy else S_p
             acc = 100 * float(((vis_p * sem_p).argmax(-1) == pi[None, :]).mean())
             invol = bool((pi[pi] == np.arange(n)).all())
-            key = f"{'involution' if invol else 'other'}, {int((pi == np.arange(n)).sum())} fixed points"
+            # the true class of row r gets S[pi^2(r), r]: the diagonal (own query) iff pi^2(r) = r
+            key = f"{int((pi[pi] == np.arange(n)).sum())} rows with pi^2(r) = r"
             groups.setdefault(key, []).append(acc)
             rows.append(acc)
             if perm != tuple(range(n)):  # the protocol order is reported separately
@@ -341,6 +343,41 @@ def r7b() -> dict:
     return out
 
 
+def prior_removal(ms, cfg, Q, U, tv) -> dict:
+    """Same B2 representation without the temporal prior (exploratory; from the saved P alone).
+
+    Semi-relaxed optimality: P_ij = exp((f_i + g_j - K_ij) / eps) with g_j = tau (log b_j - log m_j), m the
+    column mass, so K_ij = g_j - eps log P_ij up to a row constant (rows are hard constraints: row constants do
+    not change the plan). With K = 1 - C + lambda R this gives the similarity part C up to row constants;
+    re-solving with lambda must reproduce P (check), re-solving with lambda = 0 gives the plan without prior,
+    compared with its own constant-similarity reference (uniform). Contrast: SD of the row-centred similarity
+    and of the row-centred lambda R, both in units of eps.
+    """
+    import torch
+
+    from tapp.scoring import ot as ot_mod
+
+    M, S = ms[0].shape
+    R = ot_mod.temporal_prior(M, S).double().numpy()
+    tight = dict(eps=cfg.eps, tau=cfg.tau, max_iter=100000, tol_p=1e-14, tol_row=1e-14)
+
+    def solve(cos, lam):
+        return ot_mod.solve(torch.tensor(cos)[None], ot_mod.OTConfig(lam=lam, **tight))[0][0].numpy()
+
+    rep_err, d_lam, d_0, contrast = [], [], [], []
+    for P in ms:
+        g = cfg.tau * (np.log(1.0 / S) - np.log(P.sum(0)))
+        cos = 1 - (g[None, :] - cfg.eps * np.log(P)) + cfg.lam * R
+        rep_err.append(float(np.abs(solve(cos, cfg.lam) - P).max()))
+        d_lam.append(tv(P, Q))
+        d_0.append(tv(solve(cos, 0.0), U))
+        contrast.append(float((cos - cos.mean(1, keepdims=True)).std() / cfg.eps))
+    return {"reproduce_max_abs": max(rep_err), "tv_to_ref_with_prior": float(np.mean(d_lam)),
+            "tv_to_ref_without_prior": float(np.mean(d_0)), "increased": int(sum(b > a for a, b in zip(d_lam, d_0))),
+            "n": len(ms), "similarity_contrast_over_eps": [float(np.mean(contrast)), min(contrast), max(contrast)],
+            "prior_contrast_over_eps": float((cfg.lam * (R - R.mean(1, keepdims=True))).std() / cfg.eps)}
+
+
 def fig1_shape() -> dict:
     """Descriptive shape of the Fig. 1 P matrices (18 frozen SSv2 test videos, seed 916; exploratory).
     Per stage j: centre of mass over the 7 temporal positions and normalized entropy of P[:, j] / sum_i P[i, j]."""
@@ -372,6 +409,8 @@ def fig1_shape() -> dict:
                   "monotone_frac": float(np.mean([(np.diff(c) > 0).all() for c in com])),
                   "norm_entropy_mean": ent.mean(0).tolist(), "max_entry": float(max(m.max() for m in ms)),
                   "col_mass_range": [float(min(m.sum(0).min() for m in ms)), float(max(m.sum(0).max() for m in ms))]}
+        if j == "B2":
+            out["B2_prior_removed"] = prior_removal(ms, cfg, Q, U, tv)
         if j in ("B1", "B2"):
             d = {"constref": [tv(m, Q) for m in ms], "uniform": [tv(m, U) for m in ms], "B0": [tv(m, B0) for m in ms]}
             out[j]["tv_mean"] = {k: float(np.mean(v)) for k, v in d.items()}
@@ -485,7 +524,7 @@ def write_md(st: dict, path: Path) -> None:
               "| method | stage centres (position 1–7), mean ± sd over videos | normalized entropy per stage | "
               "monotone | max entry | column mass range |", "|---|---|---|---|---|---|"]
         for j, v in st["fig1_shape"].items():
-            if j == "constref_params":
+            if j in ("constref_params", "B2_prior_removed"):
                 continue
             cen = ", ".join(f"{m:.2f} ± {s:.2f}" for m, s in zip(v["stage_centre_mean"], v["stage_centre_sd"]))
             L.append(f"| {j} | {cen} | {', '.join(f'{e:.2f}' for e in v['norm_entropy_mean'])} | "
@@ -499,6 +538,15 @@ def write_md(st: dict, path: Path) -> None:
             v = st["fig1_shape"][j]
             L.append(f"| {j} | {v['tv_mean']['constref']:.4f} | {v['tv_mean']['uniform']:.4f} | "
                      f"{v['tv_mean']['B0']:.4f} | {v['tv_order_constref_lt_uniform_lt_B0']:.0%} |")
+        pr = st["fig1_shape"].get("B2_prior_removed")
+        if pr:
+            sc = pr["similarity_contrast_over_eps"]
+            L += ["", f"Same B2 representation without the temporal prior (similarity part recovered from P by the "
+                  f"semi-relaxed optimality conditions; re-solving with lambda reproduces P to {pr['reproduce_max_abs']:.1e}): "
+                  f"TV to the respective constant-similarity reference {pr['tv_to_ref_with_prior']:.4f} (lambda as trained) "
+                  f"-> {pr['tv_to_ref_without_prior']:.4f} (lambda = 0), larger in {pr['increased']}/{pr['n']} videos. "
+                  f"Row-centred similarity contrast {sc[0]:.3f} eps (range {sc[1]:.3f}-{sc[2]:.3f}) vs temporal-prior "
+                  f"contrast {pr['prior_contrast_over_eps']:.3f} eps."]
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 

@@ -1,7 +1,7 @@
 """Post-hoc analyses after the formal runs (exploratory; never selects a model, parameter, threshold or budget).
 
     python tools/posthoc.py ckpt-val  [--runs ID ...] [--gpu 0]     # best vs last checkpoint, 500 val episodes
-    python tools/posthoc.py swap      [--runs ID ...] [--gpu 1]     # alignment-weight substitution, test episodes
+    python tools/posthoc.py swap      [--runs ID ...] [--gpu 1]     # alignment-weight substitution, 500 val episodes
     python tools/posthoc.py ckpt-test [--runs ID ...] [--gpu 0]     # OPTIONAL, user decision: last checkpoint, test
 
 Outputs only under $PROJ/posthoc/<task>/ (per-episode predictions + summary.json); runs/, queue/ and params/
@@ -11,11 +11,16 @@ ckpt-val  Default runs: every train run whose best checkpoint (val_history) is n
           last checkpoints were saved. Both checkpoints are re-evaluated on the same 500 validation episodes
           (episodes/<ds>/val.json, the episodes used for selection); the recomputed accuracies must equal
           val_history (reproducibility check). The paired per-episode difference is analysed locally.
-swap      Default runs: B2_ssv2_s916, B2_ssv2_s2026, A-O_ssv2_s916. With the trained model, its features and its
-          cosine matrices C unchanged, the semantic score sem = sum_ij P_ij C_ij is recomputed with P replaced by
-          (own) the method's own OT plan, (constref) the OT plan for a constant C under the same lambda / tau /
-          eps (prior, entropy and marginals only), (fixed) the B0 windows, (uniform) 1 / (M S). fused =
-          vis * sem * 64 as in the model. The own variant must reproduce the saved closed-set predictions.
+swap      Default runs: B2_ssv2_s916, B2_ssv2_s2026, A-O_ssv2_s916 (best checkpoints); default split: the 500
+          validation episodes (--split test only on the user's decision). With the trained model, its features
+          and the real cosine matrices C unchanged, sem = sum_ij P_ij C_ij is recomputed with P replaced by
+          (own) the method's own OT plan, (constref) the OT plan of a constant C under the same lambda / tau / eps
+          (C is constant only while solving for that plan; it is then applied to the real C), (fixed) the B0
+          windows, (uniform) 1 / (M S); fused = vis * sem * 64 as in the model. Reported per variant: fused
+          accuracy, mean margin (true-class fused score minus the strongest wrong class) and its change against
+          own, top-1 changes, wrong->right and right->wrong counts. A lower sem alone is not evidence: own maximises
+          <P, C> minus the same prior / entropy terms, so its sem is never below constref's for any pair. Check:
+          own must reproduce val_history (val) or preds_closed.npz (test).
 ckpt-test Pre-registered sensitivity rule (plan §6.5 main table unchanged): the same default runs as ckpt-val,
           last checkpoint, the full 10,000-episode test manifest; every result is reported, nothing is
           re-selected. Runs whose best checkpoint is the last one reuse their existing predictions.
@@ -83,6 +88,7 @@ def main():
     ap.add_argument("--runs", nargs="*", default=None)
     ap.add_argument("--gpu", type=int, default=0)
     ap.add_argument("--num-workers", type=int, default=8)
+    ap.add_argument("--split", choices=["val", "test"], default="val", help="swap only")
     args = ap.parse_args()
     os.environ.setdefault("CUDA_VISIBLE_DEVICES", str(args.gpu))
     import torch
@@ -139,7 +145,7 @@ def main():
             if spec.alignment != "ot":
                 sys.exit(f"{rid}: swap needs an OT method")
             corpus = load_corpus(scfg["dataset"], scfg["corpus"])
-            ds, m = dataset(scfg["dataset"], "test")
+            ds, m = dataset(scfg["dataset"], args.split)
             keep = {f"{v}_{k}": [] for v in VARIANTS for k in ("sem", "fused")}
             keep.update(vis=[], y=[], episode=[], P_own=[])
             cache = {}
@@ -155,15 +161,32 @@ def main():
                     keep["y"].append(batch["y"].numpy())
                     keep["episode"].append(batch["episode"])
             arr = {k: np.stack(v) if k != "episode" else np.asarray(v) for k, v in keep.items()}
-            np.savez_compressed(out_dir / f"{rid}_swap_test.npz", **arr)
-            ref = np.load(paths.run_dir(f"eval-closed_{rid}") / "preds_closed.npz")
+            np.savez_compressed(out_dir / f"{rid}_swap_{args.split}.npz", **arr)
             y = arr["y"]
             own_pred = arr["own_fused"].argmax(-1)
-            rec = {"reproduce_max_abs_fused": float(np.abs(arr["own_fused"] - ref["fused"]).max()),
-                   "reproduce_top1_agree": float((own_pred == ref["fused"].argmax(-1)).mean())}
+            own_acc = float(100 * (own_pred == y).mean())
+            rec = {"split": args.split, "manifest": m["name"], "n_episodes": int(len(y))}
+            if args.split == "test":
+                ref = np.load(paths.run_dir(f"eval-closed_{rid}") / "preds_closed.npz")
+                rec["reproduce_max_abs_fused"] = float(np.abs(arr["own_fused"] - ref["fused"]).max())
+                rec["reproduce_top1_agree"] = float((own_pred == ref["fused"].argmax(-1)).mean())
+            else:
+                h = read_json(paths.run_dir(rid) / "val_history.json")
+                best = max(h, key=lambda r: (r["acc_fused"], r["episode"]))
+                rec["val_history_acc"] = best["acc_fused"]
+                rec["reproduces_val_history"] = abs(best["acc_fused"] - own_acc) < 1e-6
+
+            def margin(f):
+                true = np.take_along_axis(f, y[..., None], -1)[..., 0]
+                wrong = np.where(np.arange(f.shape[-1]) == y[..., None], -np.inf, f).max(-1)
+                return true - wrong
+
+            m_own = margin(arr["own_fused"])
             for v in VARIANTS:
                 pred = arr[f"{v}_fused"].argmax(-1)
+                mv = margin(arr[f"{v}_fused"])
                 rec[v] = {"acc_fused": float(100 * (pred == y).mean()),
+                          "margin_mean": float(mv.mean()), "margin_change_vs_own": float((mv - m_own).mean()),
                           "acc_sem": float(100 * (arr[f"{v}_sem"].argmax(-1) == y).mean()),
                           "top1_changed_vs_own": float((pred != own_pred).mean()),
                           "wrong_to_right": int(((own_pred != y) & (pred == y)).sum()),
