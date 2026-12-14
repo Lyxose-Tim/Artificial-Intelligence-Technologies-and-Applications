@@ -13,7 +13,8 @@ distinct cells x 20 matrices, all PASS, synthetic cells identical to the pre-tra
 every ckpt-val record recomputed from its per-episode scores equals the server summary and the archived
 val_history; best / last episodes equal D7; swap metrics recomputed from scores; B2_ssv2_s916 swap `own` equals
 ckpt-val `best` bit for bit. Analysis (exploratory, episode sampling only, paired bootstrap 10k, seed 0):
-best - last per run; variant - own per swap run for fused accuracy, margin and semantic-only accuracy.
+best - last per run; variant - own per swap run for fused accuracy, margin and semantic-only accuracy, and
+the difference in differences (own - variant on semantic-only accuracy) - (own - variant on fused accuracy).
 """
 from __future__ import annotations
 
@@ -154,7 +155,8 @@ def main(argv=None) -> int:
         check(np.isfinite(P).all() and np.allclose(P.sum(-1), 1 / P.shape[-2], atol=1e-6), f"{rid} P rows")
         co, mo = z["own_fused"].argmax(-1) == y, margin(z["own_fused"], y)
         cs = z["own_sem"].argmax(-1) == y
-        rec = {}
+        rec = {"note": "P rows checked for P_own only (the other variants are built by definition); "
+                       "A-O constref == uniform is checked on the fused scores"}
         for v in VARIANTS:
             f = z[f"{v}_fused"]
             p, s = f.argmax(-1), sw[rid][v]
@@ -166,6 +168,10 @@ def main(argv=None) -> int:
                       "fused_minus_own": paired_ci(c.mean(1) - co.mean(1), idx),
                       "sem_minus_own": paired_ci(c_sem.mean(1) - cs.mean(1), idx),
                       "margin_mean": float(m.mean()), "margin_minus_own": paired_ci((m - mo).mean(1), idx, 1.0),
+                      # own's semantic-only gain over v minus its fused gain over v (difference in differences)
+                      "own_sem_gain_minus_fused_gain": paired_ci(
+                          (cs.mean(1) - c_sem.mean(1)) - (co.mean(1) - c.mean(1)), idx),
+                      "top1_changed": int((p != z["own_fused"].argmax(-1)).sum()),
                       "top1_changed_pct": float(100 * (p != z["own_fused"].argmax(-1)).mean()),
                       "wrong_to_right": int((~co & c).sum()), "right_to_wrong": int((co & ~c).sum())}
         if rid.startswith("A-O"):
