@@ -339,33 +339,46 @@ def fig_curves(st, plt):
 
 
 def fig_query_order(st, plt):
+    """All 120 query orders per checkpoint: one dot each (jittered), grouped by order type."""
     q = st["query_order"]
-    fig, ax = plt.subplots(figsize=(89 * MM, 52 * MM), layout="constrained")
+    fig, ax = plt.subplots(figsize=(110 * MM, 60 * MM), layout="constrained")
     labs = []
+    rng = np.random.default_rng(0)
     for x, (rid, v) in enumerate(q.items()):
-        ax.plot(x - 0.12, v["acc_identity_order"], "o", color=BLUE, mec="white", ms=6,
-                label="query order = class order (test protocol)" if x == 0 else None)
-        ax.errorbar(x + 0.12, v["acc_random_order_mean"], yerr=v["acc_random_order_sd"], fmt="s", color=VERM,
-                    mec="white", ms=6, label="random query order (200 permutations)" if x == 0 else None)
+        per = v.get("per_order", [])
+        for acc, invol in per:
+            ax.plot(x + rng.uniform(-0.18, 0.18), acc, "o" if invol else "^", color=GREEN if invol else PURPLE,
+                    ms=3, mec="none", alpha=0.8)
+        ax.plot(x + 0.3, v["acc_identity_order"], "D", color=BLUE, mec="white", ms=6, zorder=4)
         labs.append(f"{rid.split('_')[0]}\n({v['layout'].replace('_', ' ')})")
+    from matplotlib.lines import Line2D
+
+    h = [Line2D([], [], color=BLUE, marker="D", ls="", mec="white", ms=6, label="test protocol (query order = class order)"),
+         Line2D([], [], color=GREEN, marker="o", ls="", ms=4, label=r"other involutions ($\pi = \pi^{-1}$), 25 orders"),
+         Line2D([], [], color=PURPLE, marker="^", ls="", ms=4, label="non-involutions, 94 orders")]
     ax.axhline(20, color=GRAY, lw=0.6, ls=":")
-    ax.text(1.45, 20.5, "chance", fontsize=6, color=GRAY, ha="right")
+    ax.text(1.5, 20.8, "chance", fontsize=6, color=GRAY, ha="right")
     ax.set_xticks(range(len(labs)))
     ax.set_xticklabels(labs)
-    ax.set_xlim(-0.5, len(labs) - 0.5)
+    ax.set_xlim(-0.5, len(labs) - 0.3)
     ax.set_ylim(0, 70)
     ax.set_ylabel("Fused accuracy (%)")
-    ax.legend(loc="lower left", fontsize=6)
+    fig.legend(handles=h, loc="outside right center", fontsize=6)
+    t = q.get("B0-T_ssv2_s916", {})
     save(fig, "figS2_query_order",
          "Exploratory check of implementation difference X2 using saved test scores only (SSv2, seed 916, 10,000 "
          "episodes). In every test episode the query of class c sits in slot c. With the legacy transposed layout "
-         "(B0-T) the semantic score of (query i, class j) is computed from query j; permuting the query order "
-         "(which permutes the rows of the visual and semantic score matrices, since Task-MSA uses no position "
-         "over the query axis) lowers B0-T from 59.4% to 39.9%, while B0 is unchanged. The B0-T advantage depends "
-         "on the fixed query order of the protocol and is not a method contribution.",
-         "Dot plot: B0-T 59.36% with class-ordered queries vs 39.92% with random order; B0 57.10% in both.",
+         "(B0-T) the semantic score of (query i, class j) is computed from query j. Permuting the queries permutes "
+         "the rows of the visual and semantic score matrices (Task-MSA uses no position over the query axis), so "
+         f"all 5! = 120 orders can be evaluated exactly: B0-T averages {t.get('acc_all_orders_mean', float('nan')):.1f}% "
+         f"(range {t.get('acc_all_orders_min', float('nan')):.1f}–{t.get('acc_all_orders_max', float('nan')):.1f}%); "
+         "all 26 involutions (the protocol order is one) give 59.4–61.0%, all 94 other orders 25.6–40.4%; "
+         "B0 is identical for every "
+         "order. The fused score of the original implementation is therefore sensitive to the query arrangement, "
+         "and its advantage under the default arrangement does not support a stronger recognition ability.",
+         "Strip plot of 120 accuracies per checkpoint: B0-T involutions near 60%, other orders 25–45%; B0 all 57.1%.",
          ["runs/eval-closed_B0-T_ssv2_s916/preds_closed.npz", "runs/eval-closed_B0_ssv2_s916/preds_closed.npz"],
-         "SD over 200 random permutations")
+         "exact enumeration of all 120 orders (no sampling)")
     plt.close(fig)
 
 

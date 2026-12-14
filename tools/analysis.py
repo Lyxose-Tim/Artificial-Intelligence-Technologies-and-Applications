@@ -224,16 +224,18 @@ def checkpoint_noise() -> dict:
     return out
 
 
-def query_order_simulation(n_perm: int = 200, seed: int = SEED) -> dict:
-    """Legacy transposed layout (X2) under random query order (exploratory, uses saved scores only).
+def query_order_simulation() -> dict:
+    """Legacy transposed layout (X2) under every query order (exploratory, uses saved scores only).
 
     Saved for B0-T: vis[q,c] and sem_T = S^T with S[q,c] the fixed-layout semantic score; logits =
     vis * sem * 64 (task_adapter.forward). Task-MSA among queries carries no position over the query
     axis, so permuting the queries permutes the rows of vis and S. With query row r holding the query of
-    class pi(r), the legacy layout scores (r, c) with S[pi(c), r]; the label of row r is pi(r).
-    The same simulation on B0 (fixed layout) must leave the accuracy unchanged (control).
+    class pi(r), the legacy layout scores (r, c) with S[pi(c), r]; the label of row r is pi(r). All 5! = 120
+    orders are enumerated (the test protocol uses the identity). The same on B0 (fixed layout) must leave the
+    accuracy unchanged (control). Orders are grouped by involution (pi = pi^-1) and fixed points.
     """
-    rng = np.random.default_rng(seed)
+    import itertools
+
     res = {}
     for rid, legacy in (("B0-T_ssv2_s916", True), ("B0_ssv2_s916", False)):
         if not run_exists(rid):
@@ -242,19 +244,25 @@ def query_order_simulation(n_perm: int = 200, seed: int = SEED) -> dict:
         vis, sem, fused, y = (z[k].astype(np.float64) for k in ("vis", "sem", "fused", "y"))
         assert np.allclose(fused, vis * sem * 64, rtol=1e-3, atol=1e-3), "fused != vis*sem*64"
         S = np.transpose(sem, (0, 2, 1)) if legacy else sem          # fixed-layout S[q, c]
-        E, n = y.shape
-        accs = []
-        for _ in range(n_perm):
-            pi = np.argsort(rng.random((E, n)), axis=1)                 # row r holds query of class pi[r]
-            vis_p = np.take_along_axis(vis, pi[:, :, None], 1)
-            S_p = np.take_along_axis(S, pi[:, :, None], 1)               # S_p[r, c] = S[pi(r), c]
-            sem_p = np.transpose(S_p, (0, 2, 1)) if legacy else S_p      # legacy: (r, c) -> S_p[c, r]
-            pred = (vis_p * sem_p).argmax(-1)
-            accs.append((pred == pi).mean())
-        acc_id = (fused.argmax(-1) == y).mean()
-        res[rid] = {"layout": "legacy_transposed" if legacy else "fixed", "acc_identity_order": 100 * acc_id,
-                    "acc_random_order_mean": 100 * float(np.mean(accs)),
-                    "acc_random_order_sd": 100 * float(np.std(accs)), "n_perm": n_perm}
+        n = y.shape[1]
+        rows, groups, per = [], {}, []
+        for perm in itertools.permutations(range(n)):
+            pi = np.array(perm)
+            vis_p, S_p = vis[:, pi, :], S[:, pi, :]                    # row r holds the query of class pi[r]
+            sem_p = np.transpose(S_p, (0, 2, 1)) if legacy else S_p
+            acc = 100 * float(((vis_p * sem_p).argmax(-1) == pi[None, :]).mean())
+            invol = bool((pi[pi] == np.arange(n)).all())
+            key = f"{'involution' if invol else 'other'}, {int((pi == np.arange(n)).sum())} fixed points"
+            groups.setdefault(key, []).append(acc)
+            rows.append(acc)
+            if perm != tuple(range(n)):  # the protocol order is reported separately
+                per.append((acc, invol))
+        rows = np.array(rows)
+        res[rid] = {"layout": "legacy_transposed" if legacy else "fixed", "acc_identity_order": rows[0],
+                    "acc_all_orders_mean": float(rows.mean()), "acc_all_orders_min": float(rows.min()),
+                    "acc_all_orders_max": float(rows.max()), "n_orders": int(len(rows)),
+                    "by_type": {k: {"n": len(v), "mean": float(np.mean(v))} for k, v in sorted(groups.items())},
+                    "per_order": per}
     return res
 
 
@@ -341,8 +349,21 @@ def fig1_shape() -> dict:
         return {}
     mat = {k: np.asarray(v, np.float64) for k, v in json.loads(p.read_bytes())["mat"].items()}
     pos = np.arange(1, 8, dtype=np.float64)
-    out = {}
-    for j in ("B0", "B1", "B2"):
+    import torch
+
+    from tapp.config import load_config
+    from tapp.scoring import ot as ot_mod
+
+    scfg = load_config(paths.run_dir("B2_ssv2_s916") / "config.resolved.yaml")
+    o = scfg["ot"]
+    cfg = ot_mod.OTConfig(lam=float(o["lambda"]), tau=float(o["tau"]), eps=float(o.get("eps", 0.05)))
+    Q = ot_mod.solve(torch.full((1, 7, 3), 0.25, dtype=torch.float64), cfg)[0][0].numpy()
+    mat["constref_all"] = Q
+    U = np.full((7, 3), 1 / 21)
+    B0 = next(m for k, m in mat.items() if k.startswith("B0_"))
+    tv = lambda a, b: 0.5 * float(np.abs(a - b).sum())  # noqa: E731
+    out = {"constref_params": {"lambda": cfg.lam, "tau": cfg.tau, "eps": cfg.eps}}
+    for j in ("B0", "B1", "B2", "constref"):
         ms = [m for k, m in mat.items() if k.startswith(j + "_")]
         w = [m / m.sum(0, keepdims=True) for m in ms]
         com = np.array([(x * pos[:, None]).sum(0) for x in w])
@@ -351,6 +372,11 @@ def fig1_shape() -> dict:
                   "monotone_frac": float(np.mean([(np.diff(c) > 0).all() for c in com])),
                   "norm_entropy_mean": ent.mean(0).tolist(), "max_entry": float(max(m.max() for m in ms)),
                   "col_mass_range": [float(min(m.sum(0).min() for m in ms)), float(max(m.sum(0).max() for m in ms))]}
+        if j in ("B1", "B2"):
+            d = {"constref": [tv(m, Q) for m in ms], "uniform": [tv(m, U) for m in ms], "B0": [tv(m, B0) for m in ms]}
+            out[j]["tv_mean"] = {k: float(np.mean(v)) for k, v in d.items()}
+            out[j]["tv_order_constref_lt_uniform_lt_B0"] = float(np.mean(
+                [a < b < c for a, b, c in zip(d["constref"], d["uniform"], d["B0"])]))
     return out
 
 
@@ -411,12 +437,13 @@ def write_md(st: dict, path: Path) -> None:
         hist = ", ".join(f"{e // 1000}k {a:.1f}" for e, a in v["history"])
         L.append(f"| {k} | {v['best_episode']} | {f(v['best_val'], 1)} | {f(v['last_val'], 1)} | "
                  f"{f(v['val_ci95_approx'], 1)} | {hist} |")
-    L += ["", "## E. Legacy transposed layout under random query order (exploratory, saved scores only)", "",
-          "| checkpoint | layout | test acc, query order = class order | random query order (mean ± sd over permutations) |",
-          "|---|---|---|---|"]
+    L += ["", "## E. Legacy transposed layout under every query order (exploratory, saved scores only)", "",
+          "| checkpoint | layout | test acc, query order = class order | all 120 orders: mean [min, max] | by order type |",
+          "|---|---|---|---|---|"]
     for k, v in st["query_order"].items():
-        L.append(f"| {k} | {v['layout']} | {f(v['acc_identity_order'])} | {f(v['acc_random_order_mean'])} ± "
-                 f"{f(v['acc_random_order_sd'], 3)} |")
+        bt = "; ".join(f"{t} (n={g['n']}): {g['mean']:.2f}" for t, g in v["by_type"].items())
+        L.append(f"| {k} | {v['layout']} | {f(v['acc_identity_order'])} | {f(v['acc_all_orders_mean'])} "
+                 f"[{f(v['acc_all_orders_min'])}, {f(v['acc_all_orders_max'])}] | {bt} |")
     L += ["", "## F. R6 (300 episodes each; drop = perturbed − clean, paired)", "",
           "| model | condition | fused acc | drop [95% CI] | input changed (episodes) | latency s/ep |",
           "|---|---|---|---|---|---|"]
@@ -458,10 +485,20 @@ def write_md(st: dict, path: Path) -> None:
               "| method | stage centres (position 1–7), mean ± sd over videos | normalized entropy per stage | "
               "monotone | max entry | column mass range |", "|---|---|---|---|---|---|"]
         for j, v in st["fig1_shape"].items():
+            if j == "constref_params":
+                continue
             cen = ", ".join(f"{m:.2f} ± {s:.2f}" for m, s in zip(v["stage_centre_mean"], v["stage_centre_sd"]))
             L.append(f"| {j} | {cen} | {', '.join(f'{e:.2f}' for e in v['norm_entropy_mean'])} | "
                      f"{v['monotone_frac']:.0%} | {v['max_entry']:.3f} | [{v['col_mass_range'][0]:.3f}, "
                      f"{v['col_mass_range'][1]:.3f}] |")
+        L += ["", f"constref = OT plan for a constant C with the B2 (SSv2) parameters {st['fig1_shape']['constref_params']} "
+              "(prior, entropy and marginals only; identical for every video). Mean total-variation distance "
+              "0.5·Σ|P − Q| over the 18 videos:", "", "| method | to constref | to uniform | to B0 | "
+              "videos with constref < uniform < B0 |", "|---|---|---|---|---|"]
+        for j in ("B1", "B2"):
+            v = st["fig1_shape"][j]
+            L.append(f"| {j} | {v['tv_mean']['constref']:.4f} | {v['tv_mean']['uniform']:.4f} | "
+                     f"{v['tv_mean']['B0']:.4f} | {v['tv_order_constref_lt_uniform_lt_B0']:.0%} |")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 

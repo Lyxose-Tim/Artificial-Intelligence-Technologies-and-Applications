@@ -3,6 +3,7 @@
     python tools/numerics.py --select-kgrad --gpu 0     # -> params/ot_grad.yaml, reports/numerics_kgrad.json
     python tools/numerics.py --accept --gpu 0           # -> params/numerics_report.json (must PASS)
     python tools/numerics.py --accept --tag trained     # post-hoc re-check with trained B2 matrices (§4.4)
+    python tools/numerics.py --select-kgrad --tag trained   # same, K table -> reports/numerics_kgrad_trained.json only
 
 Uses params/cost_matrices_{ssv2,hmdb51}[_<tag>].npz from step ② as the real matrices (b) and uniform
 synthetic matrices (a); covers every lambda / tau candidate of B2, A-O, A-M, S in {2,3,4}, M in {7,15}.
@@ -63,6 +64,11 @@ def main():
     if args.select_kgrad:
         res = select_kgrad(real, dev, args.n)
         res["real_sources"] = sources
+        if args.tag:  # post-hoc re-check (§4.4): report only, never touches ot_grad.yaml / the G1 report
+            write_json(paths.proj("reports", f"numerics_kgrad_{args.tag}.json"), res)
+            print(f"[{args.tag}] smallest K with max rel. grad error <= 1%: {res['k_grad']} (in use: "
+                  f"{read_yaml(paths.params_dir() / 'ot_grad.yaml')['k_grad']}); reference_ok={res['reference_ok']}")
+            return
         write_json(paths.proj("reports", "numerics_kgrad.json"), res)
         if not res["reference_ok"]:
             sys.exit("reference failures > 5% in at least one cell: step ③ fails; report to the user")
