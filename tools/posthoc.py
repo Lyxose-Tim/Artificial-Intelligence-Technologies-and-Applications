@@ -49,6 +49,28 @@ def val_style_acc(fused: np.ndarray, y: np.ndarray) -> float:
     return 100 * float(np.mean([float(v) for v in per]))
 
 
+def run_env(torch, dev) -> dict:
+    """Where the job actually ran (checked after the fact: CUDA_VISIBLE_DEVICES may pre-empt --gpu)."""
+    import platform
+    import socket
+
+    env = {"host": socket.gethostname(), "python": sys.executable, "platform": platform.platform(),
+           "torch": torch.__version__, "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES"),
+           "PROJ": os.environ.get("PROJ") or os.environ.get("TAPP_PROJ"), "device": str(dev)}
+    if dev.type == "cuda":
+        i = torch.cuda.current_device()
+        p = torch.cuda.get_device_properties(i)
+        env.update(cuda_index=i, gpu_name=p.name, gpu_uuid=str(getattr(p, "uuid", "")),
+                   visible_gpus=torch.cuda.device_count())
+    try:
+        import resource
+
+        env["nofile_soft_hard"] = list(resource.getrlimit(resource.RLIMIT_NOFILE))
+    except ImportError:
+        pass
+    return env
+
+
 def best_last_differ(paths, read_json) -> list[str]:
     out = []
     for d in sorted(paths.proj("runs").iterdir()):
@@ -206,8 +228,15 @@ def main():
             print(rid, rec, flush=True)
             del model
             torch.cuda.empty_cache()
+    summary["_env"] = run_env(torch, dev)
     write_json(out_dir / "summary.json", summary)
     print("->", out_dir / "summary.json")
+    bad = [f"{rid}/{k}" for rid, rec in summary.items() if not rid.startswith("_")
+           for k, v in ({"run": rec, **{c: rec.get(c) for c in ("best", "last")}}).items()
+           if isinstance(v, dict) and v.get("reproduces_val_history") is False]
+    if bad:
+        print("REPRODUCTION FAILED:", bad)
+        sys.exit(2)
 
 
 if __name__ == "__main__":

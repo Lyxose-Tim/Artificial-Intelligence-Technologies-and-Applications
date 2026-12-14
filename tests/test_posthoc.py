@@ -51,3 +51,12 @@ def test_val_style_acc_matches_training_log():
     assert abs(100 * (fused.argmax(-1) == y).mean() - logged) < REPRO_TOL   # plain mean also within tolerance
     fused[0, 2, 2] = 0.0; fused[0, 2, 1] = 1.0                            # one query wrong: 0.04 pp
     assert abs(val_style_acc(fused, y) - logged) > REPRO_TOL
+
+
+def test_run_env_records_device():
+    import torch
+
+    from posthoc import run_env
+
+    env = run_env(torch, torch.device("cpu"))
+    assert env["device"] == "cpu" and "CUDA_VISIBLE_DEVICES" in env and env["torch"] == torch.__version__
