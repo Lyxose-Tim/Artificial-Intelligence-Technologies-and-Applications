@@ -1,0 +1,235 @@
+{
+ "A-M_ssv2_s916": {
+  "best_episode": 4000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 61.560001355409625,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 61.560001355409625,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 61.48000138998032,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 61.48000138998032,
+   "reproduces_val_history": true
+  }
+ },
+ "B0-T_ssv2_s916": {
+  "best_episode": 6000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 66.92000130414962,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 66.92000130414962,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 66.60000135302543,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 66.60000135302543,
+   "reproduces_val_history": true
+  }
+ },
+ "B0_hmdb51_s916": {
+  "best_episode": 6000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 90.20000056624411,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 90.20000056624411,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 89.16000062823296,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 89.16000062823296,
+   "reproduces_val_history": true
+  }
+ },
+ "B1_hmdb51_s916": {
+  "best_episode": 6000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 89.64000059962272,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 89.64000059962272,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 88.60000066161156,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 88.60000066161156,
+   "reproduces_val_history": true
+  }
+ },
+ "B2_hmdb51_s916": {
+  "best_episode": 4000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 90.32000056505203,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 90.32000056505203,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 89.56000059843063,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 89.56000059843063,
+   "reproduces_val_history": true
+  }
+ },
+ "B2_ssv2_s916": {
+  "best_episode": 4000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 61.88000131249428,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 61.88000131249428,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 61.60000135004521,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 61.60000135004521,
+   "reproduces_val_history": true
+  }
+ },
+ "B3_ssv2_s916": {
+  "best_episode": 4000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 60.40000129640103,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 60.40000129640103,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 59.12000136077404,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 59.12000136077404,
+   "reproduces_val_history": true
+  }
+ },
+ "V0_hmdb51_s916": {
+  "best_episode": 4000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 89.44000061154365,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 89.44000061154365,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 88.52000064849854,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 88.52000064849854,
+   "reproduces_val_history": true
+  }
+ },
+ "V0_ssv2_s916": {
+  "best_episode": 8000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 62.240001320838935,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 62.240001320838935,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 62.16000135838985,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 62.16000135838985,
+   "reproduces_val_history": true
+  }
+ },
+ "V1_hmdb51_s2026": {
+  "best_episode": 6000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 89.60000060200692,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 89.60000060200692,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 88.520000654459,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 88.520000654459,
+   "reproduces_val_history": true
+  }
+ },
+ "V1_hmdb51_s916": {
+  "best_episode": 4000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 89.32000061273575,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 89.32000061273575,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 88.64000063538552,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 88.64000063538552,
+   "reproduces_val_history": true
+  }
+ },
+ "V1_ssv2_s2026": {
+  "best_episode": 8000,
+  "last_episode": 10000,
+  "best": {
+   "acc_fused": 62.12000135481358,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 62.12000135481358,
+   "reproduces_val_history": true
+  },
+  "last": {
+   "acc_fused": 60.56000133752823,
+   "n_episodes": 500,
+   "manifest": "val",
+   "val_history_acc": 60.56000133752823,
+   "reproduces_val_history": true
+  }
+ },
+ "_env": {
+  "host": "jupyter-1d6xxsemsxtnya6m",
+  "python": "/root/rivermind-data/envs/tapp/bin/python",
+  "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+  "torch": "2.2.2+cu121",
+  "CUDA_VISIBLE_DEVICES": "GPU-8ee7c7bf-1ffe-eea1-695e-e8263e148fa6",
+  "PROJ": "/root/rivermind-data/tapp",
+  "device": "cuda",
+  "cuda_index": 0,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "gpu_uuid": "",
+  "visible_gpus": 1,
+  "nofile_soft_hard": [
+   65536,
+   65536
+  ]
+ }
+}

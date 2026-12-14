@@ -1,0 +1,148 @@
+{
+ "B2_ssv2_s916": {
+  "split": "val",
+  "manifest": "val",
+  "n_episodes": 500,
+  "val_history_acc": 61.88000131249428,
+  "reproduces_val_history": true,
+  "own": {
+   "acc_fused": 61.88,
+   "margin_mean": 0.5628548264503479,
+   "margin_change_vs_own": 0.0,
+   "acc_sem": 53.72,
+   "top1_changed_vs_own": 0.0,
+   "wrong_to_right": 0,
+   "right_to_wrong": 0
+  },
+  "constref": {
+   "acc_fused": 61.88,
+   "margin_mean": 0.5589721202850342,
+   "margin_change_vs_own": -0.0038827061653137207,
+   "acc_sem": 53.239999999999995,
+   "top1_changed_vs_own": 0.0084,
+   "wrong_to_right": 9,
+   "right_to_wrong": 9
+  },
+  "fixed": {
+   "acc_fused": 61.4,
+   "margin_mean": 0.5707924365997314,
+   "margin_change_vs_own": 0.007937636226415634,
+   "acc_sem": 53.64,
+   "top1_changed_vs_own": 0.0316,
+   "wrong_to_right": 23,
+   "right_to_wrong": 35
+  },
+  "uniform": {
+   "acc_fused": 61.480000000000004,
+   "margin_mean": 0.5505978465080261,
+   "margin_change_vs_own": -0.012256937101483345,
+   "acc_sem": 53.0,
+   "top1_changed_vs_own": 0.0192,
+   "wrong_to_right": 14,
+   "right_to_wrong": 24
+  }
+ },
+ "B2_ssv2_s2026": {
+  "split": "val",
+  "manifest": "val",
+  "n_episodes": 500,
+  "val_history_acc": 62.20000140070915,
+  "reproduces_val_history": true,
+  "own": {
+   "acc_fused": 62.2,
+   "margin_mean": 0.8993152379989624,
+   "margin_change_vs_own": 0.0,
+   "acc_sem": 57.8,
+   "top1_changed_vs_own": 0.0,
+   "wrong_to_right": 0,
+   "right_to_wrong": 0
+  },
+  "constref": {
+   "acc_fused": 62.12,
+   "margin_mean": 0.896916389465332,
+   "margin_change_vs_own": -0.0023987640161067247,
+   "acc_sem": 57.52,
+   "top1_changed_vs_own": 0.0032,
+   "wrong_to_right": 3,
+   "right_to_wrong": 5
+  },
+  "fixed": {
+   "acc_fused": 62.6,
+   "margin_mean": 0.9193097949028015,
+   "margin_change_vs_own": 0.019994646310806274,
+   "acc_sem": 58.040000000000006,
+   "top1_changed_vs_own": 0.0204,
+   "wrong_to_right": 24,
+   "right_to_wrong": 14
+  },
+  "uniform": {
+   "acc_fused": 62.12,
+   "margin_mean": 0.8862761855125427,
+   "margin_change_vs_own": -0.0130390003323555,
+   "acc_sem": 56.96,
+   "top1_changed_vs_own": 0.0164,
+   "wrong_to_right": 14,
+   "right_to_wrong": 16
+  }
+ },
+ "A-O_ssv2_s916": {
+  "split": "val",
+  "manifest": "val",
+  "n_episodes": 500,
+  "val_history_acc": 61.56000133156776,
+  "reproduces_val_history": true,
+  "own": {
+   "acc_fused": 61.56,
+   "margin_mean": 0.8361868262290955,
+   "margin_change_vs_own": 0.0,
+   "acc_sem": 58.160000000000004,
+   "top1_changed_vs_own": 0.0,
+   "wrong_to_right": 0,
+   "right_to_wrong": 0
+  },
+  "constref": {
+   "acc_fused": 61.4,
+   "margin_mean": 0.8275349736213684,
+   "margin_change_vs_own": -0.008651756681501865,
+   "acc_sem": 58.08,
+   "top1_changed_vs_own": 0.0064,
+   "wrong_to_right": 5,
+   "right_to_wrong": 9
+  },
+  "fixed": {
+   "acc_fused": 61.88,
+   "margin_mean": 0.8559019565582275,
+   "margin_change_vs_own": 0.0197152029722929,
+   "acc_sem": 58.8,
+   "top1_changed_vs_own": 0.0292,
+   "wrong_to_right": 30,
+   "right_to_wrong": 22
+  },
+  "uniform": {
+   "acc_fused": 61.4,
+   "margin_mean": 0.8275349736213684,
+   "margin_change_vs_own": -0.008651756681501865,
+   "acc_sem": 58.08,
+   "top1_changed_vs_own": 0.0064,
+   "wrong_to_right": 5,
+   "right_to_wrong": 9
+  }
+ },
+ "_env": {
+  "host": "jupyter-1d6xxsemsxtnya6m",
+  "python": "/root/rivermind-data/envs/tapp/bin/python",
+  "platform": "Linux-5.15.0-204-generic-x86_64-with-glibc2.35",
+  "torch": "2.2.2+cu121",
+  "CUDA_VISIBLE_DEVICES": "GPU-dc1a6c17-a2ff-926f-6748-f81fd8512730",
+  "PROJ": "/root/rivermind-data/tapp",
+  "device": "cuda",
+  "cuda_index": 0,
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "gpu_uuid": "",
+  "visible_gpus": 1,
+  "nofile_soft_hard": [
+   65536,
+   65536
+  ]
+ }
+}

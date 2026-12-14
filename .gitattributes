@@ -3,3 +3,4 @@
 *.npz binary
 *.jpg binary
 figure1/** -text
+posthoc_8921e96/** -text
