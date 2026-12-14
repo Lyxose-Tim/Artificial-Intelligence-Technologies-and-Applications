@@ -6,8 +6,9 @@
 Every number is read from reports/analysis/stats.json or runs/<id>/ files; nothing is simulated.
 Palette: Okabe-Ito blue, bluish green, vermillion, reddish purple in this fixed order (validated: CVD
 adjacent dE >= 11, contrast >= 3:1 on white); black only for reference lines and text. Every series also
-has its own marker / line style, so identity never rests on color alone. Fig. 1 (P heat maps) needs
-video frames and the trained models: tools/plots.py --alignment on the server.
+has its own marker / line style, so identity never rests on color alone. Fig. 1 (P matrices) needs video
+frames and the trained models; it was rendered on the server with figure1/export_cloud.py + figure1/render.py
+(outputs in reports/analysis/figures/fig1/).
 """
 from __future__ import annotations
 
@@ -376,9 +377,9 @@ def main():
     d = out_dir()
     (d / "MANIFEST.json").write_text(json.dumps({"generated_by": "tools/figures.py", "figures": MANIFEST},
                                                 indent=1), encoding="utf-8")
-    (d / "CAPTIONS.md").write_text("# Figure captions and alt text\n\nFig. 1 (P heat maps for the frozen "
-                                   "reports/vis_list.json) needs frames and models: `tools/plots.py --alignment` "
-                                   "on the server.\n\n" + "\n".join(CAPTIONS), encoding="utf-8")
+    (d / "CAPTIONS.md").write_text("# Figure captions and alt text\n\nFig. 1 (P matrices for the frozen "
+                                   "reports/vis_list.json, rendered on the server by figure1/export_cloud.py + "
+                                   "figure1/render.py): see fig1/README.md and code/figure1/PROVENANCE.md.\n\n" + "\n".join(CAPTIONS), encoding="utf-8")
     print(f"-> {d} ({len(MANIFEST)} figures)")
 
 

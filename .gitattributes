@@ -2,3 +2,4 @@
 *.pt binary
 *.npz binary
 *.jpg binary
+figure1/** -text

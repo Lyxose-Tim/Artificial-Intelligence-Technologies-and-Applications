@@ -333,6 +333,27 @@ def r7b() -> dict:
     return out
 
 
+def fig1_shape() -> dict:
+    """Descriptive shape of the Fig. 1 P matrices (18 frozen SSv2 test videos, seed 916; exploratory).
+    Per stage j: centre of mass over the 7 temporal positions and normalized entropy of P[:, j] / sum_i P[i, j]."""
+    p = paths.proj("reports", "analysis", "figures", "fig1", "cloud_alignment.json")
+    if not p.exists():
+        return {}
+    mat = {k: np.asarray(v, np.float64) for k, v in json.loads(p.read_bytes())["mat"].items()}
+    pos = np.arange(1, 8, dtype=np.float64)
+    out = {}
+    for j in ("B0", "B1", "B2"):
+        ms = [m for k, m in mat.items() if k.startswith(j + "_")]
+        w = [m / m.sum(0, keepdims=True) for m in ms]
+        com = np.array([(x * pos[:, None]).sum(0) for x in w])
+        ent = np.array([-(x * np.log(np.clip(x, 1e-12, 1))).sum(0) / np.log(len(pos)) for x in w])
+        out[j] = {"n_videos": len(ms), "stage_centre_mean": com.mean(0).tolist(), "stage_centre_sd": com.std(0).tolist(),
+                  "monotone_frac": float(np.mean([(np.diff(c) > 0).all() for c in com])),
+                  "norm_entropy_mean": ent.mean(0).tolist(), "max_entry": float(max(m.max() for m in ms)),
+                  "col_mass_range": [float(min(m.sum(0).min() for m in ms)), float(max(m.sum(0).max() for m in ms))]}
+    return out
+
+
 def latency_ot() -> dict:
     out = {}
     for d in sorted(paths.proj("runs").glob("eval-closed_*")):
@@ -432,6 +453,15 @@ def write_md(st: dict, path: Path) -> None:
     for k, r in st["r7b"].items():
         L.append(f"| {k} | {r['source']} → {r['target']} | {f(r['r7b']['fused']['mean'])} ± {f(r['r7b']['fused']['ci95'])} | "
                  f"{f(r['r7b_nooverlap']['fused']['mean'])} ± {f(r['r7b_nooverlap']['fused']['ci95'])} |")
+    if st.get("fig1_shape"):
+        L += ["", "## I. Fig. 1 alignment shape (18 frozen SSv2 test videos, seed 916; descriptive)", "",
+              "| method | stage centres (position 1–7), mean ± sd over videos | normalized entropy per stage | "
+              "monotone | max entry | column mass range |", "|---|---|---|---|---|---|"]
+        for j, v in st["fig1_shape"].items():
+            cen = ", ".join(f"{m:.2f} ± {s:.2f}" for m, s in zip(v["stage_centre_mean"], v["stage_centre_sd"]))
+            L.append(f"| {j} | {cen} | {', '.join(f'{e:.2f}' for e in v['norm_entropy_mean'])} | "
+                     f"{v['monotone_frac']:.0%} | {v['max_entry']:.3f} | [{v['col_mass_range'][0]:.3f}, "
+                     f"{v['col_mass_range'][1]:.3f}] |")
     path.write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
@@ -440,7 +470,7 @@ def main():
     out_dir.mkdir(parents=True, exist_ok=True)
     st = {"main": main_table(), "comparisons": comparisons(), "seed_consistency": seed_consistency(),
           "checkpoint_noise": checkpoint_noise(), "query_order": query_order_simulation(), "r6": r6(),
-          "r7a": r7a(), "r7b": r7b(), "latency_ot": latency_ot(),
+          "r7a": r7a(), "r7b": r7b(), "latency_ot": latency_ot(), "fig1_shape": fig1_shape(),
           "settings": {"n_boot": N_BOOT, "seed": SEED, "numpy": np.__version__}}
     write_json(out_dir / "stats.json", st)
     write_md(st, out_dir / "analysis.md")

@@ -1,0 +1,114 @@
+{
+ "created": "2026-12-12T20:16:50",
+ "seed": 2026,
+ "items": [
+  {
+   "episode_pos": 8583,
+   "query_slot": 1,
+   "video": "157878",
+   "class": "spinning something that quickly stops spinning"
+  },
+  {
+   "episode_pos": 3701,
+   "query_slot": 0,
+   "video": "40960",
+   "class": "poking a stack of something so the stack collapses"
+  },
+  {
+   "episode_pos": 6527,
+   "query_slot": 1,
+   "video": "191343",
+   "class": "scooping something up with something"
+  },
+  {
+   "episode_pos": 1773,
+   "query_slot": 0,
+   "video": "185400",
+   "class": "moving something towards the camera"
+  },
+  {
+   "episode_pos": 3650,
+   "query_slot": 1,
+   "video": "99836",
+   "class": "poking a hole into some substance"
+  },
+  {
+   "episode_pos": 6428,
+   "query_slot": 4,
+   "video": "139081",
+   "class": "unfolding something"
+  },
+  {
+   "episode_pos": 7040,
+   "query_slot": 2,
+   "video": "4170",
+   "class": "putting something next to something"
+  },
+  {
+   "episode_pos": 8504,
+   "query_slot": 0,
+   "video": "16000",
+   "class": "poking a stack of something so the stack collapses"
+  },
+  {
+   "episode_pos": 3546,
+   "query_slot": 2,
+   "video": "215161",
+   "class": "opening something"
+  },
+  {
+   "episode_pos": 9047,
+   "query_slot": 1,
+   "video": "197423",
+   "class": "putting something on the edge of something so it is not supported and falls down"
+  },
+  {
+   "episode_pos": 797,
+   "query_slot": 3,
+   "video": "84337",
+   "class": "twisting (wringing) something wet until water comes out"
+  },
+  {
+   "episode_pos": 6390,
+   "query_slot": 4,
+   "video": "141542",
+   "class": "something falling like a feather or paper"
+  },
+  {
+   "episode_pos": 7900,
+   "query_slot": 0,
+   "video": "98677",
+   "class": "poking a hole into some substance"
+  },
+  {
+   "episode_pos": 8304,
+   "query_slot": 2,
+   "video": "183190",
+   "class": "poking a hole into something soft"
+  },
+  {
+   "episode_pos": 7209,
+   "query_slot": 2,
+   "video": "204821",
+   "class": "putting something next to something"
+  },
+  {
+   "episode_pos": 263,
+   "query_slot": 4,
+   "video": "93998",
+   "class": "putting something next to something"
+  },
+  {
+   "episode_pos": 4667,
+   "query_slot": 1,
+   "video": "180704",
+   "class": "pretending to take something from somewhere"
+  },
+  {
+   "episode_pos": 1786,
+   "query_slot": 0,
+   "video": "38564",
+   "class": "unfolding something"
+  }
+ ]
+}
