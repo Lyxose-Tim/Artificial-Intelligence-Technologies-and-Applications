@@ -54,7 +54,7 @@ def per_cell(z):
     for b in BRANCHES:
         own, ref = 'own_' + b, 'constref_' + b
         cols['G_' + b + '_pp'] = cols[own + '_pct'] - cols[ref + '_pct']
-        info[b] = {v: transitions(pred[own], pred[v + '_' + b], y) for v in VARIANTS[1:]}
+        info[b] = {v: transitions(pred[v + '_' + b], pred[own], y) for v in VARIANTS[1:]}
     return cols, info, pred
 
 
@@ -73,6 +73,21 @@ def contrasts(values, preds, y):
             label = metric.removesuffix('_pct') + '_pp' if metric.endswith('_pct') else metric
             effects[tag + '/' + label] = col - values[rhs][metric]
         flips[tag] = {k: transitions(p, preds[rhs][k], y) for k, p in preds[lhs].items()}
+
+    # Acc(A)-Acc(B) uses B as the reference for B -> A transitions.
+    # Count columns scale per-episode counts by n so the bootstrap mean is
+    # the total in a resample of n episodes, in the same units as changes.
+    for policy in ('last', 'best'):
+        for a, b in PAIRS:
+            tag = f'{policy}/diagonal/{a}-{b}'
+            lhs, rhs = (policy, a, a), (policy, b, b)
+            diff(tag, lhs, rhs)
+            for k, pred in preds[lhs].items():
+                ref = preds[rhs][k]
+                prefix = f'{tag}/{k}/'
+                effects[prefix + 'changed_fraction'] = (pred != ref).mean(1)
+                effects[prefix + 'right_to_wrong_n'] = len(y) * ((ref == y) & (pred != y)).sum(1)
+                effects[prefix + 'wrong_to_right_n'] = len(y) * ((ref != y) & (pred == y)).sum(1)
 
     for policy, train in [('best', 'T0')] + [('last', t) for t in TEXTS]:
         tag = f'{policy}/train_{train}'
@@ -121,4 +136,7 @@ def analyze(batch, seed, out, repeats=10000):
     cols.update(effects)
     arrays(out / 'episodes.npz', episode=order[0], **cols)
     save(out / 'summary.json', dict(seed=seed, paired=paired(cols, repeats),
-                                   cells=details, changes=flips))
+                                   cells=details, changes=flips,
+                                   directions=dict(cells='own -> alternative', G='own - constref',
+                                                   changes='B -> A for A - B', difference='A - B',
+                                                   count_unit='queries per complete resample')))

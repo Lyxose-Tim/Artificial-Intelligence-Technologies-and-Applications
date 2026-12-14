@@ -186,6 +186,57 @@ def test_design_contrasts():
     assert paired(effects, 200) == paired(effects, 200)
 
 
+def test_asymmetric_own_replacement():
+    y = np.arange(5)[None]
+    old = np.eye(5)[[0, 1, 2, 4, 3]][None]
+    new = np.eye(5)[[1, 0, 2, 3, 3]][None]
+    z = dict(y=y, vis=old, C=np.zeros((1, 5, 5, 7, 3)), P=np.ones((1, 5, 5, 7, 3))/21,
+             constref_P=np.ones((7, 3))/21, ot=np.zeros((1, 5)), constref_ot=np.zeros(5))
+    for v in design.VARIANTS:
+        for b in st.BRANCHES:
+            z[v + '_' + b] = old if v == 'own' else new
+    cols, info, _ = st.per_cell(z)
+    for b in st.BRANCHES:
+        assert cols['G_' + b + '_pp'].tolist() == [20]
+        for v in design.VARIANTS[1:]:
+            assert info[b][v] == dict(changed_fraction=.6, right_to_wrong=2, wrong_to_right=1)
+
+
+def test_diagonals_both_policies_and_confidence_intervals():
+    y = np.tile(np.arange(5), (2, 1))
+    old = np.array([[0, 1, 2, 4, 3], [0, 1, 2, 3, 4]])
+    new = np.array([[1, 0, 2, 3, 3], [0, 1, 2, 3, 4]])
+    names = ['vis'] + [v + '_' + b for v in design.VARIANTS for b in st.BRANCHES]
+    values, preds = {}, {}
+    for key in st.layout(916):
+        ck, train, infer = key
+        pred = new if (train == 'Td') == (ck == 'last') else old
+        preds[key] = {k: pred for k in names}
+        values[key] = {k + '_pct': st.accuracy(pred, y) for k in names}
+        values[key].update({'G_' + b + '_pp': np.zeros(2) for b in st.BRANCHES})
+    effects, flips = st.contrasts(values, preds, y)
+    expected = {p + '/diagonal/' + pair for p in ('best', 'last')
+                for pair in ('Ta-T0', 'Td-Ta', 'Td-T0')}
+    assert expected == {k for k in flips if '/diagonal/' in k}
+    cols = {k: v for k, v in effects.items() if '/diagonal/' in k}
+    stats = paired(cols)
+    for tag in expected:
+        for k in names:
+            assert tag + '/' + k + '_pp' in stats
+            assert tag + '/' + k + '/changed_fraction' in stats
+    for ck, sign in [('last', 1), ('best', -1)]:
+        tag = ck + '/diagonal/Td-Ta'
+        assert flips[tag]['vis'] == dict(changed_fraction=.3, right_to_wrong=2 if sign == 1 else 1,
+                                         wrong_to_right=1 if sign == 1 else 2)
+        np.testing.assert_array_equal(cols[tag + '/own_sem_pp'], [-20*sign, 0])
+        for key, a in [('vis_pp', [-20*sign, 0]), ('own_fused/changed_fraction', [.6, 0]),
+                       ('own_sem/right_to_wrong_n', [4 if sign == 1 else 2, 0]),
+                       ('uniform_sem/wrong_to_right_n', [2 if sign == 1 else 4, 0])]:
+            idx = np.random.default_rng(0).integers(0, 2, (10000, 2))
+            lo, hi = np.percentile(np.array(a)[idx].mean(1), [2.5, 97.5])
+            assert stats[tag + '/' + key] == dict(mean=np.mean(a), lo=lo, hi=hi)
+
+
 def test_full_synthetic_matrix(tmp_path):
     n = 500
     scores = np.tile(np.eye(5, dtype=np.float32), (n, 1, 1))
