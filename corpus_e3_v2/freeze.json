@@ -1,0 +1,32 @@
+{
+  "protocol": "E3-Td-v2",
+  "prompt": "A video of action about {key}: {sentence}",
+  "date": "2026-12-14",
+  "records": {
+    "provenance.json": "c5ecb362edc748f78fae4747d8332661a7941092373524f96324b80ee89b471b",
+    "build.py": "4f7bbd544268cf1817ca12453a669a5636da2706bc13b30f4df55bece93009ab",
+    "batch1/input.json": "b91a78fe7ee0678e42ce477c4ff57cd2001747e9027ec08d0a86648ad85ae4c8",
+    "batch1/output.json": "1685927b01c235ebc7f8b18867eb2f2cdbf27b3f4127ab70763e0b7ca800954c",
+    "batch1/prompt.txt": "fa1a279426a57552c688cabb50a674e16e98e294a8a2ae5fbf52046179af24bd",
+    "batch1/review.json": "434e053b87208b5f123a8a93dec172bf5f45e4f763724939e364f60d520bac80",
+    "batch2/input.json": "ab098c017a39b6665401b387c43e3edc5a8528004078eedd7d184c2f855bb05b",
+    "batch2/output.json": "c7c95e8caeeb7bd6d044a90658dc4f698620697eb088dd0c2f69ef73d1c4f4f3",
+    "batch2/prompt.txt": "fa1a279426a57552c688cabb50a674e16e98e294a8a2ae5fbf52046179af24bd",
+    "batch2/review.json": "c4c0b1dcdfc8d521cb2daac8c1a5448aaf23405e81de3ad684d2ca451b60aeb7",
+    "batch3/input.json": "bfc2a4e0dfd67d83ece72c31666ac97a9e347c94665b6a9d51a66c3d6f52919a",
+    "batch3/output.json": "476336853d86fbd69ec767422999f08df37a5e8d9c5bac647adac796986cbbc7",
+    "batch3/prompt.txt": "fa1a279426a57552c688cabb50a674e16e98e294a8a2ae5fbf52046179af24bd",
+    "batch3/review.json": "b5564a131e7dfeb2e83d51c154f4e71103fa39fde92c01e5c63b054dfba12a0a",
+    "edits.json": "2566fbf3c95bd245632055f3892be26746b6613cec19018d511df4ebbb456a20",
+    "review.json": "fdf8ffbb7009688d3f5b011ce7eaf21b3c08b0847112338ee92a255bca7437a4",
+    "comparison.csv": "504191f412a5927206ce6a3f7b7f5f19974a9b85483f7baf6297cb813d4a0a00",
+    "qc.json": "85085dba50938b3d0cd960263839c5b23043f072925b564f0f996396f84d7c73"
+  },
+  "hashes": {
+    "T0": "316b1280934f482b4c971a3714125151ee5e754daf52cb8d08ea05f14fb9079a",
+    "Ta": "3759c0de32cb48419518d8aad5b947ed93259f9d86c3ab690116edb13be0c0ab",
+    "Td": "58c773972724182f68b4bd15d3efca5424d59942e6d596221aff888f924d3e0f"
+  },
+  "human_signed": false,
+  "status": "Sealed before any v2 embedding diagnostics or classification"
+}

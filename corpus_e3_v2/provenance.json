@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-14",
+  "protocol": "E3-Td-v2",
+  "model": "gpt-6.3-astra",
+  "reasoning_effort": "medium",
+  "source": "corpus/classes_somethingcmn.yml",
+  "isolation": "Each generation and review agent spawned with fork_turns=none. No prior conversation, previous rewrites, distances, predictions, expected results or video inputs supplied. All semantic changes originate in the separate QC agents. No human signature.",
+  "model_record": "Explicit agent model and reasoning settings from the Codex runtime. No sampling seed or underlying build ID supplied.",
+  "generation_message": "Use only the two input files prompt.txt and input.json in the directory specified below. Read them directly by absolute path. Follow prompt.txt exactly. Save your raw JSON output as output.json in that directory only (UTF-8 without BOM, LF, create exclusively). Do not read any other files or list directories. No network, other agents, or extra inputs. If writing requires permission, use require_escalated for this authorized worktree. Reply only with number of actions saved and any blocker. Directory: {directory}",
+  "review_message": "Independent linguistic QC. Read only prompt.txt, input.json and output.json inside {directory}. No other files or context, no network. Compare each proposed sentence with the action key and official T0, paying special attention to order, negation, direction, number, relationships, contact, pretense/failure, unsupported class cues and static holds. In the same directory create review.json exclusively (UTF-8 LF, no BOM; require_escalated if needed). Write a JSON array in input order. Each record must have keys action (exact key), notes (three short specific English comments, one for each stage's semantic fidelity), conflict (explanation of any contradiction in T0, else empty string), edits (array, empty unless needed). If there is a material semantic or QC defect, supply a minimal correction in edits as {\"stage\": 1-based integer, \"before\": exact old sentence, \"after\": corrected sentence, \"reason\": specific defect}. Do not edit for mere style or change raw outputs. Report only record count and proposed changes to parent.",
+  "batches": [
+    {
+      "directory": "batch1",
+      "ids_inclusive": [
+        0,
+        25
+      ],
+      "generator": "/root/td_v2_1",
+      "reviewer": "/root/qc_v2_1",
+      "generation_context": "fresh",
+      "review_context": "fresh",
+      "extra_qc_message": null
+    },
+    {
+      "directory": "batch2",
+      "ids_inclusive": [
+        26,
+        50
+      ],
+      "generator": "/root/td_v2_2",
+      "reviewer": "/root/qc_v2_2",
+      "generation_context": "fresh",
+      "review_context": "fresh",
+      "extra_qc_message": null
+    },
+    {
+      "directory": "batch3",
+      "ids_inclusive": [
+        51,
+        75
+      ],
+      "generator": "/root/td_v2_3",
+      "reviewer": "/root/qc_v2_3",
+      "generation_context": "fresh",
+      "review_context": "fresh",
+      "extra_qc_message": "Mechanical QC flagged the standalone word 'first' in stage 1 of pouring until overflow. Include an edit to remove it if not already addressed. Retain the original output file."
+    }
+  ]
+}

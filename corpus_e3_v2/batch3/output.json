@@ -1,0 +1,227 @@
+[
+  {
+    "action": "pushing something so that it almost falls off but doesn't",
+    "stages": [
+      "Starting to push against the object.",
+      "The push brings the object close to falling off.",
+      "The object stays where the push left it without falling off."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "piling something up",
+    "stages": [
+      "Gathering the items together.",
+      "Placing the items one on top of another.",
+      "The items form a pile."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "taking one of many similar things on the table",
+    "stages": [
+      "Looking at many similar items on the table.",
+      "Reaching out and lifting one item from the group.",
+      "Holding that one item in hand."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "putting something in front of something",
+    "stages": [
+      "Holding one object in hand.",
+      "Moving it toward the space in front of another object.",
+      "The placed object sits in front of the other."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "laying something on the table on its side, not upright",
+    "stages": [
+      "Holding the object at an angle above the table.",
+      "Gently lowering the object until its side touches the table.",
+      "The object rests on its side on the table, not upright."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "lifting a surface with something on it until it starts sliding down",
+    "stages": [
+      "Taking hold of the surface with objects on it.",
+      "Lifting the surface up off the ground.",
+      "The objects begin sliding down the raised surface."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "poking something so it slightly moves",
+    "stages": [
+      "Positioning a hand or an object close to the target.",
+      "Poking the target and making it shift a little.",
+      "The poked object is just slightly displaced from its original position."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "putting something into something",
+    "stages": [
+      "Holding the object outside the container.",
+      "Moving the object toward the container opening.",
+      "The object is now inside the container."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pulling something from right to left",
+    "stages": [
+      "Reaching for the object on the right.",
+      "Pulling the object across toward the left.",
+      "The object ends up in a new position on the left."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "showing that something is empty",
+    "stages": [
+      "Presenting an empty container.",
+      "Bringing the container's interior into view.",
+      "The inside of the container is visible with nothing in it."
+    ],
+    "conflict": "The container is already empty, so showing the interior replaces the contradictory removal of contents."
+  },
+  {
+    "action": "spilling something behind something",
+    "stages": [
+      "Accidentally tipping over the container holding the substance.",
+      "The substance spills out and spreads behind the object.",
+      "The spilled substance covers the area behind the object."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "letting something roll down a slanted surface",
+    "stages": [
+      "Setting the object at the top of the slope.",
+      "Letting the object roll down the slanted surface.",
+      "The rolling object reaches the bottom of the slope."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "holding something behind something",
+    "stages": [
+      "Holding one of the objects in hand.",
+      "Moving the held object behind the other one.",
+      "The object in front obscures the one held behind it."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "lifting something up completely without letting it drop down",
+    "stages": [
+      "Taking a firm grip on the object before lifting it.",
+      "Raising the object steadily all the way up.",
+      "Keeping the object fully raised without letting it drop at all."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pouring something into something until it overflows",
+    "stages": [
+      "Pouring the first of the liquid into the container.",
+      "The liquid rises to the rim as the pouring continues.",
+      "The liquid spills over the rim."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "putting something, something and something on the table",
+    "stages": [
+      "Holding three objects ready to place.",
+      "Moving all three objects toward the table.",
+      "All three objects rest on the table."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "trying to bend something unbendable so nothing happens",
+    "stages": [
+      "Applying pressure in an attempt to bend the object.",
+      "The object stays rigid under the pressure.",
+      "The object retains its original shape after the attempt."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pouring something out of something",
+    "stages": [
+      "Holding a container with liquid inside.",
+      "Liquid pours out of the container.",
+      "The container is empty once all the liquid has flowed out."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "throwing something onto a surface",
+    "stages": [
+      "Holding the object ready for the throw.",
+      "The thrown object leaves the hand and travels through the air toward the surface.",
+      "The object lands on the surface."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "putting something onto something else that cannot support it so it falls down",
+    "stages": [
+      "Setting the object on an unstable surface.",
+      "The surface starts to give way under the weight of the object.",
+      "The object falls down off the yielding surface."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pretending to pour something out of something, but something is empty",
+    "stages": [
+      "Holding an empty container ready to pour.",
+      "Tipping the empty container in a pretend pouring motion.",
+      "Nothing comes out of the container as it tips."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pulling something out of something",
+    "stages": [
+      "Grasping the object while it is still inside.",
+      "Pulling the object outward.",
+      "The object is pulled completely clear of what held it."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "holding something in front of something",
+    "stages": [
+      "Positioning an object held in the hand in front of another object.",
+      "Keeping the object steady in the hand in front of the other one.",
+      "The hand continues to hold the object in the same position in front of the other object."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "tilting something with something on it until it falls off",
+    "stages": [
+      "Tilting the object supporting another item.",
+      "The tilted object begins to wobble with the item still on it.",
+      "The item on top falls off."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "moving something away from the camera",
+    "stages": [
+      "The object is in front of the camera at its starting position.",
+      "The object moves gradually farther away from the camera.",
+      "The object is now far from the camera and still moving away."
+    ],
+    "conflict": ""
+  }
+]

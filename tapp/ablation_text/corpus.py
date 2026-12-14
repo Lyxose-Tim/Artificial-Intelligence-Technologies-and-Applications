@@ -12,7 +12,8 @@ from tapp.corpus import Corpus, PROMPT_TEMPLATE
 from tapp.fileio import read_json, sha256_file
 from tapp.paths import CODE_ROOT
 
-HOME = CODE_ROOT / 'corpus_e3'
+HOME = CODE_ROOT / 'corpus_e3_v2'
+PILOT_TD = '836df2631594438b412626c6b16799ed33dd651d6d230aa77a21d32fa1bfb350'
 KEYS = tuple(smsm_c[:76])
 SPLITS = {'train': slice(0, 64), 'val': slice(64, 76)}
 TEXTS = ('T0', 'Ta', 'Td')
@@ -52,6 +53,8 @@ def load(name, digest):
 
 def frozen():
     lock = read_json(HOME / 'freeze.json')
+    require(lock['protocol'] == 'E3-Td-v2' and lock['hashes']['Td'] != PILOT_TD,
+            'Pilot Td cannot enter E3 v2')
     require(lock['prompt'] == PROMPT_TEMPLATE and all(
         SPLIT_LABELS['ssv2'][s] == (a.start, a.stop - 1) for s, a in SPLITS.items()), 'mapping')
     require(all(sha256_file(HOME / k) == h for k, h in lock['records'].items()), 'QC changed')
@@ -64,13 +67,19 @@ def distribution(values):
                 min_p05_median_p95_max=np.percentile(values, [0, 5, 50, 95, 100]).tolist())
 
 
-def quality(corpora):
+def quality(corpora, reviews=None):
     import clip
     rows, report = [], {}
-    notes = [s.split('|')[-1] for s in (HOME / 'draft.psv').read_text().splitlines()]
+    if reviews is None:
+        reviews = read_json(HOME / 'review.json')
+    require([r['action'] for r in reviews] == list(KEYS) and all(
+        len(r['notes']) == 3 and all(isinstance(x, str) and x.strip() for x in r['notes'])
+        for r in reviews), 'Missing sentence review')
     for i, key in enumerate(KEYS):
         rows.append(dict(id=i, split='train' if i < 64 else 'val', key=key,
-                         review=notes[i], reviewer='Codex semantic review, no human signature'))
+                         review_1=reviews[i]['notes'][0], review_2=reviews[i]['notes'][1],
+                         review_3=reviews[i]['notes'][2], conflict=reviews[i]['conflict'],
+                         reviewer='Automated linguistic review, no human signature'))
     for name, c in corpora.items():
         sentences = []
         for i, key in enumerate(KEYS):

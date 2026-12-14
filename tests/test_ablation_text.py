@@ -20,7 +20,8 @@ from tools.posthoc import alignment_variants
 def test_frozen_text_and_qc():
     cs = co.frozen()
     assert tuple(cs) == co.TEXTS
-    assert cs['Td'].sha256 == '836df2631594438b412626c6b16799ed33dd651d6d230aa77a21d32fa1bfb350'
+    assert cs['Td'].sha256 == '58c773972724182f68b4bd15d3efca5424d59942e6d596221aff888f924d3e0f'
+    assert cs['Td'].sha256 != co.PILOT_TD
     for key, pin in co.ORIGINAL.items():
         assert cs[key].sha256 == pin
     assert all(tuple(c.stages) == co.KEYS for c in cs.values())

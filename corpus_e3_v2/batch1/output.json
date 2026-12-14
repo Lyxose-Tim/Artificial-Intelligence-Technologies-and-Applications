@@ -1,0 +1,236 @@
+[
+  {
+    "action": "pouring something into something",
+    "stages": [
+      "The person holds a container with the substance still inside.",
+      "The substance begins flowing from the held container into the other container.",
+      "The poured substance reaches the desired level in the receiving container."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "poking a stack of something without the stack collapsing",
+    "stages": [
+      "A hand or tool hovers near the stack in position to poke it.",
+      "The hand or tool gently pokes the stack, which stays intact.",
+      "The hand or tool draws back and the stack remains standing."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pretending to poke something",
+    "stages": [
+      "The hand forms a grip as if holding a poking tool.",
+      "The hand or tool moves forward in a poking gesture.",
+      "The motion stops short of touching the object."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "lifting up one end of something without letting it drop down",
+    "stages": [
+      "One end of the object begins to rise under the applied force.",
+      "The raised end is held in position.",
+      "That end stays up without dropping back down."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "moving part of something",
+    "stages": [
+      "A grip is taken on the part or another way to move it is found.",
+      "The part begins to shift its position or change its orientation.",
+      "The part comes to rest in its new position or orientation."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "moving something and something away from each other",
+    "stages": [
+      "The two objects start out close to one another.",
+      "An applied force moves the two objects apart.",
+      "The gap between the two objects is now wider."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "removing something, revealing something behind",
+    "stages": [
+      "The object starts to move away.",
+      "As the object moves aside, part of what lies behind it appears.",
+      "The object is removed completely, leaving what was hidden in full view."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "plugging something into something",
+    "stages": [
+      "The object is lined up with the socket for insertion.",
+      "The object is pressed into the socket with some force.",
+      "The object sits fully inside the socket, completing the connection."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "tipping something with something in it over, so something in it falls out",
+    "stages": [
+      "The object is held with something inside.",
+      "The object tilts until it tips over.",
+      "The contents fall out of the tipped object."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "stacking number of something",
+    "stages": [
+      "The items are arranged for stacking.",
+      "One item is placed on top of another to build up the stack.",
+      "The finished stack contains the specified number of items."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "putting something onto a slanted surface but it doesn't glide down",
+    "stages": [
+      "The object is set down on the slope.",
+      "It stays where it was placed without sliding.",
+      "Friction keeps the object in the same spot on the slanted surface."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "moving something across a surface until it falls down",
+    "stages": [
+      "The object is set on the surface.",
+      "A push moves it across the surface.",
+      "The object loses its balance and falls down."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "throwing something in the air and catching it",
+    "stages": [
+      "The hand holds the object ready for a throw.",
+      "The hand releases the object as it is thrown upward.",
+      "The object is caught on its way back down."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "putting something that cannot actually stand upright upright on the table, so it falls on its side",
+    "stages": [
+      "The object is set upright on the table in an attempt to balance it.",
+      "It stands briefly in an unstable position.",
+      "It tips over onto its side."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "holding something next to something",
+    "stages": [
+      "One object is held in the hand near the other object.",
+      "The objects are brought closer without touching each other.",
+      "The held object stays beside the other with a gap between them."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pretending to put something underneath something",
+    "stages": [
+      "The hand closes as if picking something up.",
+      "It moves as though placing the object underneath another one.",
+      "The hand pauses as if the object were now underneath."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "poking something so lightly that it doesn't or almost doesn't move",
+    "stages": [
+      "A finger or another object reaches toward the item to be poked.",
+      "A light poke makes contact and the item barely moves, if at all.",
+      "The item ends up at or very near its original position."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "approaching something with your camera",
+    "stages": [
+      "The camera is aimed in the general direction of the object.",
+      "The camera moves toward the object.",
+      "The camera now faces the object from a short distance away."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "poking something so that it spins around",
+    "stages": [
+      "The object is in view as the poking tool is readied.",
+      "The tool pokes the object with enough force to set it spinning.",
+      "The object keeps spinning after the poke."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pushing something so that it falls off the table",
+    "stages": [
+      "The hands make contact with the object on the table.",
+      "The hands push the object across the table toward its edge.",
+      "The object falls over the edge and lands on the floor."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "spilling something next to something",
+    "stages": [
+      "The container holding the substance is accidentally knocked over.",
+      "The substance runs out and spreads beside the other object.",
+      "The spill covers part or all of the area next to the object."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pretending or trying and failing to twist something",
+    "stages": [
+      "The hands make a twisting motion without enough force to turn the object.",
+      "The object stays still despite the apparent effort to twist it.",
+      "The hands stop the twisting motion with the object still unchanged."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "pulling two ends of something so that it separates into two pieces",
+    "stages": [
+      "The two ends of the object are pulled apart.",
+      "The object begins to stretch and change shape under the pull.",
+      "The object splits into two separate pieces."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "lifting up one end of something, then letting it drop down",
+    "stages": [
+      "One end of the object is grasped and lifted.",
+      "That end is held in the raised position.",
+      "The raised end is released and drops back down."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "tilting something with something on it slightly so it doesn't fall down",
+    "stages": [
+      "The object is held steady with the items in place on top of it.",
+      "The object tilts slightly while the items on top stay balanced.",
+      "The object remains at a slight angle with the items still in place."
+    ],
+    "conflict": ""
+  },
+  {
+    "action": "spreading something onto something",
+    "stages": [
+      "The substance is ready for application.",
+      "The substance is spread across the surface in one continuous motion.",
+      "An even layer of the substance covers the surface."
+    ],
+    "conflict": ""
+  }
+]

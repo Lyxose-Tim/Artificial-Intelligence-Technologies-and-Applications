@@ -1,0 +1,202 @@
+[
+  {
+    "action": "pushing something so that it almost falls off but doesn't",
+    "T0": [
+      "Applying force to the object to start the push.",
+      "The object being pushed to the point of near imbalance.",
+      "The object remaining in place despite the near-falling-off state."
+    ]
+  },
+  {
+    "action": "piling something up",
+    "T0": [
+      "Collecting items to be piled.",
+      "Stacking the items one on top of another.",
+      "The completed pile of items."
+    ]
+  },
+  {
+    "action": "taking one of many similar things on the table",
+    "T0": [
+      "Looking at the similar things on the table.",
+      "Reaching out to pick up one of the things.",
+      "Holding the picked thing in hand."
+    ]
+  },
+  {
+    "action": "putting something in front of something",
+    "T0": [
+      "Holding the object to be placed.",
+      "Moving the object towards the designated location.",
+      "The object positioned in front of the other."
+    ]
+  },
+  {
+    "action": "laying something on the table on its side, not upright",
+    "T0": [
+      "Preparing to lay the object, with it held at an angle.",
+      "Gently placing the object on the table so it rests on its side.",
+      "The object remains on the table in a sideways position."
+    ]
+  },
+  {
+    "action": "lifting a surface with something on it until it starts sliding down",
+    "T0": [
+      "Holding the surface and applying upward force.",
+      "The surface being lifted off the ground.",
+      "The objects on the surface starting to slide down."
+    ]
+  },
+  {
+    "action": "poking something so it slightly moves",
+    "T0": [
+      "Preparing to poke, with the hand or an object in position.",
+      "Applying force to poke the object, causing it to move slightly.",
+      "The object having been poked and being in a slightly moved state."
+    ]
+  },
+  {
+    "action": "putting something into something",
+    "T0": [
+      "Holding the object to be placed.",
+      "Moving the object towards the container.",
+      "Object placed inside the container."
+    ]
+  },
+  {
+    "action": "pulling something from right to left",
+    "T0": [
+      "Reaching out to the object on the right.",
+      "Applying force to move the object towards the left.",
+      "The object being in the new position on the left."
+    ]
+  },
+  {
+    "action": "showing that something is empty",
+    "T0": [
+      "Empty container is presented.",
+      "Contents are removed to demonstrate emptiness.",
+      "The inside of the container is shown to be void of any contents."
+    ]
+  },
+  {
+    "action": "spilling something behind something",
+    "T0": [
+      "Accidentally knocking over the container with the substance.",
+      "The substance flowing and spreading out behind the object.",
+      "The area behind the object being covered with the spilled substance."
+    ]
+  },
+  {
+    "action": "letting something roll down a slanted surface",
+    "T0": [
+      "Placing the object at the top of the slanted surface.",
+      "The object starts to roll down due to gravity.",
+      "The object reaches the bottom of the slanted surface."
+    ]
+  },
+  {
+    "action": "holding something behind something",
+    "T0": [
+      "Having the object to be hidden in hand.",
+      "Placing the object behind the other object.",
+      "The hidden object being obscured from view."
+    ]
+  },
+  {
+    "action": "lifting something up completely without letting it drop down",
+    "T0": [
+      "Preparing to lift, getting a firm grip on the object.",
+      "Applying force to lift the object steadily.",
+      "Holding the object in the lifted position without any downward movement."
+    ]
+  },
+  {
+    "action": "pouring something into something until it overflows",
+    "T0": [
+      "Starting to pour the liquid into the container.",
+      "Continuously pouring the liquid, with the container filling up.",
+      "The liquid overflowing from the container."
+    ]
+  },
+  {
+    "action": "putting something, something and something on the table",
+    "T0": [
+      "Holding the objects to be placed.",
+      "Moving the objects towards the table.",
+      "The objects resting on the table."
+    ]
+  },
+  {
+    "action": "trying to bend something unbendable so nothing happens",
+    "T0": [
+      "Applying force to try and bend the object.",
+      "The object remaining rigid and not bending.",
+      "The person realizing that the object cannot be bent."
+    ]
+  },
+  {
+    "action": "pouring something out of something",
+    "T0": [
+      "Holding the container to be emptied.",
+      "Liquid flowing out of the container.",
+      "Container becoming empty as the liquid is poured out."
+    ]
+  },
+  {
+    "action": "throwing something onto a surface",
+    "T0": [
+      "Preparing to throw, with the object in hand.",
+      "Releasing the object and it is in mid-air towards the surface.",
+      "The object lands on the surface."
+    ]
+  },
+  {
+    "action": "putting something onto something else that cannot support it so it falls down",
+    "T0": [
+      "Placing the object on the unstable surface.",
+      "The unstable surface unable to bear the weight and starting to give way.",
+      "The object falling down from the unstable surface."
+    ]
+  },
+  {
+    "action": "pretending to pour something out of something, but something is empty",
+    "T0": [
+      "Holding the empty container as if to pour.",
+      "Making a pouring motion with the empty container.",
+      "No actual substance being poured out of the container."
+    ]
+  },
+  {
+    "action": "pulling something out of something",
+    "T0": [
+      "Grabbing the object to be pulled out.",
+      "Applying force to extract the object.",
+      "The object successfully removed from the container or location."
+    ]
+  },
+  {
+    "action": "holding something in front of something",
+    "T0": [
+      "Having an object in hand and positioning it in front of another object.",
+      "Maintaining the object in the held position in front of the other object.",
+      "Continuing to hold the object without moving it away from in front of the other object."
+    ]
+  },
+  {
+    "action": "tilting something with something on it until it falls off",
+    "T0": [
+      "Tilting the object at an angle.",
+      "The object with something on it starting to wobble.",
+      "The something on the object falling off."
+    ]
+  },
+  {
+    "action": "moving something away from the camera",
+    "T0": [
+      "Object starting at its initial position in front of the camera.",
+      "Object in motion, gradually moving further from the camera.",
+      "Object at a considerable distance from the camera, continuing to move away."
+    ]
+  }
+]

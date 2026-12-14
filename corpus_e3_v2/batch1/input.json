@@ -1,0 +1,210 @@
+[
+  {
+    "action": "pouring something into something",
+    "T0": [
+      "The person holds the container with the substance to be poured.",
+      "The substance starts to flow from the original container into the destination container.",
+      "The destination container is filled to the desired level with the poured substance."
+    ]
+  },
+  {
+    "action": "poking a stack of something without the stack collapsing",
+    "T0": [
+      "Preparing to poke the stack, with the hand or a tool near the stack.",
+      "Applying a gentle poke to the stack, with the stack remaining intact.",
+      "Withdrawing the poking implement after the stack remains stable."
+    ]
+  },
+  {
+    "action": "pretending to poke something",
+    "T0": [
+      "Making a gesture as if holding a poking tool.",
+      "Moving the hand or tool forward as if to poke.",
+      "Stopping the movement without actually making contact."
+    ]
+  },
+  {
+    "action": "lifting up one end of something without letting it drop down",
+    "T0": [
+      "Applying force to raise one end of the object.",
+      "Maintaining the lifted position of the object.",
+      "Object remaining lifted without dropping down."
+    ]
+  },
+  {
+    "action": "moving part of something",
+    "T0": [
+      "Preparing to move the part, getting a grip or finding a way to initiate the movement.",
+      "The actual movement of the part, changing its position or orientation.",
+      "The part being in the new position after the movement is completed."
+    ]
+  },
+  {
+    "action": "moving something and something away from each other",
+    "T0": [
+      "The two objects are initially in close proximity.",
+      "A force is applied to start moving the objects apart.",
+      "The objects are now at a greater distance from each other."
+    ]
+  },
+  {
+    "action": "removing something, revealing something behind",
+    "T0": [
+      "Starting to remove the object.",
+      "Partially removing the object and partially revealing what is behind.",
+      "Completely removing the object to fully expose what was hidden."
+    ]
+  },
+  {
+    "action": "plugging something into something",
+    "T0": [
+      "Preparing to insert the object, aligning it with the socket.",
+      "Inserting the object into the socket with some force.",
+      "The object is fully inserted and the connection is established."
+    ]
+  },
+  {
+    "action": "tipping something with something in it over, so something in it falls out",
+    "T0": [
+      "Holding the object to be tipped.",
+      "Tilting the object to cause it to tip over.",
+      "The contents of the object falling out."
+    ]
+  },
+  {
+    "action": "stacking number of something",
+    "T0": [
+      "Preparing the items to be stacked.",
+      "Placing one item on top of another to form a stack.",
+      "The completed stack with the specified number of items."
+    ]
+  },
+  {
+    "action": "putting something onto a slanted surface but it doesn't glide down",
+    "T0": [
+      "Placing the object on the slanted surface.",
+      "The object remaining in place without sliding.",
+      "The slanted surface providing enough friction to prevent the object from moving."
+    ]
+  },
+  {
+    "action": "moving something across a surface until it falls down",
+    "T0": [
+      "Placing the object on the surface.",
+      "Pushing the object along the surface.",
+      "The object losing balance and falling down."
+    ]
+  },
+  {
+    "action": "throwing something in the air and catching it",
+    "T0": [
+      "Preparing to throw, with the object in hand.",
+      "Throwing the object upward, releasing it from the hand.",
+      "Catching the object as it falls back down."
+    ]
+  },
+  {
+    "action": "putting something that cannot actually stand upright upright on the table, so it falls on its side",
+    "T0": [
+      "Attempting to make the object stand upright on the table.",
+      "The object initially standing but unstable.",
+      "The object falling on its side."
+    ]
+  },
+  {
+    "action": "holding something next to something",
+    "T0": [
+      "Having one object in hand and the other object nearby.",
+      "Bringing the two objects close together without touching.",
+      "Maintaining the position with the objects adjacent to each other."
+    ]
+  },
+  {
+    "action": "pretending to put something underneath something",
+    "T0": [
+      "Making a gesture as if picking up an object.",
+      "Moving the hand as if placing the object beneath another.",
+      "Maintaining the position as if the object is now underneath."
+    ]
+  },
+  {
+    "action": "poking something so lightly that it doesn't or almost doesn't move",
+    "T0": [
+      "Extending a finger or an object towards the thing to be poked.",
+      "Making gentle contact with the thing without causing significant movement.",
+      "The thing remaining in its original position or with only a negligible displacement."
+    ]
+  },
+  {
+    "action": "approaching something with your camera",
+    "T0": [
+      "Pointing the camera in the general direction of the object.",
+      "Moving the camera closer to the object.",
+      "Getting the camera within a close range of the object."
+    ]
+  },
+  {
+    "action": "poking something so that it spins around",
+    "T0": [
+      "Preparing to poke, with the object to be poked in sight.",
+      "Applying force with a poking tool to make the object start spinning.",
+      "The object spinning continuously after being poked."
+    ]
+  },
+  {
+    "action": "pushing something so that it falls off the table",
+    "T0": [
+      "Placing hands on the object to be pushed.",
+      "Applying force to move the object towards the edge of the table.",
+      "The object falling off the table and onto the floor."
+    ]
+  },
+  {
+    "action": "spilling something next to something",
+    "T0": [
+      "Accidentally knocking over the container with the substance.",
+      "The substance flowing out and spreading next to the other object.",
+      "The area next to the object being covered or partially covered with the spilled substance."
+    ]
+  },
+  {
+    "action": "pretending or trying and failing to twist something",
+    "T0": [
+      "Making twisting motions with the hands but not applying enough force.",
+      "Appearing to exert effort to twist, but the object remains unmoved.",
+      "Stopping the attempted twisting after realizing it is not working."
+    ]
+  },
+  {
+    "action": "pulling two ends of something so that it separates into two pieces",
+    "T0": [
+      "Applying force to the two ends of the object.",
+      "The object starting to stretch and deform as the force is applied.",
+      "The object finally splitting into two pieces."
+    ]
+  },
+  {
+    "action": "lifting up one end of something, then letting it drop down",
+    "T0": [
+      "Grasping and raising one end of the object.",
+      "Holding the object in the lifted position.",
+      "Releasing the object to allow it to fall down."
+    ]
+  },
+  {
+    "action": "tilting something with something on it slightly so it doesn't fall down",
+    "T0": [
+      "Preparing to tilt - ensuring a stable grip on the object and the items on it.",
+      "Tilting the object slightly - maintaining balance to prevent the items from falling.",
+      "Object tilted at the desired angle - with the items remaining in place."
+    ]
+  },
+  {
+    "action": "spreading something onto something",
+    "T0": [
+      "Having the substance ready to be spread.",
+      "Applying the substance in a continuous motion onto the surface.",
+      "The surface being evenly covered with the substance."
+    ]
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "action": "touching (without moving) part of something",
+    "T0": [
+      "Making initial contact with the part.",
+      "Maintaining the touch without any movement.",
+      "Remaining in the touched state without changing the position."
+    ]
+  },
+  {
+    "action": "turning the camera left while filming something",
+    "T0": [
+      "Starting to rotate the camera to the left while the filming begins.",
+      "Continuously turning the camera left during the filming process.",
+      "Completing the leftward rotation of the camera while the filming continues."
+    ]
+  },
+  {
+    "action": "pushing something so that it slightly moves",
+    "T0": [
+      "Preparing to push, with hands or an object in position near the thing to be pushed.",
+      "Applying force to the thing, causing it to start moving slightly.",
+      "The thing has been pushed and is in a slightly different position."
+    ]
+  },
+  {
+    "action": "uncovering something",
+    "T0": [
+      "Starting to remove the covering.",
+      "Partially removing the covering.",
+      "Completely removing the covering and exposing the object beneath."
+    ]
+  },
+  {
+    "action": "moving something across a surface without it falling down",
+    "T0": [
+      "Preparing to move the object, ensuring a stable grip.",
+      "Carefully moving the object across the surface, maintaining balance.",
+      "Completing the movement and placing the object safely on the destination surface."
+    ]
+  },
+  {
+    "action": "putting something behind something",
+    "T0": [
+      "Holding the object to be placed.",
+      "Moving the object towards the area behind the other object.",
+      "The object is positioned behind the other object."
+    ]
+  },
+  {
+    "action": "attaching something to something",
+    "T0": [
+      "Preparing the objects to be attached.",
+      "Bringing the objects into contact for attachment.",
+      "The objects being firmly attached to each other."
+    ]
+  },
+  {
+    "action": "pulling something onto something",
+    "T0": [
+      "Grabbing the object to be pulled.",
+      "Applying force to move the object towards the other thing.",
+      "The object being placed onto the other thing."
+    ]
+  },
+  {
+    "action": "burying something in something",
+    "T0": [
+      "Digging a hole in the ground or other medium.",
+      "Placing the object to be buried into the hole.",
+      "Covering the object with the dug-out material to complete the burial."
+    ]
+  },
+  {
+    "action": "putting number of something onto something",
+    "T0": [
+      "Holding the items to be placed.",
+      "Moving the items towards the surface.",
+      "The items placed on the surface in the specified number."
+    ]
+  },
+  {
+    "action": "letting something roll along a flat surface",
+    "T0": [
+      "Placing the object on the flat surface.",
+      "The object starts to roll smoothly.",
+      "The object continues to roll until it comes to a stop or reaches the desired destination."
+    ]
+  },
+  {
+    "action": "bending something until it breaks",
+    "T0": [
+      "Applying force to start bending the object.",
+      "The object is continuously being bent and deformed.",
+      "The object finally breaks under the applied force."
+    ]
+  },
+  {
+    "action": "showing something behind something",
+    "T0": [
+      "Placing the object to be shown behind another object.",
+      "Partially revealing the object behind the other object.",
+      "Fully exposing the object that was behind the other object."
+    ]
+  },
+  {
+    "action": "pretending to open something without actually opening it",
+    "T0": [
+      "Making a gesture as if starting to open the object.",
+      "Maintaining the appearance of attempting to open without making actual progress.",
+      "Stopping the pretend action without having actually opened the object."
+    ]
+  },
+  {
+    "action": "pretending to put something onto something",
+    "T0": [
+      "Making a gesture as if holding an object to place.",
+      "Moving the hand in a placing motion without an actual object.",
+      "Stopping the motion as if the object has been placed."
+    ]
+  },
+  {
+    "action": "moving away from something with your camera",
+    "T0": [
+      "Starting to move the camera backwards.",
+      "Continuously moving the camera further away from the object.",
+      "Completing the movement and having the camera at a considerable distance from the initial position."
+    ]
+  },
+  {
+    "action": "wiping something off of something",
+    "T0": [
+      "Holding the wiping tool.",
+      "Applying pressure and moving the tool to remove the substance.",
+      "The surface is clean with the substance removed."
+    ]
+  },
+  {
+    "action": "pretending to spread air onto something",
+    "T0": [
+      "Making a gesture as if holding an object to spread air.",
+      "Moving the hands in a spreading motion as if releasing air.",
+      "Maintaining the pretend action for a moment as if the air is being spread onto the something."
+    ]
+  },
+  {
+    "action": "holding something over something",
+    "T0": [
+      "The object is lifted and positioned above the other object.",
+      "The object is being held steadily in that position.",
+      "The held object remains suspended over the other object without being moved or lowered."
+    ]
+  },
+  {
+    "action": "pretending or failing to wipe something off of something",
+    "T0": [
+      "Making a wiping motion without actually touching the surface.",
+      "Attempting to wipe but the wiping tool does not make proper contact.",
+      "Appearing to wipe but not applying enough force to remove the supposed dirt or substance."
+    ]
+  },
+  {
+    "action": "pretending to put something on a surface",
+    "T0": [
+      "Making a gesture as if holding an object to be placed.",
+      "Moving the hand in a motion towards the surface as if placing the object.",
+      "Stopping the hand movement just above the surface without actually placing anything."
+    ]
+  },
+  {
+    "action": "moving something and something so they collide with each other",
+    "T0": [
+      "Preparing to move the objects.",
+      "Moving the objects towards each other.",
+      "The objects colliding with each other."
+    ]
+  },
+  {
+    "action": "pretending to turn something upside down",
+    "T0": [
+      "Making a gesture as if starting to turn the object.",
+      "Executing the pretend turning motion.",
+      "Maintaining the upside-down position gesture for a moment."
+    ]
+  },
+  {
+    "action": "showing something to the camera",
+    "T0": [
+      "Preparing the object to be shown.",
+      "Holding the object in front of the camera.",
+      "The object being visible in the camera frame."
+    ]
+  },
+  {
+    "action": "dropping something onto something",
+    "T0": [
+      "Holding the object above the surface.",
+      "Releasing the object and it begins to fall.",
+      "The object makes contact with the surface."
+    ]
+  }
+]

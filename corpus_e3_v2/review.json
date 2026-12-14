@@ -1,0 +1,783 @@
+[
+  {
+    "action": "pouring something into something",
+    "notes": [
+      "The held container still contains the substance.",
+      "Flow starts from the held container into the other one.",
+      "The receiving container reaches the desired fill level."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "poking a stack of something without the stack collapsing",
+    "notes": [
+      "The hand or tool is near the stack before contact.",
+      "The gentle poke leaves the stack intact.",
+      "Withdrawal leaves the stack standing."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending to poke something",
+    "notes": [
+      "The grip mimics holding a tool.",
+      "The forward gesture conveys the simulated poke.",
+      "Stopping short explicitly rules out contact."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "lifting up one end of something without letting it drop down",
+    "notes": [
+      "Only one end starts rising under force.",
+      "The same end is held up.",
+      "The end remains raised without a drop."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "moving part of something",
+    "notes": [
+      "Preparation allows either a grip or another means of moving the part.",
+      "The part changes position or orientation.",
+      "The new configuration is retained at rest."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "moving something and something away from each other",
+    "notes": [
+      "Both objects begin close together.",
+      "Force moves the pair apart.",
+      "The wider gap confirms increased separation."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "removing something, revealing something behind",
+    "notes": [
+      "The obstructing object starts moving away.",
+      "Only part of the hidden subject appears.",
+      "Complete removal exposes the whole subject."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "plugging something into something",
+    "notes": [
+      "Alignment precedes insertion into the socket.",
+      "Pressure drives the object into the socket.",
+      "Full enclosure goes beyond full insertion."
+    ],
+    "conflict": "",
+    "edits": [
+      {
+        "stage": 3,
+        "before": "The object sits fully inside the socket, completing the connection.",
+        "after": "The object is fully inserted into the socket, completing the connection.",
+        "reason": "A fully inserted object may still protrude from the socket. Saying it sits fully inside requires complete enclosure."
+      }
+    ]
+  },
+  {
+    "action": "tipping something with something in it over, so something in it falls out",
+    "notes": [
+      "The held object contains something as the key requires.",
+      "Tilting progresses to tipping over.",
+      "The contents fall out after tipping."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "stacking number of something",
+    "notes": [
+      "The items are prepared for stacking.",
+      "One item goes on top of another.",
+      "The stack retains the specified count without inventing a number."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "putting something onto a slanted surface but it doesn't glide down",
+    "notes": [
+      "Placement is on a slope.",
+      "The object stays put without sliding.",
+      "Friction continues to prevent movement."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "moving something across a surface until it falls down",
+    "notes": [
+      "The object starts on the surface.",
+      "A push carries it across that surface.",
+      "Loss of balance leads to a downward fall."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "throwing something in the air and catching it",
+    "notes": [
+      "The object is in hand before the throw.",
+      "Release accompanies the upward throw.",
+      "The catch occurs during descent."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "putting something that cannot actually stand upright upright on the table, so it falls on its side",
+    "notes": [
+      "Upright placement on the table is an attempted balance.",
+      "The initial stand is brief and unstable.",
+      "The object lands on its side."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "holding something next to something",
+    "notes": [
+      "One object is held near the other.",
+      "The gap narrows without contact.",
+      "The objects stay adjacent and separate."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending to put something underneath something",
+    "notes": [
+      "The hand simulates picking something up.",
+      "The gesture suggests placement underneath another object.",
+      "The pause sustains the illusion of placement."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "poking something so lightly that it doesn't or almost doesn't move",
+    "notes": [
+      "A finger or object approaches the target.",
+      "Light contact allows negligible or zero movement.",
+      "The final position stays at or near the starting point."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "approaching something with your camera",
+    "notes": [
+      "The camera points toward the object.",
+      "The camera itself moves closer.",
+      "The camera ends at close range."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "poking something so that it spins around",
+    "notes": [
+      "The target is visible during preparation with the source tool.",
+      "The poke initiates rotation.",
+      "Spinning continues after contact."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pushing something so that it falls off the table",
+    "notes": [
+      "The hands contact the object on the table.",
+      "The push is toward the table edge.",
+      "The object falls off and reaches the floor."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "spilling something next to something",
+    "notes": [
+      "The container is knocked over accidentally.",
+      "The substance spreads beside the other object.",
+      "Partial and complete coverage beside the object are both allowed."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending or trying and failing to twist something",
+    "notes": [
+      "The hands twist with insufficient force.",
+      "Apparent effort produces no movement.",
+      "The attempt ends with the object unchanged."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pulling two ends of something so that it separates into two pieces",
+    "notes": [
+      "The pull acts on both ends.",
+      "Stretching and deformation precede separation.",
+      "The split yields exactly two pieces."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "lifting up one end of something, then letting it drop down",
+    "notes": [
+      "One end is grasped and raised.",
+      "That end stays elevated during the hold.",
+      "Release lets the lifted end drop."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "tilting something with something on it slightly so it doesn't fall down",
+    "notes": [
+      "The support is held steady with items on top.",
+      "A slight tilt preserves balance.",
+      "The items stay in place on the tilted support."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "spreading something onto something",
+    "notes": [
+      "The substance is ready to spread.",
+      "Continuous application covers the surface.",
+      "The resulting layer is even."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "touching (without moving) part of something",
+    "notes": [
+      "Contact begins on a part of the object.",
+      "Touch continues without moving that part.",
+      "The part stays fixed throughout contact."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "turning the camera left while filming something",
+    "notes": [
+      "Filming and the left turn start together.",
+      "Rotation continues left during filming.",
+      "The turn ends while filming continues."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pushing something so that it slightly moves",
+    "notes": [
+      "Hands or another object are positioned nearby.",
+      "The push initiates only slight movement.",
+      "The final displacement stays small."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "uncovering something",
+    "notes": [
+      "Removal of the covering begins.",
+      "The covering is only partly off.",
+      "Full removal exposes the object beneath."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "moving something across a surface without it falling down",
+    "notes": [
+      "A stable grip precedes movement.",
+      "Balance is maintained across the surface.",
+      "Placement succeeds without a fall."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "putting something behind something",
+    "notes": [
+      "The object is held before placement.",
+      "It approaches the space behind the other object.",
+      "The intended behind relationship is achieved."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "attaching something to something",
+    "notes": [
+      "Both objects are prepared for attachment.",
+      "Contact precedes firm attachment.",
+      "The two objects end firmly joined."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pulling something onto something",
+    "notes": [
+      "The object is grasped for pulling.",
+      "The pull brings it nearer the target.",
+      "It ends on the target."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "burying something in something",
+    "notes": [
+      "A hole is dug in the stated medium.",
+      "The object enters that same hole.",
+      "The excavated material covers the object."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "putting number of something onto something",
+    "notes": [
+      "The items are held together for placement.",
+      "They approach the target surface.",
+      "The specified count is preserved without inventing a numeral."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "letting something roll along a flat surface",
+    "notes": [
+      "The object starts on a flat surface.",
+      "Smooth rolling begins.",
+      "Both possible endpoints of rolling remain."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "bending something until it breaks",
+    "notes": [
+      "Applied pressure initiates bending.",
+      "Continued bending increases deformation.",
+      "The bending force causes actual breakage."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "showing something behind something",
+    "notes": [
+      "The object starts behind another.",
+      "Only part of it becomes visible.",
+      "The reveal ends in full visibility."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending to open something without actually opening it",
+    "notes": [
+      "The opening gesture is simulated.",
+      "There is no progress toward opening.",
+      "The gesture ends with the object closed."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending to put something onto something",
+    "notes": [
+      "The hand mimics holding an item.",
+      "The empty hand imitates placement onto another object.",
+      "Placement remains imaginary at the end."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "moving away from something with your camera",
+    "notes": [
+      "The camera begins moving backward.",
+      "Distance from the subject increases.",
+      "The camera ends well away from its starting point."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "wiping something off of something",
+    "notes": [
+      "The wiping tool is held.",
+      "Pressure and wiping motion act on the substance.",
+      "The substance is removed and the surface is clean."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending to spread air onto something",
+    "notes": [
+      "The gesture mimics holding a spreading implement.",
+      "Hand movements simulate releasing air.",
+      "The simulated spreading briefly continues over the target."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "holding something over something",
+    "notes": [
+      "The object is raised above the other one.",
+      "The raised position is held steady.",
+      "Neither lateral movement nor lowering is introduced."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending or failing to wipe something off of something",
+    "notes": [
+      "The gesture avoids surface contact.",
+      "The tool still lacks proper contact.",
+      "Insufficient force prevents removal."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending to put something on a surface",
+    "notes": [
+      "The hand mimics holding an item.",
+      "The gesture approaches the surface.",
+      "The hand stops above it and deposits nothing."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "moving something and something so they collide with each other",
+    "notes": [
+      "Both objects are prepared to move.",
+      "Both move toward each other.",
+      "A collision occurs between them."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending to turn something upside down",
+    "notes": [
+      "The gesture suggests the start of a turn.",
+      "The turn is mimed without real inversion.",
+      "The simulated inverted pose is briefly held."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "showing something to the camera",
+    "notes": [
+      "The object is prepared for display.",
+      "Bringing the object forward omits the specified hold in front of the camera.",
+      "The object is visible in the frame."
+    ],
+    "conflict": "",
+    "edits": [
+      {
+        "stage": 2,
+        "before": "Bringing the object in front of the camera.",
+        "after": "Holding the object in front of the camera.",
+        "reason": "Approaching the camera does not establish the sustained hold specified by T0."
+      }
+    ]
+  },
+  {
+    "action": "dropping something onto something",
+    "notes": [
+      "The object is held above the surface.",
+      "Release initiates the fall.",
+      "Landing preserves contact with the target surface."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pushing something so that it almost falls off but doesn't",
+    "notes": [
+      "Push begins against the object.",
+      "Near fall remains only a risk.",
+      "Object stays put without falling off."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "piling something up",
+    "notes": [
+      "Items are gathered together.",
+      "Stacking preserves the vertical relation.",
+      "A pile has formed."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "taking one of many similar things on the table",
+    "notes": [
+      "Many similar items remain on the table.",
+      "Exactly one item is selected and lifted.",
+      "That same item is held."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "putting something in front of something",
+    "notes": [
+      "One object is held for placement.",
+      "Movement targets the front of the other object.",
+      "Placement preserves the front relation."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "laying something on the table on its side, not upright",
+    "notes": [
+      "Angled grip precedes placement.",
+      "Gentle lowering brings the side into contact.",
+      "Sideways rest explicitly excludes upright placement."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "lifting a surface with something on it until it starts sliding down",
+    "notes": [
+      "Grip establishes the loaded surface before lifting.",
+      "Surface rises off the ground.",
+      "Objects only begin sliding downward."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "poking something so it slightly moves",
+    "notes": [
+      "Hand or object is poised nearby.",
+      "Poke causes a small shift.",
+      "Final displacement remains slight."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "putting something into something",
+    "notes": [
+      "Held object starts outside.",
+      "Motion approaches the opening.",
+      "Object ends inside."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pulling something from right to left",
+    "notes": [
+      "Reach starts on the right.",
+      "Pull proceeds leftward.",
+      "New position is on the left."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "showing that something is empty",
+    "notes": [
+      "Container is presented empty.",
+      "Revealing the interior avoids an impossible removal.",
+      "Visible interior confirms absence of contents."
+    ],
+    "conflict": "T0 presents an empty container and then removes contents from it. Revealing the interior preserves the initial emptiness and the demonstration.",
+    "edits": []
+  },
+  {
+    "action": "spilling something behind something",
+    "notes": [
+      "Accidental tipping initiates the spill.",
+      "Substance spreads behind the reference object.",
+      "Coverage remains behind that object."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "letting something roll down a slanted surface",
+    "notes": [
+      "Placement starts at the top.",
+      "Object rolls downhill freely.",
+      "Roll reaches the bottom."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "holding something behind something",
+    "notes": [
+      "One object starts in hand.",
+      "Held object passes behind the other.",
+      "Front object obscures the held one."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "lifting something up completely without letting it drop down",
+    "notes": [
+      "Firm grip precedes the lift.",
+      "Steady lift reaches full height.",
+      "Raised position persists without descent."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pouring something into something until it overflows",
+    "notes": [
+      "Liquid begins entering the container.",
+      "Continued pouring fills it to the rim.",
+      "Liquid crosses the rim."
+    ],
+    "conflict": "",
+    "edits": [
+      {
+        "stage": 1,
+        "before": "Pouring the first of the liquid into the container.",
+        "after": "Beginning to pour the liquid into the container.",
+        "reason": "Remove the flagged word \"first\" while preserving the onset of pouring."
+      }
+    ]
+  },
+  {
+    "action": "putting something, something and something on the table",
+    "notes": [
+      "Grip includes all three objects.",
+      "All three approach the table.",
+      "All three rest on the table."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "trying to bend something unbendable so nothing happens",
+    "notes": [
+      "Pressure marks an attempted bend.",
+      "Rigidity persists under pressure.",
+      "Unchanged shape visibly confirms failure."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pouring something out of something",
+    "notes": [
+      "Container holds liquid before pouring.",
+      "Liquid flows outward.",
+      "Complete emptying is preserved."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "throwing something onto a surface",
+    "notes": [
+      "Hand holds the object ready.",
+      "Release precedes airborne travel toward the surface.",
+      "Landing establishes surface contact."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "putting something onto something else that cannot support it so it falls down",
+    "notes": [
+      "Object contacts the unstable support.",
+      "Weight causes the support to yield.",
+      "Placed object falls off."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pretending to pour something out of something, but something is empty",
+    "notes": [
+      "Container starts empty.",
+      "Tipping explicitly simulates pouring.",
+      "No substance exits."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "pulling something out of something",
+    "notes": [
+      "Grasp precedes extraction.",
+      "Pull directs the object outward.",
+      "Full clearance confirms successful removal."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "holding something in front of something",
+    "notes": [
+      "Hand positions the object in front.",
+      "Front position remains steady.",
+      "Same hold continues without displacement."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "tilting something with something on it until it falls off",
+    "notes": [
+      "Support tilts beneath the item.",
+      "Support wobbles while retaining the item.",
+      "Upper item falls off the support."
+    ],
+    "conflict": "",
+    "edits": []
+  },
+  {
+    "action": "moving something away from the camera",
+    "notes": [
+      "Object starts in front of the camera.",
+      "Distance increases gradually.",
+      "Object remains in motion even at a distance."
+    ],
+    "conflict": "",
+    "edits": []
+  }
+]

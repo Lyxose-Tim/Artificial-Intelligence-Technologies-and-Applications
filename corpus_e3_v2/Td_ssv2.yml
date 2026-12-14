@@ -1,0 +1,532 @@
+pouring something into something:
+  label: pouring something into something
+  n_stages: 3
+  sub_act_en_li:
+  - The person holds a container with the substance still inside.
+  - The substance begins flowing from the held container into the other container.
+  - The poured substance reaches the desired level in the receiving container.
+poking a stack of something without the stack collapsing:
+  label: poking a stack of something without the stack collapsing
+  n_stages: 3
+  sub_act_en_li:
+  - A hand or tool hovers near the stack in position to poke it.
+  - The hand or tool gently pokes the stack, which stays intact.
+  - The hand or tool draws back and the stack remains standing.
+pretending to poke something:
+  label: pretending to poke something
+  n_stages: 3
+  sub_act_en_li:
+  - The hand forms a grip as if holding a poking tool.
+  - The hand or tool moves forward in a poking gesture.
+  - The motion stops short of touching the object.
+lifting up one end of something without letting it drop down:
+  label: lifting up one end of something without letting it drop down
+  n_stages: 3
+  sub_act_en_li:
+  - One end of the object begins to rise under the applied force.
+  - The raised end is held in position.
+  - That end stays up without dropping back down.
+moving part of something:
+  label: moving part of something
+  n_stages: 3
+  sub_act_en_li:
+  - A grip is taken on the part or another way to move it is found.
+  - The part begins to shift its position or change its orientation.
+  - The part comes to rest in its new position or orientation.
+moving something and something away from each other:
+  label: moving something and something away from each other
+  n_stages: 3
+  sub_act_en_li:
+  - The two objects start out close to one another.
+  - An applied force moves the two objects apart.
+  - The gap between the two objects is now wider.
+removing something, revealing something behind:
+  label: removing something, revealing something behind
+  n_stages: 3
+  sub_act_en_li:
+  - The object starts to move away.
+  - As the object moves aside, part of what lies behind it appears.
+  - The object is removed completely, leaving what was hidden in full view.
+plugging something into something:
+  label: plugging something into something
+  n_stages: 3
+  sub_act_en_li:
+  - The object is lined up with the socket for insertion.
+  - The object is pressed into the socket with some force.
+  - The object is fully inserted into the socket, completing the connection.
+tipping something with something in it over, so something in it falls out:
+  label: tipping something with something in it over, so something in it falls out
+  n_stages: 3
+  sub_act_en_li:
+  - The object is held with something inside.
+  - The object tilts until it tips over.
+  - The contents fall out of the tipped object.
+stacking number of something:
+  label: stacking number of something
+  n_stages: 3
+  sub_act_en_li:
+  - The items are arranged for stacking.
+  - One item is placed on top of another to build up the stack.
+  - The finished stack contains the specified number of items.
+putting something onto a slanted surface but it doesn't glide down:
+  label: putting something onto a slanted surface but it doesn't glide down
+  n_stages: 3
+  sub_act_en_li:
+  - The object is set down on the slope.
+  - It stays where it was placed without sliding.
+  - Friction keeps the object in the same spot on the slanted surface.
+moving something across a surface until it falls down:
+  label: moving something across a surface until it falls down
+  n_stages: 3
+  sub_act_en_li:
+  - The object is set on the surface.
+  - A push moves it across the surface.
+  - The object loses its balance and falls down.
+throwing something in the air and catching it:
+  label: throwing something in the air and catching it
+  n_stages: 3
+  sub_act_en_li:
+  - The hand holds the object ready for a throw.
+  - The hand releases the object as it is thrown upward.
+  - The object is caught on its way back down.
+putting something that cannot actually stand upright upright on the table, so it falls on its side:
+  label: putting something that cannot actually stand upright upright on the table, so it falls on its side
+  n_stages: 3
+  sub_act_en_li:
+  - The object is set upright on the table in an attempt to balance it.
+  - It stands briefly in an unstable position.
+  - It tips over onto its side.
+holding something next to something:
+  label: holding something next to something
+  n_stages: 3
+  sub_act_en_li:
+  - One object is held in the hand near the other object.
+  - The objects are brought closer without touching each other.
+  - The held object stays beside the other with a gap between them.
+pretending to put something underneath something:
+  label: pretending to put something underneath something
+  n_stages: 3
+  sub_act_en_li:
+  - The hand closes as if picking something up.
+  - It moves as though placing the object underneath another one.
+  - The hand pauses as if the object were now underneath.
+poking something so lightly that it doesn't or almost doesn't move:
+  label: poking something so lightly that it doesn't or almost doesn't move
+  n_stages: 3
+  sub_act_en_li:
+  - A finger or another object reaches toward the item to be poked.
+  - A light poke makes contact and the item barely moves, if at all.
+  - The item ends up at or very near its original position.
+approaching something with your camera:
+  label: approaching something with your camera
+  n_stages: 3
+  sub_act_en_li:
+  - The camera is aimed in the general direction of the object.
+  - The camera moves toward the object.
+  - The camera now faces the object from a short distance away.
+poking something so that it spins around:
+  label: poking something so that it spins around
+  n_stages: 3
+  sub_act_en_li:
+  - The object is in view as the poking tool is readied.
+  - The tool pokes the object with enough force to set it spinning.
+  - The object keeps spinning after the poke.
+pushing something so that it falls off the table:
+  label: pushing something so that it falls off the table
+  n_stages: 3
+  sub_act_en_li:
+  - The hands make contact with the object on the table.
+  - The hands push the object across the table toward its edge.
+  - The object falls over the edge and lands on the floor.
+spilling something next to something:
+  label: spilling something next to something
+  n_stages: 3
+  sub_act_en_li:
+  - The container holding the substance is accidentally knocked over.
+  - The substance runs out and spreads beside the other object.
+  - The spill covers part or all of the area next to the object.
+pretending or trying and failing to twist something:
+  label: pretending or trying and failing to twist something
+  n_stages: 3
+  sub_act_en_li:
+  - The hands make a twisting motion without enough force to turn the object.
+  - The object stays still despite the apparent effort to twist it.
+  - The hands stop the twisting motion with the object still unchanged.
+pulling two ends of something so that it separates into two pieces:
+  label: pulling two ends of something so that it separates into two pieces
+  n_stages: 3
+  sub_act_en_li:
+  - The two ends of the object are pulled apart.
+  - The object begins to stretch and change shape under the pull.
+  - The object splits into two separate pieces.
+lifting up one end of something, then letting it drop down:
+  label: lifting up one end of something, then letting it drop down
+  n_stages: 3
+  sub_act_en_li:
+  - One end of the object is grasped and lifted.
+  - That end is held in the raised position.
+  - The raised end is released and drops back down.
+tilting something with something on it slightly so it doesn't fall down:
+  label: tilting something with something on it slightly so it doesn't fall down
+  n_stages: 3
+  sub_act_en_li:
+  - The object is held steady with the items in place on top of it.
+  - The object tilts slightly while the items on top stay balanced.
+  - The object remains at a slight angle with the items still in place.
+spreading something onto something:
+  label: spreading something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - The substance is ready for application.
+  - The substance is spread across the surface in one continuous motion.
+  - An even layer of the substance covers the surface.
+touching (without moving) part of something:
+  label: touching (without moving) part of something
+  n_stages: 3
+  sub_act_en_li:
+  - Making contact with part of the object.
+  - Keeping contact without moving the part.
+  - The part stays in the same position throughout the touch.
+turning the camera left while filming something:
+  label: turning the camera left while filming something
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to turn the camera left as filming starts.
+  - Continuing to rotate the camera left while filming the object.
+  - Finishing the leftward turn of the camera while still filming.
+pushing something so that it slightly moves:
+  label: pushing something so that it slightly moves
+  n_stages: 3
+  sub_act_en_li:
+  - Positioning the hands or another object close to the thing about to be pushed.
+  - Pushing against the thing so it begins to shift slightly.
+  - The push leaves the thing only a short distance from its original position.
+uncovering something:
+  label: uncovering something
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to draw the covering away.
+  - Drawing the covering partway off.
+  - Removing the rest of the covering to reveal the object underneath.
+moving something across a surface without it falling down:
+  label: moving something across a surface without it falling down
+  n_stages: 3
+  sub_act_en_li:
+  - Taking a steady grip on the object before moving it.
+  - Keeping the object balanced as it moves across the surface.
+  - Setting the object down at its destination without letting it fall.
+putting something behind something:
+  label: putting something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the object ready for placement.
+  - Moving the held object toward the space behind the other object.
+  - The held object now sits behind the other object.
+attaching something to something:
+  label: attaching something to something
+  n_stages: 3
+  sub_act_en_li:
+  - Positioning the two objects for attachment.
+  - Bringing the objects together so they touch.
+  - The two objects are now firmly joined together.
+pulling something onto something:
+  label: pulling something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Taking hold of the object to pull it.
+  - Pulling the object closer to the other thing.
+  - The pulled object comes to rest on the other thing.
+burying something in something:
+  label: burying something in something
+  n_stages: 3
+  sub_act_en_li:
+  - Digging a hole in the ground or another medium.
+  - Lowering the object into the newly dug hole.
+  - Filling the hole with the removed material until the object is covered.
+putting number of something onto something:
+  label: putting number of something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the items ready for placement.
+  - Bringing the items toward the surface.
+  - The specified number of items now rests on the surface.
+letting something roll along a flat surface:
+  label: letting something roll along a flat surface
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object on a flat surface.
+  - Letting the object begin rolling smoothly.
+  - The object rolls along the flat surface until it stops or reaches its destination.
+bending something until it breaks:
+  label: bending something until it breaks
+  n_stages: 3
+  sub_act_en_li:
+  - Applying pressure so the object begins to bend.
+  - The object bends further as the pressure continues.
+  - The object breaks under the continued bending force.
+showing something behind something:
+  label: showing something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - Positioning the object to be shown behind another object.
+  - Revealing part of the object from behind the other one.
+  - The object previously hidden behind the other one is fully visible.
+pretending to open something without actually opening it:
+  label: pretending to open something without actually opening it
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though beginning to open the closed object.
+  - Continuing the apparent opening attempt while the object stays closed.
+  - Ending the pretend opening motion with the object still closed.
+pretending to put something onto something:
+  label: pretending to put something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Shaping the hand as though holding something to put down.
+  - Moving the empty hand as if placing something onto another object.
+  - Ending the gesture as though the imaginary object were in place.
+moving away from something with your camera:
+  label: moving away from something with your camera
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to move the camera backward.
+  - Moving the camera steadily farther away from the object.
+  - The camera comes to a stop well back from where the movement began.
+wiping something off of something:
+  label: wiping something off of something
+  n_stages: 3
+  sub_act_en_li:
+  - Gripping the wiping tool.
+  - Pressing the tool against the surface and wiping the substance away.
+  - The substance is gone and the surface is clean.
+pretending to spread air onto something:
+  label: pretending to spread air onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as though holding something to spread air with.
+  - Moving the hands in a spreading gesture as if releasing air.
+  - Briefly continuing the gesture as though spreading air over the object.
+holding something over something:
+  label: holding something over something
+  n_stages: 3
+  sub_act_en_li:
+  - Lifting the object into position above the other object.
+  - Holding the raised object steady in that position.
+  - The object stays suspended over the other one without shifting or being lowered.
+pretending or failing to wipe something off of something:
+  label: pretending or failing to wipe something off of something
+  n_stages: 3
+  sub_act_en_li:
+  - Making a wiping gesture without touching the surface.
+  - Trying to wipe while the tool fails to make proper contact.
+  - The apparent wiping applies too little force to remove anything from the surface.
+pretending to put something on a surface:
+  label: pretending to put something on a surface
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the hand as if it contained an object to put down.
+  - Moving the hand toward the surface as though setting the object down.
+  - Stopping the hand just above the surface without leaving anything there.
+moving something and something so they collide with each other:
+  label: moving something and something so they collide with each other
+  n_stages: 3
+  sub_act_en_li:
+  - Getting both objects ready to move.
+  - Moving both objects toward one another.
+  - The two moving objects strike each other.
+pretending to turn something upside down:
+  label: pretending to turn something upside down
+  n_stages: 3
+  sub_act_en_li:
+  - Gesturing as if beginning to turn the object over.
+  - Miming the turn without inverting the object.
+  - Briefly holding the gesture as if the object were upside down.
+showing something to the camera:
+  label: showing something to the camera
+  n_stages: 3
+  sub_act_en_li:
+  - Getting the object ready to show.
+  - Holding the object in front of the camera.
+  - The object is visible within the camera frame.
+dropping something onto something:
+  label: dropping something onto something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the object over the surface.
+  - Letting go so the object starts to fall.
+  - The falling object lands on the surface.
+pushing something so that it almost falls off but doesn't:
+  label: pushing something so that it almost falls off but doesn't
+  n_stages: 3
+  sub_act_en_li:
+  - Starting to push against the object.
+  - The push brings the object close to falling off.
+  - The object stays where the push left it without falling off.
+piling something up:
+  label: piling something up
+  n_stages: 3
+  sub_act_en_li:
+  - Gathering the items together.
+  - Placing the items one on top of another.
+  - The items form a pile.
+taking one of many similar things on the table:
+  label: taking one of many similar things on the table
+  n_stages: 3
+  sub_act_en_li:
+  - Looking at many similar items on the table.
+  - Reaching out and lifting one item from the group.
+  - Holding that one item in hand.
+putting something in front of something:
+  label: putting something in front of something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding one object in hand.
+  - Moving it toward the space in front of another object.
+  - The placed object sits in front of the other.
+laying something on the table on its side, not upright:
+  label: laying something on the table on its side, not upright
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the object at an angle above the table.
+  - Gently lowering the object until its side touches the table.
+  - The object rests on its side on the table, not upright.
+lifting a surface with something on it until it starts sliding down:
+  label: lifting a surface with something on it until it starts sliding down
+  n_stages: 3
+  sub_act_en_li:
+  - Taking hold of the surface with objects on it.
+  - Lifting the surface up off the ground.
+  - The objects begin sliding down the raised surface.
+poking something so it slightly moves:
+  label: poking something so it slightly moves
+  n_stages: 3
+  sub_act_en_li:
+  - Positioning a hand or an object close to the target.
+  - Poking the target and making it shift a little.
+  - The poked object is just slightly displaced from its original position.
+putting something into something:
+  label: putting something into something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the object outside the container.
+  - Moving the object toward the container opening.
+  - The object is now inside the container.
+pulling something from right to left:
+  label: pulling something from right to left
+  n_stages: 3
+  sub_act_en_li:
+  - Reaching for the object on the right.
+  - Pulling the object across toward the left.
+  - The object ends up in a new position on the left.
+showing that something is empty:
+  label: showing that something is empty
+  n_stages: 3
+  sub_act_en_li:
+  - Presenting an empty container.
+  - Bringing the container's interior into view.
+  - The inside of the container is visible with nothing in it.
+spilling something behind something:
+  label: spilling something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - Accidentally tipping over the container holding the substance.
+  - The substance spills out and spreads behind the object.
+  - The spilled substance covers the area behind the object.
+letting something roll down a slanted surface:
+  label: letting something roll down a slanted surface
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object at the top of the slope.
+  - Letting the object roll down the slanted surface.
+  - The rolling object reaches the bottom of the slope.
+holding something behind something:
+  label: holding something behind something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding one of the objects in hand.
+  - Moving the held object behind the other one.
+  - The object in front obscures the one held behind it.
+lifting something up completely without letting it drop down:
+  label: lifting something up completely without letting it drop down
+  n_stages: 3
+  sub_act_en_li:
+  - Taking a firm grip on the object before lifting it.
+  - Raising the object steadily all the way up.
+  - Keeping the object fully raised without letting it drop at all.
+pouring something into something until it overflows:
+  label: pouring something into something until it overflows
+  n_stages: 3
+  sub_act_en_li:
+  - Beginning to pour the liquid into the container.
+  - The liquid rises to the rim as the pouring continues.
+  - The liquid spills over the rim.
+putting something, something and something on the table:
+  label: putting something, something and something on the table
+  n_stages: 3
+  sub_act_en_li:
+  - Holding three objects ready to place.
+  - Moving all three objects toward the table.
+  - All three objects rest on the table.
+trying to bend something unbendable so nothing happens:
+  label: trying to bend something unbendable so nothing happens
+  n_stages: 3
+  sub_act_en_li:
+  - Applying pressure in an attempt to bend the object.
+  - The object stays rigid under the pressure.
+  - The object retains its original shape after the attempt.
+pouring something out of something:
+  label: pouring something out of something
+  n_stages: 3
+  sub_act_en_li:
+  - Holding a container with liquid inside.
+  - Liquid pours out of the container.
+  - The container is empty once all the liquid has flowed out.
+throwing something onto a surface:
+  label: throwing something onto a surface
+  n_stages: 3
+  sub_act_en_li:
+  - Holding the object ready for the throw.
+  - The thrown object leaves the hand and travels through the air toward the surface.
+  - The object lands on the surface.
+putting something onto something else that cannot support it so it falls down:
+  label: putting something onto something else that cannot support it so it falls down
+  n_stages: 3
+  sub_act_en_li:
+  - Setting the object on an unstable surface.
+  - The surface starts to give way under the weight of the object.
+  - The object falls down off the yielding surface.
+pretending to pour something out of something, but something is empty:
+  label: pretending to pour something out of something, but something is empty
+  n_stages: 3
+  sub_act_en_li:
+  - Holding an empty container ready to pour.
+  - Tipping the empty container in a pretend pouring motion.
+  - Nothing comes out of the container as it tips.
+pulling something out of something:
+  label: pulling something out of something
+  n_stages: 3
+  sub_act_en_li:
+  - Grasping the object while it is still inside.
+  - Pulling the object outward.
+  - The object is pulled completely clear of what held it.
+holding something in front of something:
+  label: holding something in front of something
+  n_stages: 3
+  sub_act_en_li:
+  - Positioning an object held in the hand in front of another object.
+  - Keeping the object steady in the hand in front of the other one.
+  - The hand continues to hold the object in the same position in front of the other object.
+tilting something with something on it until it falls off:
+  label: tilting something with something on it until it falls off
+  n_stages: 3
+  sub_act_en_li:
+  - Tilting the object supporting another item.
+  - The tilted object begins to wobble with the item still on it.
+  - The item on top falls off.
+moving something away from the camera:
+  label: moving something away from the camera
+  n_stages: 3
+  sub_act_en_li:
+  - The object is in front of the camera at its starting position.
+  - The object moves gradually farther away from the camera.
+  - The object is now far from the camera and still moving away.
