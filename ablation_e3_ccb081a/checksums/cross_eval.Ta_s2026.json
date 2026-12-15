@@ -1,0 +1,22 @@
+{
+  "study": "E3",
+  "job": "cross_eval/Ta_s2026",
+  "commit": "ccb081a4c473979f92f5585af9569afd5501c293333c75301cd57b80bc04ef9c",
+  "finished": "2026-12-14T20:05:28-05:00",
+  "rc": 0,
+  "outputs": {
+    "best_Ta.npz": "06433c12abed8fea939de9bbcddd2d5b2d56ac8263ea700773f872c899cb0171",
+    "last_T0.npz": "70059f3d1c739b7228b704894e6478340976169f4a10f9aecc362fc81e042763",
+    "last_Ta.npz": "06433c12abed8fea939de9bbcddd2d5b2d56ac8263ea700773f872c899cb0171",
+    "last_Td.npz": "3a7955b197386d1aae69caa7a2753a2361ef6ed2477a541d66b0e88f09aad307",
+    "provenance.json": "2bf5556639d93fa966554f4c264241f28f7b5e96c17dc18ed51e88ef43302536"
+  },
+  "logs": {
+    "dependencies.json": "164148eab0fa67e7e1b0758f117abebf0b3fba6539dc2dc66822cc455d60fcbb",
+    "device.json": "5b9f6437491daa561a610eb5765112582010792d37a1235f0243c8f0e23d4bd3",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "launch.json": "020e01b0d6f2f9b85e466faec0d67fd30f15d39100e369c0473075f0a30a6937",
+    "process.json": "8b7e52d3066c4f0f3d4f573aea60161742d046e95712d208b44bf5bd20cb4387",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

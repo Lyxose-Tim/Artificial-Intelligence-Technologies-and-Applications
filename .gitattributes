@@ -4,3 +4,5 @@
 *.jpg binary
 figure1/** -text
 posthoc_8921e96/** -text
+ablation_f4622c1/** -text
+ablation_e3_ccb081a/** -text

@@ -1,0 +1,90 @@
+{
+  "E3-Ta_ssv2_s916": {
+    "source": "runs/B2_ssv2_s916/config.resolved.yaml",
+    "sha256": "38114569cd42c97853ecd2433a4410eba144b12c4c1e30c096ee2ab78af2e7dd",
+    "changes": {
+      "run_id": [
+        "B2_ssv2_s916",
+        "E3-Ta_ssv2_s916"
+      ],
+      "corpus": [
+        "T0",
+        "Ta"
+      ],
+      "train_episodes_max": [
+        20000,
+        10000
+      ],
+      "tier": [
+        "standard",
+        "exploratory"
+      ]
+    }
+  },
+  "E3-Td_ssv2_s916": {
+    "source": "runs/B2_ssv2_s916/config.resolved.yaml",
+    "sha256": "38114569cd42c97853ecd2433a4410eba144b12c4c1e30c096ee2ab78af2e7dd",
+    "changes": {
+      "run_id": [
+        "B2_ssv2_s916",
+        "E3-Td_ssv2_s916"
+      ],
+      "corpus": [
+        "T0",
+        "Td"
+      ],
+      "train_episodes_max": [
+        20000,
+        10000
+      ],
+      "tier": [
+        "standard",
+        "exploratory"
+      ]
+    }
+  },
+  "E3-Ta_ssv2_s2026": {
+    "source": "runs/B2_ssv2_s2026/config.resolved.yaml",
+    "sha256": "c76dbbf9305f5c2fbc6f30e4fdf7b801dba0f882761031e63a47e5d08af1e92f",
+    "changes": {
+      "run_id": [
+        "B2_ssv2_s2026",
+        "E3-Ta_ssv2_s2026"
+      ],
+      "corpus": [
+        "T0",
+        "Ta"
+      ],
+      "train_episodes_max": [
+        20000,
+        10000
+      ],
+      "tier": [
+        "standard",
+        "exploratory"
+      ]
+    }
+  },
+  "E3-Td_ssv2_s2026": {
+    "source": "runs/B2_ssv2_s2026/config.resolved.yaml",
+    "sha256": "c76dbbf9305f5c2fbc6f30e4fdf7b801dba0f882761031e63a47e5d08af1e92f",
+    "changes": {
+      "run_id": [
+        "B2_ssv2_s2026",
+        "E3-Td_ssv2_s2026"
+      ],
+      "corpus": [
+        "T0",
+        "Td"
+      ],
+      "train_episodes_max": [
+        20000,
+        10000
+      ],
+      "tier": [
+        "standard",
+        "exploratory"
+      ]
+    }
+  }
+}

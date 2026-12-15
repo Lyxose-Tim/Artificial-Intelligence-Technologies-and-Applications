@@ -1,0 +1,26 @@
+{
+  "study": "E3",
+  "job": "runs/E3-Ta_ssv2_s916",
+  "commit": "ccb081a4c473979f92f5585af9569afd5501c293333c75301cd57b80bc04ef9c",
+  "finished": "2026-12-14T18:30:15-05:00",
+  "rc": 0,
+  "outputs": {
+    "best_trainable.pt": "8cf3b7be28447e2cfb64a859965d368642c2d9ce36417032e1d63f8ceb1ff3b1",
+    "config.resolved.yaml": "28e0a3f4b0b67c4b363c4bf75b87c0265eb3f0c662834f879ce82b78f2d96673",
+    "last_trainable.pt": "07e8e6519ddf8d57de47b67efde8ae99d860b8569ea0d52d637a232e09d51b1b",
+    "resume_state.pt": "ed20fbd5dddfdc906f8e87ba7ac408f6a3bfdfecf35c0a95a8832171f6247c06",
+    "text.json": "b04e3d74b93e8558e4d8dcbafb1589bedf53c6e773c11c08aedd94d3354bd868",
+    "timing.json": "9b93b685054d9975df90df84560cf812fcb2abcc8b1f3183af36c967d1ac0b13",
+    "train_log.jsonl": "38c2f26f8bcd06c28fe8f73e4f87629bb2e27e1660629bf0a57095acbb3f99be",
+    "train_result.json": "36e9e2701bd9700bc81721d8d98cfae8dd7dd7034c079d2c918f87274820e67f",
+    "val_history.json": "6beb0afa55baf303c51ab5197679f7721a5ac0437869fcefce6001659866c68c"
+  },
+  "logs": {
+    "dependencies.json": "d9b6765d785eb9af50a22ff07fe3b25cd73d7bcc2d2f2347389179431df4c47c",
+    "device.json": "24773ee3c172136a0e09a4035aa3af6caceb649786a816bccfc736ac1f48d921",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "launch.json": "010e7523b96e87db4b8fed094927ef5bf42071c818d901a28728f77a3c21ee84",
+    "process.json": "a42f979f680fa959b0c08c67814e369eefc31d2b389259c592011d5333eb9378",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

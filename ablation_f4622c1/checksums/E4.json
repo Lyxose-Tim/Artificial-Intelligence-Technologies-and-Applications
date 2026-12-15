@@ -1,0 +1,22 @@
+{
+  "commit": "f4622c1e87ba9049019a018886b49e7753eb431d5aebc3354b70bd0303e60efd",
+  "key": "E4",
+  "rc": 0,
+  "finished": "2026-12-14T11:45:43-05:00",
+  "outputs": {
+    "A-O_ssv2_s916.json": "b37c05e57e16ac92415ec1c6badef32e9c182c2f7af6c27e9285e9bd4598bf53",
+    "A-O_ssv2_s916.npz": "1508c2dec0a18bc78a795b2db86bd37e6f244b65c1de084c691c25ab8ce39351",
+    "B2_descriptive.json": "bf3807dab89f02742dc579f7aaae09b4a065a6e0016d6491181998083c4f8539",
+    "B2_ssv2_s2026.json": "9c85f212f49c0b0147c63eb8460f442484c33e6844f234d3bec96399d8c46975",
+    "B2_ssv2_s2026.npz": "fe45d3ab5957d040c5db6f77154bf18dac52736cfa14b51ef0f39f8eef587155",
+    "B2_ssv2_s916.json": "80ac90045ebc6008c995fd034500d42ae7cde8395d5737b5417c08cfb3595bdf",
+    "B2_ssv2_s916.npz": "fb9a846647a2525fae15242651c072b5bb1ca3ca4eec6f933d4d2950065bed63"
+  },
+  "logs": {
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "input_hashes.json": "1dc5b1ec460ade23031db3e5c3a77be0979004e0df99d00cd00ec8a1cf915eae",
+    "launch.json": "55e70d27a3b861455b480f3d300cd1ced3de4bbc3c9e70b474ba871eb12500cc",
+    "process.json": "63a9d5636ccf08d64390231861e06d377f456bd28f0f58757362e5ae7ccb9562",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

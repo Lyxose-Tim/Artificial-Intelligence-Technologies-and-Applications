@@ -1,0 +1,57 @@
+run_id: A-OM_ssv2_s916
+run_kind: train
+dataset: ssv2
+method: A-OM
+alignment: ot
+score_mode: frame_cos
+score_layout: fixed
+corpus: T0
+T: 8
+n_way: 5
+n_shot: 1
+n_query: 1
+train_episodes: 10000
+train_episodes_max: 10000
+checkpoint_gate: null
+val_every: 2000
+log_every: 50
+resume_every: 500
+episodes:
+  train: episodes/ssv2/train_s916.json
+  val: episodes/ssv2/val.json
+  test: null
+init: inits/ssv2_s916.pt
+seed: 916
+lr: 0.001
+optimizer: SGD
+ot:
+  eps: 0.05
+  lambda: 0.0
+  tau: 1.0
+  strict_col: true
+  tol_p: 1.0e-09
+  tol_row: 1.0e-09
+  tol_col: 1.0e-06
+  max_iter: 1000
+  grad_iters: 50
+sdtw: null
+lga: null
+num_workers: 8
+prefetch_factor: 2
+clip_path: null
+adapter_depth: 6
+text_depth: 2
+save:
+  trainable_only: true
+requires:
+- inits/ssv2_s916.pt
+- episodes/ssv2/train_s916.json
+- episodes/ssv2/val.json
+- params/budget_lock.yaml
+- params/ssv2_C.yaml
+- params/ot_grad.yaml
+priority: 4
+gpu_mem_gb: 24
+tier: exploratory
+incompressible: true
+budget_lock_sha256: eaa51c9a433726533e2d5018f1e09f2ba814b24734a7d7b8ea90bcab45fbce98

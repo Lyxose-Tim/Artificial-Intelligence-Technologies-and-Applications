@@ -1,0 +1,19 @@
+{
+  "commit": "f4622c1e87ba9049019a018886b49e7753eb431d5aebc3354b70bd0303e60efd",
+  "key": "cache/B2_ssv2_s2026",
+  "rc": 0,
+  "finished": "2026-12-14T11:47:30-05:00",
+  "outputs": {
+    "features.npz": "f60593cbcdec0a3de582f2d3a00f6d7b347edc051e57d4e0a9becffa6f525634",
+    "meta.json": "6e56bb1f0df749cd90e65c956a3ae970f35342377db120467ac416ec307d5bf5",
+    "replication.json": "564fd65bb28ea3b6df2b11e540f4170e775c3e256d8e0384e19021c5eb32e46f"
+  },
+  "logs": {
+    "device.json": "5b9f6437491daa561a610eb5765112582010792d37a1235f0243c8f0e23d4bd3",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "input_hashes.json": "e0b2d97ee60a3534e2188a3860b5a34ab6bbaf9a707f3e9f17f83113d558e064",
+    "launch.json": "28ed76c20ccf9319adbff569707ec5c5e811435a25c046804c8b11e88003f735",
+    "process.json": "1bd0a959fe3b0234c9379a07476563634445620a5c562a794859f40f2009d84c",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

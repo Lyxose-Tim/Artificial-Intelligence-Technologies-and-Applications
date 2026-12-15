@@ -1,0 +1,21 @@
+{
+  "study": "E3",
+  "job": "corpus",
+  "commit": "ccb081a4c473979f92f5585af9569afd5501c293333c75301cd57b80bc04ef9c",
+  "finished": "2026-12-14T16:33:50-05:00",
+  "rc": 0,
+  "outputs": {
+    "Td_ssv2.yml": "58c773972724182f68b4bd15d3efca5424d59942e6d596221aff888f924d3e0f",
+    "comparison.csv": "504191f412a5927206ce6a3f7b7f5f19974a9b85483f7baf6297cb813d4a0a00",
+    "freeze.json": "bebcab7718d23f1ec4dc2d0649600a05d9b9d8e6b9ab42e47a50e09783dca485",
+    "prompts.json": "4539ae4a5635a5d75198833b4bd81b8bbee608aaf2343e90f591157e57df121c",
+    "qc.json": "85085dba50938b3d0cd960263839c5b23043f072925b564f0f996396f84d7c73"
+  },
+  "logs": {
+    "dependencies.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "launch.json": "b74863c30ed28c35938890d4813e0b6b6163aea926e0eb9e239b58b603442378",
+    "process.json": "7e9d980c3880c441d8a5aa28c31a809eb5c38b06d4643c9899c1ea18fe7f37c2",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

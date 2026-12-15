@@ -1,0 +1,7 @@
+{
+ "train_seconds": 5215.572227478027,
+ "episodes_done": 10000,
+ "val_episode": 10000,
+ "peak_memory_gb": 13.593453407287598,
+ "eta_seconds": 0.0
+}

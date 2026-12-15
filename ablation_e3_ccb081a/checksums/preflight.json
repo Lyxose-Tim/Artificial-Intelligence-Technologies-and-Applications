@@ -1,0 +1,18 @@
+{
+  "study": "E3",
+  "job": "preflight",
+  "commit": "ccb081a4c473979f92f5585af9569afd5501c293333c75301cd57b80bc04ef9c",
+  "finished": "2026-12-14T16:34:09-05:00",
+  "rc": 0,
+  "outputs": {
+    "site.json": "0d97e4e5ee8286bc12953436c2fb90d4e404565a77c159bc53524fdb44809076"
+  },
+  "logs": {
+    "dependencies.json": "97abf3c39aaaaaa1baaf05867ada8c59898ea45643b8ca40ac1f8bdf81c20793",
+    "device.json": "b49bc7a015ab5a54eb3c758da2767fb5d8e3a58035a6ed83f1bb03318551050c",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "launch.json": "a8d48baf6f570a486c2aa9f154a12975093b52304033de6c42ec4959b5c87784",
+    "process.json": "d8e1c4d31adeab16b5f62528505844af91f63ed86de9d388fc2eb7bc02bf3939",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "max_abs_fused": 0.0,
+  "max_abs_vis": 0.0,
+  "vis_changed": 0,
+  "max_abs_sem": 0.0,
+  "sem_changed": 0,
+  "changed": 0,
+  "queries": 2500,
+  "accuracy_error_pp": 0.0,
+  "accuracy_ok": true,
+  "max_abs_plan_fp32": 0.0
+}

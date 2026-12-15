@@ -1,0 +1,18 @@
+{
+  "study": "E3",
+  "job": "statistics/s2026",
+  "commit": "ccb081a4c473979f92f5585af9569afd5501c293333c75301cd57b80bc04ef9c",
+  "finished": "2026-12-14T20:09:35-05:00",
+  "rc": 0,
+  "outputs": {
+    "episodes.npz": "55a7b0f0aacc2f0701f315438df719e610d54e244f46b73d02d36dd0e6d5e46d",
+    "summary.json": "0d8d4544eb8e193ac9d47a31b887a7d45a5526e21dc2d235a22738c6176e8559"
+  },
+  "logs": {
+    "dependencies.json": "63fd4d468fe3fb4571ffe039aa240aa7d197bf25b585f29dc006825c04a74ad9",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "launch.json": "527b0ed2be1e6223ade0673169f7222f8bc934617683818be9dd682baad4321d",
+    "process.json": "622c36f46799e2b1bc2925608eec7f9f2dbb6caf4266ef1bf06241c4d999c927",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

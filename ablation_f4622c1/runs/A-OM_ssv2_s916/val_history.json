@@ -1,0 +1,42 @@
+[
+ {
+  "acc_vis": 50.12000110745431,
+  "acc_sem": 51.84000133574009,
+  "acc_fused": 57.76000129282475,
+  "n_episodes": 500,
+  "col_mass_gt095_frac": 0.0,
+  "episode": 2000
+ },
+ {
+  "acc_vis": 51.56000117957592,
+  "acc_sem": 52.04000121951103,
+  "acc_fused": 60.80000132620334,
+  "n_episodes": 500,
+  "col_mass_gt095_frac": 0.0,
+  "episode": 4000
+ },
+ {
+  "acc_vis": 51.96000125706196,
+  "acc_sem": 54.76000140905381,
+  "acc_fused": 60.16000135540962,
+  "n_episodes": 500,
+  "col_mass_gt095_frac": 0.0,
+  "episode": 6000
+ },
+ {
+  "acc_vis": 52.92000123262406,
+  "acc_sem": 56.80000137090683,
+  "acc_fused": 60.520001348853114,
+  "n_episodes": 500,
+  "col_mass_gt095_frac": 0.0,
+  "episode": 8000
+ },
+ {
+  "acc_vis": 52.88000116348267,
+  "acc_sem": 57.96000139117241,
+  "acc_fused": 61.80000132322312,
+  "n_episodes": 500,
+  "col_mass_gt095_frac": 0.0,
+  "episode": 10000
+ }
+]

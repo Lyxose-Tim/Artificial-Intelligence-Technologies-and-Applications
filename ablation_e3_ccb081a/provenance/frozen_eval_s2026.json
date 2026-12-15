@@ -1,0 +1,24 @@
+{
+  "run": "B2_ssv2_s2026",
+  "frames": "40cf565954e929ee98b346842314409e6f59303cd02022bbc09d22569b2651c8",
+  "config": "c76dbbf9305f5c2fbc6f30e4fdf7b801dba0f882761031e63a47e5d08af1e92f",
+  "manifest": "fcef9e18deeaa4de851ca79f3536ca632bf4ff83b821ae0f8f1596a97391ee8d",
+  "ot_columns": [
+    "iterations",
+    "max_step",
+    "row_res",
+    "col_deviation",
+    "hit_max"
+  ],
+  "checkpoints": {
+    "best": {
+      "sha256": "d1449878d413834aaf931d4638bd72a520ea049fc6dfc7e24f938aaea2764b8b",
+      "episode": 10000,
+      "texts": {
+        "T0": "316b1280934f482b4c971a3714125151ee5e754daf52cb8d08ea05f14fb9079a",
+        "Ta": "3759c0de32cb48419518d8aad5b947ed93259f9d86c3ab690116edb13be0c0ab",
+        "Td": "58c773972724182f68b4bd15d3efca5424d59942e6d596221aff888f924d3e0f"
+      }
+    }
+  }
+}

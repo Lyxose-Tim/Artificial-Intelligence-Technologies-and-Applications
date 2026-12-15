@@ -1,0 +1,24 @@
+{
+  "commit": "f4622c1e87ba9049019a018886b49e7753eb431d5aebc3354b70bd0303e60efd",
+  "key": "runs/A-OM_ssv2_s916",
+  "rc": 0,
+  "finished": "2026-12-14T13:15:31-05:00",
+  "outputs": {
+    "best_trainable.pt": "7eed1208b0f4ff0cce0014482620f841cc389c4ec275530d37aa16c1470c4323",
+    "config.resolved.yaml": "46c35b60e714f5b0682ef8e426124116f0f9fedb9f3bbc05f729e07e635263c4",
+    "last_trainable.pt": "aff64e0af6aa4fc39f3ba1b837928463a38ef23bf4533f589d5db2ad270859da",
+    "resume_state.pt": "0e297dad0e30cee5066c07cf6d736d359eb132f4e1b87edcf0b377c72745044a",
+    "timing.json": "320c92acdf1c9f389dcdac05d5d67fba1ccbce4a64b6a5ca5202b5cd9a630988",
+    "train_log.jsonl": "77fdf72847822ae98cdc31515a848341d2ee1bd9fe5317fffce724e03a75af24",
+    "train_result.json": "0ff044eb9a905bf2aeea87b709b83340d20d29d4c8f1f68850c6aa6c04c3b064",
+    "val_history.json": "4e59e51671afaf8d4e69e230885d71ac85b83bfc53c62f906f30c020b2052391"
+  },
+  "logs": {
+    "device.json": "24773ee3c172136a0e09a4035aa3af6caceb649786a816bccfc736ac1f48d921",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "input_hashes.json": "ae1c8110254a8a43498a1461cc45f965d365c525311cc3ad526312b75f9d5c1f",
+    "launch.json": "95617632fb37a32b459788d4cbc80125c5fabe1395e45946502fea91ab667fc1",
+    "process.json": "3f5489875c830865bd2e7eb32cb5f9de91731176d863bb3cf1cd63f76986a91c",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

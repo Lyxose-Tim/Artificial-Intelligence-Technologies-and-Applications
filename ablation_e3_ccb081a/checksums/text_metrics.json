@@ -1,0 +1,20 @@
+{
+  "study": "E3",
+  "job": "text_metrics",
+  "commit": "ccb081a4c473979f92f5585af9569afd5501c293333c75301cd57b80bc04ef9c",
+  "finished": "2026-12-14T17:00:27-05:00",
+  "rc": 0,
+  "outputs": {
+    "B2_ssv2_s2026.npz": "0a094b7a9510f18df9db41132da1a93e4425b2ad99f1301b085a95635e3b33c7",
+    "B2_ssv2_s916.npz": "4091e804fe532e4dd6dd61fb386f2c03b9c4c5dcb652e73fffb9e8b338bf4d6b",
+    "CLIP.npz": "343ed7abc7036d3c3035d1ce8e80678d2d5cc9d827bfdfe3c5d5146c10a195e5",
+    "text.json": "78eed3bda164acf6be25fc93e48dc801cd6b2ef1028cd65e3946a79bb80383d0"
+  },
+  "logs": {
+    "dependencies.json": "dbf051f94544f385213ba7f7ff9da9ddc42487bee2a68328047c762bf230388c",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "launch.json": "bcc204ba5efc17fa6ef88eedcc456e969c16de07bda4cc44fc1e532f1fdd7099",
+    "process.json": "2ad25a1079b3fbd039735ce62d7f8985af5b7b511f10d56b583ba65188b3472b",
+    "stdout.log": "2cdd42ee9432fe2f80e02128c2a3216791d0ddb52811f2c12874f2b32fc40c89"
+  }
+}

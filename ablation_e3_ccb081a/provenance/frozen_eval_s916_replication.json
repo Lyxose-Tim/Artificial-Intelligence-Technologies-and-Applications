@@ -1,0 +1,47 @@
+{
+  "vis": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  },
+  "own_sem": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  },
+  "own_fused": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  },
+  "constref_sem": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  },
+  "constref_fused": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  },
+  "fixed_sem": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  },
+  "fixed_fused": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  },
+  "uniform_sem": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  },
+  "uniform_fused": {
+    "max_abs": 0.0,
+    "changed": 0,
+    "error_pp": 0.0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "study": "E3",
+  "job": "configs",
+  "commit": "ccb081a4c473979f92f5585af9569afd5501c293333c75301cd57b80bc04ef9c",
+  "finished": "2026-12-14T16:33:56-05:00",
+  "rc": 0,
+  "outputs": {
+    "E3-Ta_ssv2_s2026.yaml": "983a10e91f827f7a9ee7e77827890fcbb0d6b757551b62cbf5bb463eaeda1aa9",
+    "E3-Ta_ssv2_s916.yaml": "28e0a3f4b0b67c4b363c4bf75b87c0265eb3f0c662834f879ce82b78f2d96673",
+    "E3-Td_ssv2_s2026.yaml": "d8a040992823992c184f00d85e61158fb3d09fc524375be4d31a0f8720b3606f",
+    "E3-Td_ssv2_s916.yaml": "c11866e2184ab630c395845a829e03b8be183d7aa3c2cc538a3417c18e76ae29",
+    "design.json": "f10a39c68ccf8787a4ee3e0c79d2011717adfcaac4f9d464755861ca9d86dad7",
+    "diff.json": "b626b9a88009442683ce1918105f8b6c77e41b7a6a92583f5238398e622c52c3"
+  },
+  "logs": {
+    "dependencies.json": "05e480674a0f82582e3bc207a4573a09a9ed7d7debc6ec99be9220765f8bc5cf",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "launch.json": "218684a00d9bc8fba4d2757ffc0b5a9cbd8732a086e9457c16c780c7f125d1af",
+    "process.json": "226a51c394a38ce128846a6b20c5a447466e2e23d56111aec891488966a12073",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

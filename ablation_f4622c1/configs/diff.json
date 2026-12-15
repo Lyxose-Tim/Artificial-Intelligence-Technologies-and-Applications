@@ -1,0 +1,166 @@
+{
+  "A-OM_ssv2_s916": {
+    "source": "A-M_ssv2_s916",
+    "rho": 1.0,
+    "differences": {
+      "B2_ssv2_s916": {
+        "run_id": [
+          "B2_ssv2_s916",
+          "A-OM_ssv2_s916"
+        ],
+        "method": [
+          "B2",
+          "A-OM"
+        ],
+        "train_episodes_max": [
+          20000,
+          10000
+        ],
+        "ot.lambda": [
+          0.2,
+          0.0
+        ],
+        "ot.strict_col": [
+          false,
+          true
+        ],
+        "tier": [
+          "standard",
+          "exploratory"
+        ]
+      },
+      "A-M_ssv2_s916": {
+        "run_id": [
+          "A-M_ssv2_s916",
+          "A-OM_ssv2_s916"
+        ],
+        "method": [
+          "A-M",
+          "A-OM"
+        ],
+        "train_episodes_max": [
+          20000,
+          10000
+        ],
+        "ot.lambda": [
+          0.2,
+          0.0
+        ],
+        "tier": [
+          "standard",
+          "exploratory"
+        ]
+      },
+      "A-O_ssv2_s916": {
+        "run_id": [
+          "A-O_ssv2_s916",
+          "A-OM_ssv2_s916"
+        ],
+        "method": [
+          "A-O",
+          "A-OM"
+        ],
+        "train_episodes_max": [
+          20000,
+          10000
+        ],
+        "ot.strict_col": [
+          false,
+          true
+        ],
+        "tier": [
+          "standard",
+          "exploratory"
+        ]
+      }
+    }
+  },
+  "A-O_ssv2_s2026": {
+    "source": "B2_ssv2_s2026",
+    "rho": 0.9523809523809523,
+    "differences": {
+      "B2_ssv2_s2026": {
+        "run_id": [
+          "B2_ssv2_s2026",
+          "A-O_ssv2_s2026"
+        ],
+        "method": [
+          "B2",
+          "A-O"
+        ],
+        "train_episodes_max": [
+          20000,
+          10000
+        ],
+        "ot.lambda": [
+          0.2,
+          0.0
+        ],
+        "tier": [
+          "standard",
+          "exploratory"
+        ]
+      }
+    }
+  },
+  "A-M_ssv2_s2026": {
+    "source": "B2_ssv2_s2026",
+    "rho": 1.0,
+    "differences": {
+      "B2_ssv2_s2026": {
+        "run_id": [
+          "B2_ssv2_s2026",
+          "A-M_ssv2_s2026"
+        ],
+        "method": [
+          "B2",
+          "A-M"
+        ],
+        "train_episodes_max": [
+          20000,
+          10000
+        ],
+        "ot.strict_col": [
+          false,
+          true
+        ],
+        "tier": [
+          "standard",
+          "exploratory"
+        ]
+      }
+    }
+  },
+  "A-OM_ssv2_s2026": {
+    "source": "B2_ssv2_s2026",
+    "rho": 1.0,
+    "differences": {
+      "B2_ssv2_s2026": {
+        "run_id": [
+          "B2_ssv2_s2026",
+          "A-OM_ssv2_s2026"
+        ],
+        "method": [
+          "B2",
+          "A-OM"
+        ],
+        "train_episodes_max": [
+          20000,
+          10000
+        ],
+        "ot.lambda": [
+          0.2,
+          0.0
+        ],
+        "ot.strict_col": [
+          false,
+          true
+        ],
+        "tier": [
+          "standard",
+          "exploratory"
+        ]
+      }
+    }
+  }
+}

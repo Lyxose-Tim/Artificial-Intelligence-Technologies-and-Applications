@@ -1,0 +1,16 @@
+{
+  "commit": "f4622c1e87ba9049019a018886b49e7753eb431d5aebc3354b70bd0303e60efd",
+  "key": "summaries/e1",
+  "rc": 0,
+  "finished": "2026-12-14T14:48:09-05:00",
+  "outputs": {
+    "descriptive.json": "c339bc317d0473242b5d5b436ba487f481c76d31eb56cbe766902c452bcdeddd"
+  },
+  "logs": {
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "input_hashes.json": "ea5df3027f4f4d19bc8b695bce14eee56fc5dbe0512315f6b4199a489cef915d",
+    "launch.json": "b26d2e29b4d9a9435fd0a482225a6b63b89d03c05e2a159bf59b31ef4ca1b12c",
+    "process.json": "cbf8b4112e4c1fc110982763560ec9834b7e5a2409d00595df9114574f67b837",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

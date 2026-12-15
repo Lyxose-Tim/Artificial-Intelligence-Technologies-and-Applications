@@ -1,0 +1,17 @@
+{
+  "commit": "f4622c1e87ba9049019a018886b49e7753eb431d5aebc3354b70bd0303e60efd",
+  "key": "numerics",
+  "rc": 0,
+  "finished": "2026-12-14T11:45:46-05:00",
+  "outputs": {
+    "acceptance.json": "0dd1e8e9722ad1046d4895064f052697a46114fa0be8a1ae823b0a3e4d5dad89"
+  },
+  "logs": {
+    "device.json": "24773ee3c172136a0e09a4035aa3af6caceb649786a816bccfc736ac1f48d921",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "input_hashes.json": "e0b2d97ee60a3534e2188a3860b5a34ab6bbaf9a707f3e9f17f83113d558e064",
+    "launch.json": "dafbee54636f77c6b9a5f92f2097b1321f9fc9d1535ca30e40408927bdf006c5",
+    "process.json": "087ddfd224eb18df9879593a7062f8632cd56c0af50528906fd473372835332f",
+    "stdout.log": "a91177977fa0757fabc09e858331122e1b6830d909ca05d5191f6657b755a8f5"
+  }
+}

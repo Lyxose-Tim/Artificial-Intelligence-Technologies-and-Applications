@@ -6,6 +6,8 @@
 代码起点：`Jaulin-Bage/Task-Adapter-pp` commit `3a29783`，原样保存在 `third_party/task_adapter_pp_official/`
 （仅供一致性测试与 HMDB51 划分，不参与运行）。本仓库**不含任何实验结果**；所有数字只来自 `$PROJ/runs/<run_id>/`。
 
+**实验状态（2026-12-14）：**正式实验、P0/P1 和 E1–E4 补充消融均已在云端完成。各批次的准确执行提交、完整归档校验值与仓库内的轻量结果目录见 [RESULTS.md](RESULTS.md)；上句“不含实验结果”指原始逐条预测与模型权重，仓库只保存摘要与复算记录。
+
 ## 目录
 
 ```

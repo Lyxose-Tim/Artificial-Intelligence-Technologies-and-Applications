@@ -1,0 +1,67 @@
+{
+  "own": {
+    "convergence": {
+      "nonfinite": {
+        "P": 0,
+        "sem": 0,
+        "fused": 0,
+        "vis": 0,
+        "diagnostics": 0
+      },
+      "min_P": 0.0015769981326312881,
+      "row_res": 9.159339953157541e-16,
+      "total_res": 2.6645352591003757e-15,
+      "col_deviation": 0.018190947704704308,
+      "max_step": 9.99838545290288e-10,
+      "iters": [
+        13.0,
+        16.0,
+        22.0
+      ],
+      "hit_max": 0,
+      "valid": true
+    },
+    "max_abs_fused": 0.0,
+    "max_abs_vis": 0.0,
+    "vis_changed": 0,
+    "max_abs_sem": 0.0,
+    "sem_changed": 0,
+    "changed": 0,
+    "queries": 2500,
+    "accuracy_error_pp": 0.0,
+    "accuracy_ok": true,
+    "max_abs_plan_fp32": 0.0
+  },
+  "constref": {
+    "convergence": {
+      "nonfinite": {
+        "P": 0,
+        "sem": 0,
+        "fused": 0,
+        "vis": 0,
+        "diagnostics": 0
+      },
+      "min_P": 0.009602235788485762,
+      "row_res": 6.938893903907228e-16,
+      "total_res": 3.774758283725532e-15,
+      "col_deviation": 0.0021130422740746058,
+      "max_step": 6.195813931353378e-10,
+      "iters": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "hit_max": 0,
+      "valid": true
+    },
+    "max_abs_fused": 0.0,
+    "max_abs_vis": 0.0,
+    "vis_changed": 0,
+    "max_abs_sem": 0.0,
+    "sem_changed": 0,
+    "changed": 0,
+    "queries": 2500,
+    "accuracy_error_pp": 0.0,
+    "accuracy_ok": true
+  }
+}

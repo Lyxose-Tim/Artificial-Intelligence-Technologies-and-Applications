@@ -1,0 +1,27 @@
+{
+  "commit": "f4622c1e87ba9049019a018886b49e7753eb431d5aebc3354b70bd0303e60efd",
+  "key": "E1/val_s916",
+  "rc": 0,
+  "finished": "2026-12-14T14:45:01-05:00",
+  "outputs": {
+    "A-M_ssv2_s916_best.npz": "b3da8536b6e66acb1d6af9f9cb920728b597b078c61747fda5eee582a6dad263",
+    "A-M_ssv2_s916_last.npz": "7cdef5f0dd62414111303a692b7d8e2d078021dde6e6d279360e1aa549727eb1",
+    "A-OM_ssv2_s916_best.npz": "192782f6373e886c0a9976227e270124111cb95cb2edd10f7c8d631acaf3bbfb",
+    "A-OM_ssv2_s916_last.npz": "192782f6373e886c0a9976227e270124111cb95cb2edd10f7c8d631acaf3bbfb",
+    "A-O_ssv2_s916_best.npz": "2c180acce56060256671b2eda803064a3b6dc32580cfbfa869bb2219b79668e2",
+    "A-O_ssv2_s916_last.npz": "2c180acce56060256671b2eda803064a3b6dc32580cfbfa869bb2219b79668e2",
+    "B2_ssv2_s916_best.npz": "8571506147678f59f1361378f768576c00841fdeee21544c31a53a97aa7764b6",
+    "B2_ssv2_s916_last.npz": "143bd5f4effaf749991c12cb15ca84bd576abc11c359a7a9925ac89584da862f",
+    "best_episodes.npz": "ef559dace440698c72ad513d8666f1e7f1aa1b957022569a986c18a7b6eecfdf",
+    "last_episodes.npz": "23ae22dca00f988bf0fc739142760e3c7d71e87bd6d9792d97be3b1c15340588",
+    "summary.json": "5a5b2af6eb306b9f6dfbc20aad7bfd192dc0cefda9d81661ef4f3648ea744fa2"
+  },
+  "logs": {
+    "device.json": "24773ee3c172136a0e09a4035aa3af6caceb649786a816bccfc736ac1f48d921",
+    "exit.rc": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "input_hashes.json": "d2cb445c27ead0c6221d9d940b6c8c7812f6f5a3b81c59e65a99f4d2b4ec9211",
+    "launch.json": "78073a63899c17756a917db0ca10622572949f6827be53d06f86e35b9268bebd",
+    "process.json": "d1d7b7dcc2d7873b20126c6292e3306d984eaa103fad62a894473a906f15deb4",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}
