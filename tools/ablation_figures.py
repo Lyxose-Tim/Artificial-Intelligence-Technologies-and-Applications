@@ -26,11 +26,13 @@ MM = 1 / 25.4
 SEEDS = (916, 2026)
 SEED_STYLE = {916: (BLUE, "o"), 2026: (AMBER, "s")}
 plt.rcParams.update({
-    "font.family": ["Arial", "Noto Sans SC", "Microsoft YaHei", "DejaVu Sans"], "font.size": 8,
+    "font.family": ["Noto Sans SC", "Arial", "Microsoft YaHei", "DejaVu Sans"], "font.size": 8,
     "axes.edgecolor": MUTED, "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK,
     "axes.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
     "svg.fonttype": "none", "axes.unicode_minus": True, "legend.frameon": False,
+    "mathtext.fontset": "custom", "mathtext.rm": "Noto Sans SC", "mathtext.it": "Arial:italic", "mathtext.bf": "Noto Sans SC:bold",
 })
+TX = {"T0": "$T_0$", "Ta": "$T_a$", "Td": "$T_d$"}
 
 
 def load(p):
@@ -98,6 +100,9 @@ def fig_e2(out):
                                  d_fused_lo=S[s][f"{t}/fused/vs_base_pp"]["lo"],
                                  d_fused_hi=S[s][f"{t}/fused/vs_base_pp"]["hi"],
                                  d_sem=S[s][f"{t}/sem/vs_base_pp"]["mean"],
+                                 d_fused_const=S[s][f"{t}/fused/vs_const_pp"]["mean"],
+                                 d_fused_const_lo=S[s][f"{t}/fused/vs_const_pp"]["lo"],
+                                 d_fused_const_hi=S[s][f"{t}/fused/vs_const_pp"]["hi"],
                                  tv_base=S[s][f"{t}/all_pairs/tv_base"]["mean"],
                                  tv_const=S[s][f"{t}/all_pairs/tv_const"]["mean"]))
     fig = plt.figure(figsize=(175 * MM, 60 * MM))
@@ -130,18 +135,28 @@ def fig_e2(out):
     ax = fig.add_subplot(gs[2])
     eps_col = dict(zip(eps, ["#073550", "#238E8B", "#6BC5B6", "#B9D9D3"]))
     for r in rows:
+        if r["alpha"] == 0:
+            continue  # alpha = 0 is the same-epsilon reference itself
         c, mk = eps_col[r["eps"]], SEED_STYLE[r["seed"]][1]
-        ax.plot(r["tv_base"], r["d_fused"], mk, color=c, ms=3.6, mec="white", mew=0.4)
+        ax.plot(r["tv_const"], r["d_fused_const"], mk, color=c, ms=3.6, mec="white", mew=0.4)
+    for r in rows:
+        if (r["eps"], r["alpha"]) in ((0.05, 1.0), (0.01, 4.0)):
+            ax.plot(r["tv_const"], r["d_fused_const"], "o", ms=8, mfc="none", mec=INK,
+                    mew=0.9 if r["alpha"] == 1.0 else 0.6, ls="")
+            if r["alpha"] == 4.0:
+                ax.plot(r["tv_const"], r["d_fused_const"], "o", ms=11, mfc="none", mec=INK, mew=0.6, ls="")
     ax.axhline(0, color=INK, lw=0.7)
-    ax.set_xlabel("与原始 B2 对齐的总变差距离 TV")
-    ax.set_ylabel("Δ融合（百分点）")
+    ax.set_xlabel("TV（相对同 ε 的无内容参考 α = 0）")
+    ax.set_ylabel("Δ融合（百分点，相对同 ε 参考）")
     ax.grid(color=LIGHT, lw=0.5)
     ax.set_axisbelow(True)
     h = [plt.Line2D([], [], marker="o", ls="", color=eps_col[e], ms=3.6, label=f"ε = {e:g}") for e in eps]
     h += [plt.Line2D([], [], marker=SEED_STYLE[s][1], ls="", color=MUTED, ms=3.6, label=f"种子 {s}") for s in SEEDS]
-    ax.legend(handles=h, fontsize=6.6, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3, handletextpad=0.2,
-              columnspacing=0.6)
-    ax.set_title("对齐变化与融合准确率", fontsize=8, fontweight="bold", loc="left", pad=3)
+    h += [plt.Line2D([], [], marker="o", ls="", mfc="none", mec=INK, ms=8, label="原始 B2"),
+          plt.Line2D([], [], marker="o", ls="", mfc="none", mec=INK, ms=11, label="ε = 0.01, α = 4")]
+    ax.legend(handles=h, fontsize=6.4, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=4, handletextpad=0.2,
+              columnspacing=0.5)
+    ax.set_title("对齐变化与融合准确率（32 格，区间均含 0）", fontsize=7.6, fontweight="bold", loc="left", pad=3)
     save(fig, out, "figE2_entropy_scale", rows)
 
 
@@ -163,8 +178,8 @@ def fig_e3(out):
                 for c in range(3):
                     ax.text(c, a, f"{m[a, c]:.2f}", ha="center", va="center", fontsize=7,
                             fontweight="bold" if a == c else "normal")
-            ax.set_xticks(range(3), texts)
-            ax.set_yticks(range(3), texts)
+            ax.set_xticks(range(3), [TX[t] for t in texts])
+            ax.set_yticks(range(3), [TX[t] for t in texts])
             ax.set_xlabel("推理文本")
             ax.set_ylabel("训练文本")
             ax.set_title(f"种子 {s} · {name}", fontsize=8, fontweight="bold", loc="left", pad=3)
@@ -173,40 +188,47 @@ def fig_e3(out):
     save(fig, out, "figE3a_cross", rows)
 
     text = load(E3 / "text_metrics/text.json")["results"]
-    fig, axes = plt.subplots(1, 3, figsize=(175 * MM, 58 * MM), gridspec_kw={"wspace": 0.75})
+    fig, axes = plt.subplots(1, 4, figsize=(175 * MM, 62 * MM),
+                             gridspec_kw={"wspace": 0.28, "width_ratios": [1.15, 0.9, 0.9, 1.0]})
     rows = []
     ax = axes[0]
-    encs = [("CLIP", "CLIP"), ("B2_ssv2_s916", "B2 文本适配器 916"), ("B2_ssv2_s2026", "B2 文本适配器 2026")]
+    encs = [("CLIP", "CLIP"), ("B2_ssv2_s916", "B2 适配器 916"), ("B2_ssv2_s2026", "B2 适配器 2026")]
     for k, (enc, lab) in enumerate(encs):
         for d, (split, col) in enumerate((("train", MUTED), ("val", TEAL))):
             r = text[enc][split]["paired"]["Td-Ta/D_text"]
             interval(ax, len(encs) - 1 - k + (0.14 if d == 0 else -0.14), r, col, "o")
             rows.append(dict(panel="D_text", group=enc, split=split, **r))
     ax.set_yticks(range(len(encs)), [lab for _, lab in encs][::-1], fontsize=7)
-    ax.set_title("(a) 文本阶段距离 D_text（按类别）", fontsize=8, fontweight="bold", loc="left", pad=3)
-
-    ax = axes[1]
-    for k, tr in enumerate(texts):
-        for j, s in enumerate(SEEDS):
-            r = st[s][f"last/train_{tr}/infer_Td-Ta/all/D_C"]
-            interval(ax, 2 - k + (0.14 if j == 0 else -0.14), {q: 1000 * v for q, v in r.items()}, *SEED_STYLE[s])
-            rows.append(dict(panel="D_C", group=f"train_{tr}", split=f"s{s}", **r))
-    ax.set_yticks(range(3), [f"训练 {t}" for t in texts][::-1], fontsize=7)
-    ax.set_title("(b) 视频–文本 D_C（×10⁻³）", fontsize=8, fontweight="bold", loc="left", pad=3)
-    ax = axes[2]
+    ax.set_title("(a) 文本阶段距离 $D_{\\mathrm{text}}$", fontsize=7.8, fontweight="bold", loc="left", pad=3)
+    ax.set_xlabel("$T_d - T_a$（按类别）")
+    fixed = [(tr, s) for tr in texts for s in SEEDS]
+    ylab = [f"训练 {TX[tr]} · {s}" for tr, s in fixed]
+    for col, (ax, metric, scale, title, xl) in enumerate((
+            (axes[1], "all/D_C", 1000, "(b1) 阶段响应 $D_C$", "×10$^{-3}$"),
+            (axes[2], "own_sem_pp", 1, "(b2) 语义准确率", "百分点"))):
+        for k, (tr, s) in enumerate(fixed):
+            r = st[s][f"last/train_{tr}/infer_Td-Ta/{metric}"]
+            interval(ax, len(fixed) - 1 - k, {q: scale * v for q, v in r.items()}, *SEED_STYLE[s])
+            rows.append(dict(panel=metric, group=f"train_{tr}", split=f"s{s}", **r))
+        ax.set_yticks(range(len(fixed)), ylab[::-1] if col == 0 else [""] * len(fixed), fontsize=6.8)
+        ax.set_title(title, fontsize=7.8, fontweight="bold", loc="left", pad=3)
+        ax.set_xlabel(xl)
+    fig.text(0.355, 1.02, "固定 10k 模型，只把推理文本从 $T_a$ 换成 $T_d$", fontsize=7.4, color=INK)
+    ax = axes[3]
     for k, v in enumerate(("own", "constref", "fixed", "uniform")):
         for j, s in enumerate(SEEDS):
             r = st[s][f"last/diagonal/Td-Ta/{v}_sem_pp"]
             interval(ax, 3 - k + (0.14 if j == 0 else -0.14), r, *SEED_STYLE[s])
-            rows.append(dict(panel="semantic", group=v, split=f"s{s}", **r))
+            rows.append(dict(panel="semantic_matched", group=v, split=f"s{s}", **r))
     ax.set_yticks(range(4), ["原始 OT", "恒定参考", "固定窗口", "均匀分配"][::-1], fontsize=7)
-    ax.set_title("(c) 语义准确率 Td→Td − Ta→Ta", fontsize=8, fontweight="bold", loc="left", pad=3)
-    for ax, lab in zip(axes, ("Td − Ta", "Td − Ta（固定训练文本）", "百分点")):
+    ax.set_title("(c) 语义准确率", fontsize=7.8, fontweight="bold", loc="left", pad=3)
+    ax.set_xlabel("$T_d{\\to}T_d - T_a{\\to}T_a$（百分点）")
+    fig.text(0.765, 1.02, "训练与推理文本同时改变", fontsize=7.4, color=INK)
+    for ax in axes:
         ax.axvline(0, color=INK, lw=0.7)
         ax.grid(axis="x", color=LIGHT, lw=0.5)
         ax.set_axisbelow(True)
         ax.tick_params(axis="y", length=0)
-        ax.set_xlabel(lab)
     h = [plt.Line2D([], [], marker="o", color=MUTED, ms=3.6, lw=1.2, label="(a) 训练 64 类"),
          plt.Line2D([], [], marker="o", color=TEAL, ms=3.6, lw=1.2, label="(a) 验证 12 类")]
     h += [plt.Line2D([], [], marker=SEED_STYLE[s][1], color=SEED_STYLE[s][0], ms=3.6, lw=1.2, label=f"(b)(c) 种子 {s}")
@@ -221,7 +243,7 @@ def fig_e4(out):
             ("A-O_ssv2_s916", "A-O 916", TEAL, "D")]
     P = {rid: load(E124 / f"E4/{rid}.json")["paired"] for rid, *_ in runs}
     rows = []
-    fig, axes = plt.subplots(1, 3, figsize=(175 * MM, 78 * MM), gridspec_kw={"wspace": 0.42, "width_ratios": [1, 1, 1.3]})
+    fig, axes = plt.subplots(1, 3, figsize=(175 * MM, 78 * MM), gridspec_kw={"wspace": 0.62, "width_ratios": [1, 1, 1.15]})
     for ax, rule, name in ((axes[0], "add", "原始分数加权"), (axes[1], "norm", "逐查询标准化加权")):
         for rid, lab, col, mk in runs:
             y = [P[rid][f"{rule}_{b:.2f}/own/accuracy_pct"]["mean"] for b in betas]
@@ -235,18 +257,22 @@ def fig_e4(out):
     axes[0].set_ylabel("融合准确率（%，原始 OT）")
     axes[0].legend(fontsize=6.8, loc="lower center")
     ax = axes[2]
-    tags = ["mul"] + [f"{r}_{b:.2f}" for r in ("add", "norm") for b in betas]
-    for k, tag in enumerate(tags):
-        for j, (rid, lab, col, mk) in enumerate(runs):
+    reps = [("add_0.50", "等权原始加法"), ("norm_0.50", "等权标准化加法"), ("add_1.00", "仅语义（β = 1）")]
+    for k, (tag, lab) in enumerate(reps):
+        for j, (rid, rl, col, mk) in enumerate(runs):
             r = P[rid][f"{tag}/own_minus_constref_did_pp"]
-            interval(ax, len(tags) - 1 - k + (j - 1) * 0.25, r, col, mk, 2.6)
+            interval(ax, len(reps) - 1 - k + (1 - j) * 0.22, r, col, mk, 3.2)
+            rows.append(dict(rule=tag, beta=None, run=rid, own_pct=None, did=r["mean"], lo=r["lo"], hi=r["hi"]))
+    for tag in [f"{r}_{b:.2f}" for r in ("add", "norm") for b in betas]:
+        for rid, *_ in runs:
+            r = P[rid][f"{tag}/own_minus_constref_did_pp"]
             rows.append(dict(rule=tag, beta=None, run=rid, own_pct=None, did=r["mean"], lo=r["lo"], hi=r["hi"]))
     ax.axvline(0, color=INK, lw=0.7)
-    ax.set_yticks(range(len(tags)), [("乘法" if t == "mul" else t.replace("add_", "加 β=").replace("norm_", "标准化 β="))
-                                     for t in tags][::-1], fontsize=6.2)
+    ax.set_yticks(range(len(reps)), [lab for _, lab in reps][::-1], fontsize=7)
+    ax.set_ylim(-0.6, len(reps) - 0.4)
     ax.tick_params(axis="y", length=0)
-    ax.set_xlabel("own − constref 差中之差（百分点）")
-    ax.set_title("内容自适应收益相对乘法规则的变化", fontsize=8, fontweight="bold", loc="left", pad=3)
+    ax.set_xlabel("own − constref 差中之差（相对乘法，百分点）")
+    ax.set_title("代表条件（解释用，不择优；完整 45 项见附录）", fontsize=7.2, fontweight="bold", loc="left", pad=3)
     ax.grid(axis="x", color=LIGHT, lw=0.5)
     ax.set_axisbelow(True)
     rows = [{k: r.get(k) for k in ("rule", "beta", "run", "own_pct", "did", "lo", "hi")} for r in rows]

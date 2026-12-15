@@ -83,15 +83,21 @@ class Check:
         self.items, self.fails = {}, []
 
     def paired(self, name, mine: dict, stored: dict):
+        """Strict: identical key sets, every field present and finite on both sides, |diff| <= TOL."""
         miss = sorted(set(stored) - set(mine))
         extra = sorted(set(mine) - set(stored))
-        worst = 0.0
-        for k in set(stored) & set(mine):
+        worst, nonfinite = 0.0, []
+        for k in sorted(set(stored) & set(mine)):
             for f in ("mean", "lo", "hi"):
-                worst = max(worst, abs(mine[k][f] - stored[k][f]))
-        ok = not miss and worst <= TOL
+                a, b = mine[k].get(f), stored[k].get(f)
+                if not (isinstance(a, (int, float)) and isinstance(b, (int, float))
+                        and np.isfinite(a) and np.isfinite(b)):
+                    nonfinite.append(f"{k}/{f}")
+                    continue
+                worst = max(worst, abs(a - b))
+        ok = not miss and not extra and not nonfinite and worst <= TOL
         self.items[name] = dict(n=len(stored), recomputed=len(set(stored) & set(mine)), missing=miss[:5],
-                                not_in_archive=extra[:5], max_abs_diff=worst, ok=ok)
+                                not_in_archive=extra[:5], nonfinite=nonfinite[:5], max_abs_diff=worst, ok=ok)
         if not ok:
             self.fails.append(name)
 

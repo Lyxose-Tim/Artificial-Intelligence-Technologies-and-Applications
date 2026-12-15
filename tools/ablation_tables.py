@@ -213,7 +213,7 @@ def main():
     e4(md)
     args = ap.parse_args()
     args.out.write_text("\n".join(md), encoding="utf-8", newline="\n")
-    print("wrote", args.out, sum(s.count("\n|") for s in md), "table rows")
+    print("wrote", args.out, sum(ln.startswith("|---") for ln in "\n".join(md).splitlines()), "tables")
 
 
 if __name__ == "__main__":

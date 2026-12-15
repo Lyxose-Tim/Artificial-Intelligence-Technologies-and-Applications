@@ -34,3 +34,26 @@ def test_bootstrap_constant_and_mean():
     r = bootstrap({"c": np.full(40, 0.5), "x": np.r_[np.ones(20), -np.ones(20)]})
     assert r["c"] == {"mean": 0.5, "lo": 0.5, "hi": 0.5}
     assert abs(r["x"]["mean"]) < 1e-12 and r["x"]["lo"] < 0 < r["x"]["hi"]
+
+
+def test_check_paired_rejects_nonfinite_values():
+    from ablation_verify import Check
+
+    good = {"a": {"mean": 1.0, "lo": 0.5, "hi": 1.5}}
+    bad = {"a": {"mean": float("nan"), "lo": 0.5, "hi": 1.5}}
+    c = Check()
+    c.paired("nan_recomputed", bad, good)
+    c.paired("nan_archived", good, bad)
+    c.paired("same", good, good)
+    assert c.fails == ["nan_recomputed", "nan_archived"]
+    assert c.items["nan_recomputed"]["nonfinite"] == ["a/mean"]
+
+
+def test_check_paired_requires_identical_key_sets():
+    from ablation_verify import Check
+
+    r = {"mean": 0.0, "lo": 0.0, "hi": 0.0}
+    c = Check()
+    c.paired("extra_key", {"a": r, "b": r}, {"a": r})
+    c.paired("missing_key", {"a": r}, {"a": r, "b": r})
+    assert c.fails == ["extra_key", "missing_key"]
