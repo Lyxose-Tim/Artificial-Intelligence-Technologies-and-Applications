@@ -189,7 +189,7 @@ def fig_e3(out):
 
     text = load(E3 / "text_metrics/text.json")["results"]
     fig, axes = plt.subplots(1, 4, figsize=(175 * MM, 62 * MM),
-                             gridspec_kw={"wspace": 0.28, "width_ratios": [1.15, 0.9, 0.9, 1.0]})
+                             gridspec_kw={"wspace": 0.70, "width_ratios": [1.15, 0.9, 0.9, 1.0]})
     rows = []
     ax = axes[0]
     encs = [("CLIP", "CLIP"), ("B2_ssv2_s916", "B2 适配器 916"), ("B2_ssv2_s2026", "B2 适配器 2026")]
@@ -202,7 +202,7 @@ def fig_e3(out):
     ax.set_title("(a) 文本阶段距离 $D_{\\mathrm{text}}$", fontsize=7.8, fontweight="bold", loc="left", pad=3)
     ax.set_xlabel("$T_d - T_a$（按类别）")
     fixed = [(tr, s) for tr in texts for s in SEEDS]
-    ylab = [f"训练 {TX[tr]} · {s}" for tr, s in fixed]
+    ylab = [f"{TX[tr]} · {s}" for tr, s in fixed]
     for col, (ax, metric, scale, title, xl) in enumerate((
             (axes[1], "all/D_C", 1000, "(b1) 阶段响应 $D_C$", "×10$^{-3}$"),
             (axes[2], "own_sem_pp", 1, "(b2) 语义准确率", "百分点"))):
@@ -213,7 +213,6 @@ def fig_e3(out):
         ax.set_yticks(range(len(fixed)), ylab[::-1] if col == 0 else [""] * len(fixed), fontsize=6.8)
         ax.set_title(title, fontsize=7.8, fontweight="bold", loc="left", pad=3)
         ax.set_xlabel(xl)
-    fig.text(0.355, 1.02, "固定 10k 模型，只把推理文本从 $T_a$ 换成 $T_d$", fontsize=7.4, color=INK)
     ax = axes[3]
     for k, v in enumerate(("own", "constref", "fixed", "uniform")):
         for j, s in enumerate(SEEDS):
@@ -222,8 +221,11 @@ def fig_e3(out):
             rows.append(dict(panel="semantic_matched", group=v, split=f"s{s}", **r))
     ax.set_yticks(range(4), ["原始 OT", "恒定参考", "固定窗口", "均匀分配"][::-1], fontsize=7)
     ax.set_title("(c) 语义准确率", fontsize=7.8, fontweight="bold", loc="left", pad=3)
-    ax.set_xlabel("$T_d{\\to}T_d - T_a{\\to}T_a$（百分点）")
-    fig.text(0.765, 1.02, "训练与推理文本同时改变", fontsize=7.4, color=INK)
+    ax.set_xlabel("$T_d{\\to}T_d - T_a{\\to}T_a$\n（百分点）")
+    b1, b2, c = axes[1].get_position(), axes[2].get_position(), axes[3].get_position()
+    fig.text((b1.x0 + b2.x1) / 2, b1.y1 + 0.13, "固定 10k 模型，只把推理文本从 $T_a$ 换成 $T_d$",
+             fontsize=7.4, color=INK, ha="center")
+    fig.text((c.x0 + c.x1) / 2, c.y1 + 0.13, "训练与推理文本同时改变", fontsize=7.4, color=INK, ha="center")
     for ax in axes:
         ax.axvline(0, color=INK, lw=0.7)
         ax.grid(axis="x", color=LIGHT, lw=0.5)
@@ -233,7 +235,7 @@ def fig_e3(out):
          plt.Line2D([], [], marker="o", color=TEAL, ms=3.6, lw=1.2, label="(a) 验证 12 类")]
     h += [plt.Line2D([], [], marker=SEED_STYLE[s][1], color=SEED_STYLE[s][0], ms=3.6, lw=1.2, label=f"(b)(c) 种子 {s}")
           for s in SEEDS]
-    fig.legend(handles=h, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.17), fontsize=7.2)
+    fig.legend(handles=h, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.25), fontsize=7.2)
     save(fig, out, "figE3b_layers", rows)
 
 
@@ -272,7 +274,7 @@ def fig_e4(out):
     ax.set_ylim(-0.6, len(reps) - 0.4)
     ax.tick_params(axis="y", length=0)
     ax.set_xlabel("own − constref 差中之差（相对乘法，百分点）")
-    ax.set_title("代表条件（解释用，不择优；完整 45 项见附录）", fontsize=7.2, fontweight="bold", loc="left", pad=3)
+    ax.set_title("代表条件（解释用，不择优；完整结果见分析报告附录 E.4）", fontsize=7.2, fontweight="bold", loc="left", pad=3)
     ax.grid(axis="x", color=LIGHT, lw=0.5)
     ax.set_axisbelow(True)
     rows = [{k: r.get(k) for k in ("rule", "beta", "run", "own_pct", "did", "lo", "hi")} for r in rows]
