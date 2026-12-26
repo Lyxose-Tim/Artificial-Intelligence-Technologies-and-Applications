@@ -1,0 +1,14 @@
+{
+ "classes": 12,
+ "split": "val",
+ "with_class_prefix": {
+  "between_stages_of_a_class": 0.04437633941838515,
+  "between_classes": 0.15449576685741495,
+  "ratio": 0.28723336775524944
+ },
+ "sub_action_only": {
+  "between_stages_of_a_class": 0.10149828920774295,
+  "between_classes": 0.1663773236107411,
+  "ratio": 0.6100488155778362
+ }
+}
